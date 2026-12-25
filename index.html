@@ -1,0 +1,1907 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="বাংলা অ্যাপঘর — এক সাইটেই নামাজের সময় ও দোয়া, প্রতিদিনের খবর, সোনার দাম, আবহাওয়া, ভৌতিক গল্প, সেরা পণ্যের অফার ও কেনার লিংক, হিসাবের টুল আর কুইজ।" />
+<meta name="theme-color" content="#0b6b4f" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://banglaappghor.github.io/" />
+<link rel="canonical" href="https://banglaappghor.github.io/" />
+<meta property="og:title" content="বাংলা অ্যাপঘর" />
+<meta property="og:description" content="দোয়া, খবর, সোনার দাম, গল্প, অফার আর কুইজ — সব এক ঠিকানায়।" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6b4f'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3E%E0%A6%AC%3C/text%3E%3C/svg%3E" />
+<title>বাংলা অ্যাপঘর</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Baloo+Da+2:wght@600;700;800&family=Noto+Serif+Bengali:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#eef4f1; --surface:#ffffff; --surface2:#e3ede8; --ink:#14231d; --muted:#5b6f66;
+    --line:#d5e2db; --brand:#0b6b4f; --brand-ink:#ffffff; --amber:#e8930c;
+    --shadow:0 10px 28px rgba(11,60,45,.12);
+    --nav-bg:rgba(255,255,255,.94);
+    --good:#0b7a4b; --bad:#c62828;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1512; --surface:#16211c; --surface2:#1d2b24; --ink:#e8f2ec; --muted:#9db4a8;
+      --line:#26382f; --brand:#159a6e; --shadow:0 10px 28px rgba(0,0,0,.45);
+      --nav-bg:rgba(18,28,23,.95); --good:#3ecf8e; --bad:#ff7a72;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Hind Siliguri",system-ui,sans-serif; font-size:17px; line-height:1.65;
+    padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    -webkit-tap-highlight-color:transparent;
+  }
+  h1,h2,h3,.display{font-family:"Baloo Da 2","Hind Siliguri",sans-serif; line-height:1.3; margin:0}
+  button{font-family:inherit; cursor:pointer; min-height:44px}
+  input,select{font-family:inherit; font-size:17px; min-height:48px}
+  img{max-width:100%; display:block}
+  .wrap{max-width:1060px; margin:0 auto; padding:14px 14px 8px}
+  .view{display:none}
+  .view.active{display:block; animation:fade .28s ease}
+  @keyframes fade{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:none}}
+  @media (prefers-reduced-motion: reduce){ .view.active{animation:none} html{scroll-behavior:auto} }
+
+  /* ---------- hero ---------- */
+  .hero{position:relative; border-radius:26px; overflow:hidden; box-shadow:var(--shadow)}
+  .hero img{width:100%; height:320px; object-fit:cover; object-position:72% 50%}
+  .hero-shade{position:absolute; inset:0; background:linear-gradient(90deg,rgba(3,34,24,.72),rgba(3,34,24,.28) 58%,rgba(3,34,24,.05)),linear-gradient(180deg,rgba(4,40,28,.12),rgba(3,32,22,.55))}
+  .hero-text{position:absolute; left:0; right:0; bottom:0; padding:20px 20px 18px; color:#fff}
+  .hero-text .salam{font-size:15px; font-weight:600; letter-spacing:.02em; opacity:.95}
+  .hero-text h1{font-size:clamp(30px,7vw,46px); font-weight:800; text-shadow:0 2px 14px rgba(0,0,0,.35)}
+  .hero-text p{margin:2px 0 12px; font-size:16px; opacity:.97; max-width:520px; text-shadow:0 1px 10px rgba(0,0,0,.45)}
+  .hero-pills{display:flex; flex-wrap:wrap; gap:8px}
+  .pill{display:inline-flex; align-items:center; gap:7px; border:0; border-radius:999px;
+    padding:8px 15px; font-size:15px; font-weight:600; background:rgba(255,255,255,.92); color:#07402e}
+  .pill.amber{background:#ffb020; color:#4a2c00}
+  .pill.date{background:rgba(3,34,24,.55); color:#fff; border:1px solid rgba(255,255,255,.45); backdrop-filter:blur(4px)}
+  @media (max-width:560px){ .pill{font-size:14px; padding:7px 13px} .hero-text{padding:16px 16px 15px} .hero img{height:268px} }
+  .pill svg{width:17px;height:17px;flex:none}
+
+  /* ---------- app grid ---------- */
+  .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:26px 2px 12px}
+  .sec-head h2{font-size:24px; font-weight:700}
+  .sec-head span{color:var(--muted); font-size:14.5px; text-align:right; flex:none}
+  .apps{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  @media (min-width:760px){ .apps{grid-template-columns:1fr 1fr 1fr} .hero img{height:360px} }
+  .app-tile{border:0; text-align:left; border-radius:22px; padding:18px 16px 15px; color:#fff;
+    box-shadow:var(--shadow); display:flex; flex-direction:column; gap:4px; min-height:148px}
+  .app-tile:active{transform:scale(.98)}
+  .app-tile .ic{width:48px;height:48px;border-radius:15px;background:rgba(255,255,255,.22);
+    display:grid;place-items:center;margin-bottom:6px}
+  .app-tile .ic svg{width:27px;height:27px}
+  .app-tile b{font-family:"Baloo Da 2",sans-serif; font-size:20px; line-height:1.25}
+  .app-tile small{font-size:14px; line-height:1.5; opacity:.93}
+  .t-dua{background:linear-gradient(140deg,#0b7a55,#06503a)}
+  .t-tasbih{background:linear-gradient(140deg,#0e8a7a,#075e63)}
+  .t-horror{background:linear-gradient(140deg,#2b2350,#120e2b)}
+  .t-ponno{background:linear-gradient(140deg,#e86a10,#b23c06)}
+  .t-hisab{background:linear-gradient(140deg,#1463b8,#0a3d7a)}
+  .t-quiz{background:linear-gradient(140deg,#c2185b,#7a0c3c)}
+
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:22px;
+    padding:18px; box-shadow:var(--shadow)}
+  .card + .card{margin-top:14px}
+  .daily-dua{margin-top:14px; background:linear-gradient(150deg,var(--surface),var(--surface2))}
+  .daily-dua .tag{display:inline-block; background:var(--brand); color:var(--brand-ink);
+    font-size:13.5px; font-weight:700; padding:3px 12px; border-radius:999px; margin-bottom:8px}
+  .arabic{font-family:"Amiri",serif; font-size:27px; line-height:1.9; direction:rtl; text-align:right}
+  .dua-meaning{color:var(--muted); margin-top:4px}
+  .dua-src{font-size:13.5px; color:var(--muted); margin-top:6px}
+
+  .teaser{position:relative; border-radius:22px; overflow:hidden; margin-top:14px; box-shadow:var(--shadow);
+    border:0; padding:0; width:100%; text-align:left; color:#fff}
+  .teaser img{width:100%; height:190px; object-fit:cover}
+  .teaser .shade{position:absolute; inset:0; background:linear-gradient(90deg,rgba(8,6,28,.82),rgba(8,6,28,.15) 75%)}
+  .teaser .txt{position:absolute; inset:auto 0 0 0; padding:16px 18px}
+  .teaser b{font-family:"Baloo Da 2",sans-serif; font-size:23px; display:block}
+  .teaser small{font-size:14.5px; opacity:.92}
+
+  /* ---------- generic view header ---------- */
+  .vhead{margin:8px 2px 14px}
+  .vhead h2{font-size:clamp(26px,6vw,34px); font-weight:800}
+  .vhead p{margin:2px 0 0; color:var(--muted)}
+  .banner{border-radius:22px; overflow:hidden; box-shadow:var(--shadow); margin-bottom:14px}
+  .banner img{width:100%; height:200px; object-fit:cover}
+  @media (min-width:760px){ .banner img{height:260px} }
+
+  /* ---------- prayer ---------- */
+  .next-prayer{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    background:linear-gradient(140deg,#0b7a55,#05402e); color:#fff; border-radius:22px; padding:18px 20px;
+    box-shadow:var(--shadow); margin-bottom:14px}
+  .next-prayer .lbl{font-size:14.5px; opacity:.9}
+  .next-prayer .name{font-family:"Baloo Da 2",sans-serif; font-size:30px; font-weight:800; line-height:1.2}
+  .next-prayer .count{font-family:"Baloo Da 2",sans-serif; font-size:clamp(24px,6.4vw,34px); white-space:nowrap; font-weight:800; text-align:right}
+  .next-prayer .count small{display:block; font-family:"Hind Siliguri",sans-serif; font-size:13.5px; font-weight:500; opacity:.9}
+  .prayers{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:8px}
+  @media (min-width:760px){ .prayers{grid-template-columns:repeat(6,1fr)} }
+  .prayer{background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:13px 8px; text-align:center}
+  .prayer .pn{font-size:15px; color:var(--muted); font-weight:600}
+  .prayer .pt{font-family:"Baloo Da 2",sans-serif; font-size:21px; font-weight:700}
+  .prayer.now{border-color:var(--brand); background:var(--surface2); box-shadow:inset 0 0 0 1.5px var(--brand)}
+  .note{font-size:13.5px; color:var(--muted); margin:4px 2px 0}
+
+  details.dua{background:var(--surface); border:1px solid var(--line); border-radius:18px; margin-top:10px; overflow:hidden}
+  details.dua summary{list-style:none; cursor:pointer; padding:15px 18px; font-weight:700; font-size:17.5px;
+    display:flex; justify-content:space-between; align-items:center; gap:10px; min-height:52px}
+  details.dua summary::-webkit-details-marker{display:none}
+  details.dua summary .chev{transition:transform .2s; color:var(--brand); font-size:20px; flex:none}
+  details.dua[open] summary .chev{transform:rotate(180deg)}
+  details.dua .body{padding:0 18px 16px}
+
+  /* ---------- tasbih ---------- */
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0}
+  .chip{border:1.5px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px;
+    padding:8px 16px; font-size:15.5px; font-weight:600}
+  .chip.on{background:var(--brand); border-color:var(--brand); color:var(--brand-ink)}
+  .tasbih-wrap{text-align:center; padding:8px 0 2px}
+  .tasbih-btn{width:210px; height:210px; border-radius:50%; border:0; color:#fff; position:relative;
+    background:conic-gradient(#ffb020 var(--p,0%), #0b6b4f 0); padding:10px; box-shadow:var(--shadow)}
+  .tasbih-btn .inner{width:100%;height:100%;border-radius:50%;background:linear-gradient(150deg,#0e8a63,#05402e);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+  .tasbih-btn:active .inner{transform:scale(.97)}
+  .tasbih-btn .cnt{font-family:"Baloo Da 2",sans-serif; font-size:58px; font-weight:800; line-height:1}
+  .tasbih-btn .of{font-size:15px; opacity:.9}
+  .tasbih-btn .zikr{font-size:18px; font-weight:700; margin-bottom:2px}
+  .tasbih-meta{display:flex; justify-content:center; gap:22px; margin-top:14px; color:var(--muted); font-size:15px}
+  .tasbih-meta b{color:var(--ink); font-size:17px}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; border-radius:14px;
+    padding:11px 22px; font-size:16.5px; font-weight:700; background:var(--brand); color:var(--brand-ink)}
+  .btn.ghost{background:var(--surface2); color:var(--ink); border:1px solid var(--line)}
+  .btn:active{transform:scale(.98)}
+
+  /* ---------- stories ---------- */
+  .story-list{display:grid; gap:12px}
+  @media (min-width:760px){ .story-list{grid-template-columns:1fr 1fr 1fr} }
+  .story-card{text-align:left; border:1px solid #2c2752; border-radius:20px; padding:18px; color:#ece9ff;
+    background:linear-gradient(155deg,#241d4d,#120e2b); box-shadow:var(--shadow); width:100%}
+  .story-card .moon{font-size:13px; font-weight:700; color:#b9aef5; letter-spacing:.03em}
+  .story-card b{font-family:"Noto Serif Bengali",serif; font-size:22px; display:block; margin:4px 0 6px; line-height:1.4}
+  .story-card p{margin:0; font-size:14.5px; color:#c9c3ea; line-height:1.6}
+  .story-card .meta{margin-top:12px; font-size:13.5px; color:#9d93d8; display:flex; justify-content:space-between}
+  .reader{background:#14102b; color:#efeaff; border-radius:22px; padding:22px 20px; box-shadow:var(--shadow)}
+  .reader h3{font-family:"Noto Serif Bengali",serif; font-size:27px; margin-bottom:4px}
+  .reader .rmeta{color:#a99fe0; font-size:14px; margin-bottom:14px}
+  .reader .rbody{font-family:"Noto Serif Bengali",serif; font-size:18.5px; line-height:1.95}
+  .reader .rbody p{margin:0 0 16px}
+  .reader-tools{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px}
+  .reader-tools .btn{background:#2a2260; color:#efeaff; border:1px solid #453b8f}
+  .fiction{font-size:13.5px; color:var(--muted); margin-top:12px}
+
+  /* ---------- forms & tools ---------- */
+  .grid2{display:grid; gap:14px}
+  @media (min-width:760px){ .grid2{grid-template-columns:1fr 1fr} }
+  .tool h3{font-size:21px; font-weight:700; margin-bottom:4px}
+  .tool .sub{color:var(--muted); font-size:14.5px; margin:0 0 12px}
+  label.f{display:block; font-size:14.5px; font-weight:600; color:var(--muted); margin:10px 0 5px}
+  input[type=number],input[type=text]{width:100%; border:1.5px solid var(--line); border-radius:13px;
+    padding:10px 14px; background:var(--bg); color:var(--ink)}
+  input:focus{outline:2px solid var(--brand); outline-offset:1px; border-color:transparent}
+  .row{display:flex; gap:10px}
+  .row > *{flex:1; min-width:0}
+  .result{margin-top:16px; background:var(--surface2); border-radius:16px; padding:14px 16px}
+  .result .big{font-family:"Baloo Da 2",sans-serif; font-size:30px; font-weight:800; line-height:1.25}
+  .result .line{display:flex; justify-content:space-between; gap:10px; font-size:15.5px; padding:2px 0}
+  .result .line span:first-child{color:var(--muted)}
+  .addrow{display:flex; gap:8px; margin-top:12px}
+  .addrow input{min-width:0}
+  .addrow .btn{flex:none}
+  ul.items{list-style:none; margin:14px 0 0; padding:0}
+  ul.items li{display:flex; align-items:center; gap:10px; padding:10px 2px; border-top:1px solid var(--line)}
+  ul.items .nm{flex:1; min-width:0; overflow-wrap:anywhere}
+  ul.items .pr{font-weight:700; white-space:nowrap}
+  ul.items .del{border:0; background:none; color:var(--bad); font-size:19px; width:40px; height:40px; flex:none}
+  .empty{color:var(--muted); font-size:15px; padding:12px 2px 2px}
+  .total-line{display:flex; justify-content:space-between; font-weight:800; font-size:18px;
+    border-top:2px solid var(--line); padding-top:12px; margin-top:6px}
+  .bar-row{margin-top:12px}
+  .bar-row .bl{display:flex; justify-content:space-between; font-size:15px; margin-bottom:4px}
+  .bar{height:14px; border-radius:99px; background:var(--surface2); overflow:hidden}
+  .bar i{display:block; height:100%; border-radius:99px}
+  .checklist{list-style:none; margin:8px 0 0; padding:0}
+  .checklist li{padding:9px 0 9px 34px; position:relative; border-top:1px solid var(--line)}
+  .checklist li:first-child{border-top:0}
+  .checklist li::before{content:"✓"; position:absolute; left:2px; top:8px; width:23px; height:23px;
+    border-radius:50%; background:var(--brand); color:#fff; font-size:14px; font-weight:800;
+    display:grid; place-items:center}
+  details.cat{background:var(--surface); border:1px solid var(--line); border-radius:18px; margin-top:10px}
+  details.cat summary{list-style:none; cursor:pointer; padding:15px 18px; font-weight:700; min-height:52px;
+    display:flex; align-items:center; gap:12px}
+  details.cat summary::-webkit-details-marker{display:none}
+  details.cat summary .ci{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;color:#fff}
+  details.cat summary .ci svg{width:22px;height:22px}
+  details.cat .body{padding:0 18px 16px; color:var(--muted)}
+  .explain h3{font-size:20px; margin-bottom:6px}
+  .explain p{margin:0; color:var(--muted)}
+  .explain p b{color:var(--ink)}
+
+  /* ---------- quiz ---------- */
+  .quiz-hero{background:linear-gradient(140deg,#c2185b,#6d0a36); color:#fff; border-radius:22px;
+    padding:24px 20px; box-shadow:var(--shadow); text-align:center}
+  .quiz-hero h3{font-size:28px; font-weight:800}
+  .quiz-hero p{margin:6px 0 16px; opacity:.94}
+  .quiz-hero .btn{background:#ffb020; color:#4a2c00; font-size:18px; padding:13px 34px}
+  .qprog{height:11px; border-radius:99px; background:var(--surface2); overflow:hidden; margin-bottom:14px}
+  .qprog i{display:block; height:100%; background:linear-gradient(90deg,#e91e63,#ffb020); transition:width .3s}
+  .qmeta{display:flex; justify-content:space-between; color:var(--muted); font-size:14.5px; margin-bottom:8px}
+  .qtext{font-family:"Baloo Da 2",sans-serif; font-size:23px; font-weight:700; line-height:1.45; margin-bottom:16px}
+  .opt{display:block; width:100%; text-align:left; border:1.5px solid var(--line); background:var(--bg);
+    color:var(--ink); border-radius:15px; padding:13px 16px; font-size:17px; font-weight:600; margin-top:9px}
+  .opt.right{border-color:var(--good); background:var(--surface2); box-shadow:inset 0 0 0 1.5px var(--good)}
+  .opt.wrong{border-color:var(--bad); box-shadow:inset 0 0 0 1.5px var(--bad)}
+  .opt:disabled{opacity:1; cursor:default}
+  .explain-box{margin-top:16px; border-radius:15px; padding:13px 16px; background:var(--surface2); display:none}
+  .explain-box.show{display:block}
+  .score-big{font-family:"Baloo Da 2",sans-serif; font-size:64px; font-weight:800; line-height:1.1}
+
+  /* ---------- today: weather & gold ---------- */
+  .today{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px}
+  @media (max-width:560px){ .today{grid-template-columns:1fr} }
+  .today-card{border-radius:22px; padding:18px; color:#fff; box-shadow:var(--shadow)}
+  .tc-weather{background:linear-gradient(140deg,#1463b8,#08315f)}
+  .tc-gold{background:linear-gradient(140deg,#9a6b00,#5f4000)}
+  .today-card .lbl{font-size:14px; font-weight:700; opacity:.92}
+  .today-card .big{font-family:"Baloo Da 2",sans-serif; font-size:33px; font-weight:800; line-height:1.25}
+  .today-card p{margin:4px 0 0; font-size:14.5px; line-height:1.6; opacity:.96}
+  .today-card .more{display:inline-flex; align-items:center; gap:6px; margin-top:12px; border:0;
+    background:rgba(255,255,255,.94); color:#263238; border-radius:999px; padding:7px 16px;
+    font-size:14.5px; font-weight:700; text-decoration:none; min-height:40px}
+  .asof{font-size:13px; color:var(--muted); margin:9px 2px 0}
+
+  /* ---------- news ---------- */
+  .news-list{display:grid; gap:12px}
+  @media (min-width:760px){ .news-list{grid-template-columns:1fr 1fr} }
+  .news-item{background:var(--surface); border:1px solid var(--line); border-radius:18px;
+    overflow:hidden; box-shadow:var(--shadow); display:flex; gap:0; align-items:stretch}
+  .news-item .nmedia{position:relative; flex:none; display:block}
+  .news-item .nimg{width:128px; height:100%; min-height:104px; object-fit:cover}
+  .news-item .sym{position:absolute; left:7px; bottom:7px; background:rgba(0,0,0,.62); color:#fff;
+    font-size:11px; font-weight:700; padding:1px 8px; border-radius:999px}
+  .news-item .nbody{padding:13px 15px; min-width:0}
+  .news-item b{display:block; font-size:16.5px; line-height:1.55}
+  .news-item span{color:var(--muted); font-size:13px; display:block; margin-top:5px}
+  .news-item .src{display:inline-block; background:var(--surface2); color:var(--brand);
+    font-weight:800; font-size:12.5px; padding:1px 9px; border-radius:999px; margin:0 0 6px}
+  .news-item.featured{flex-direction:column}
+  @media (min-width:760px){ .news-item.featured{grid-column:1/-1} }
+  .news-item.featured .nmedia{width:100%}
+  .news-item.featured .nimg{width:100%; height:250px; min-height:0}
+  @media (max-width:560px){ .news-item.featured .nimg{height:200px} .news-item .nimg{width:108px} }
+  .news-item.featured .nbody{padding:15px 17px}
+  .news-item.featured b{font-size:21px; font-family:"Baloo Da 2","Hind Siliguri",sans-serif; line-height:1.45}
+  .news-more{display:inline-flex; margin-top:12px; font-weight:700; color:var(--brand); text-decoration:none; font-size:15.5px}
+
+  /* ---------- channels & videos ---------- */
+  .chan-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  @media (min-width:760px){ .chan-grid{grid-template-columns:1fr 1fr 1fr} }
+  @media (max-width:430px){ .chan-grid{grid-template-columns:1fr} }
+  .chan{display:flex; gap:12px; align-items:center; text-decoration:none; color:#fff;
+    border-radius:20px; padding:20px 15px; box-shadow:var(--shadow); min-height:96px;
+    background-size:cover; background-position:center; text-shadow:0 1px 8px rgba(0,0,0,.55)}
+  .chan:active{transform:scale(.98)}
+  .chan .ava{width:50px; height:50px; border-radius:50%; background:rgba(255,255,255,.24);
+    display:grid; place-items:center; font-family:"Baloo Da 2",sans-serif; font-weight:800;
+    font-size:19px; flex:none}
+  .chan b{display:block; font-family:"Baloo Da 2",sans-serif; font-size:17.5px; line-height:1.3}
+  .chan small{display:block; font-size:13px; line-height:1.45; opacity:.93}
+  .chan .yt{margin-left:auto; flex:none; display:grid; place-items:center}
+  .chan .yt svg{width:26px; height:26px}
+  .video-list{display:grid; grid-template-columns:1fr 1fr; gap:14px 12px}
+  @media (min-width:900px){ .video-list{grid-template-columns:1fr 1fr 1fr} }
+  .video-item{display:block; background:var(--surface);
+    border:1px solid var(--line); border-radius:18px; overflow:hidden;
+    text-decoration:none; color:var(--ink); box-shadow:var(--shadow)}
+  .video-item:active{transform:scale(.99)}
+  .video-item .thumb{position:relative; display:block}
+  .video-item .thumb img{width:100%; aspect-ratio:16/9; object-fit:cover}
+  .video-item .play{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:46px; height:46px; border-radius:50%; display:grid; place-items:center; color:#fff;
+    background:rgba(200,16,16,.92); box-shadow:0 4px 16px rgba(0,0,0,.4)}
+  .video-item .play svg{width:20px; height:20px; margin-left:2px}
+  .video-item .vbody{display:block; padding:11px 13px 13px}
+  .video-item b{display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+    font-size:15px; line-height:1.5; font-weight:700}
+  .video-item small{display:flex; align-items:center; gap:6px; color:var(--muted); font-size:13px; margin-top:6px}
+  .video-item small i{width:9px; height:9px; border-radius:50%; flex:none}
+
+  /* ---------- gold table ---------- */
+  .gold-row{display:flex; justify-content:space-between; gap:12px; padding:10px 2px;
+    border-top:1px solid var(--line); font-size:16px}
+  .gold-row:first-of-type{border-top:0}
+  .gold-row b{white-space:nowrap}
+  .gold-row .down{color:var(--good); font-weight:700}
+
+  footer{margin:30px 2px 6px; text-align:center; color:var(--muted); font-size:14px}
+  footer b{color:var(--ink)}
+
+  /* ---------- bottom nav ---------- */
+  nav.bottom{position:fixed; left:0; right:0; bottom:0; z-index:50; background:var(--nav-bg);
+    backdrop-filter:blur(12px); border-top:1px solid var(--line);
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))}
+  nav.bottom .in{max-width:760px; margin:0 auto; display:grid; grid-template-columns:repeat(6,1fr)}
+  nav.bottom button{border:0; background:none; color:var(--muted); display:flex; flex-direction:column;
+    align-items:center; gap:1px; padding:8px 2px 7px; font-size:12.5px; font-weight:600; min-height:58px}
+  nav.bottom button svg{width:24px; height:24px}
+  nav.bottom button.on{color:var(--brand)}
+  nav.bottom button.on svg{transform:translateY(-1px)}
+
+  /* ---------- professional polish ---------- */
+  :focus-visible{outline:3px solid var(--amber); outline-offset:2px; border-radius:8px}
+  .sec-head{border-bottom:2px solid var(--line); padding-bottom:8px}
+  .sec-head h2{position:relative; padding-left:14px}
+  .sec-head h2::before{content:""; position:absolute; left:0; top:5px; bottom:5px; width:5px; border-radius:99px; background:var(--brand)}
+  .card,.news-item,.video-item,.prayer{transition:border-color .18s ease, transform .18s ease}
+  @media (hover:hover){
+    .app-tile:hover,.chan:hover,.teaser:hover{transform:translateY(-2px)}
+    .news-item:hover,.video-item:hover{border-color:var(--brand)}
+    .btn:hover,.pill:hover{filter:brightness(1.06)}
+  }
+  .quicklinks{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+  .quicklinks button,.quicklinks a{border:1px solid var(--line); background:var(--surface); color:var(--ink);
+    border-radius:999px; padding:8px 16px; font-size:15px; font-weight:700; text-decoration:none;
+    display:inline-flex; align-items:center; min-height:42px; box-shadow:0 4px 14px rgba(11,60,45,.07)}
+  .quicklinks .hot{background:#e86a10; border-color:#e86a10; color:#fff}
+
+  /* ---------- product offers ---------- */
+  .offer-banner{margin-top:14px; border-radius:24px; padding:20px; color:#fff; box-shadow:var(--shadow);
+    background:linear-gradient(135deg,#e86a10,#b23c06 62%,#7a2403); display:flex; gap:16px;
+    align-items:center; justify-content:space-between; flex-wrap:wrap}
+  .offer-banner h3{font-size:25px; font-weight:800}
+  .offer-banner p{margin:4px 0 0; opacity:.96; max-width:620px}
+  .offer-banner .cta{background:#fff; color:#9a3405; border:0; border-radius:999px; padding:12px 24px;
+    font-size:16.5px; font-weight:800; text-decoration:none; display:inline-flex; align-items:center; min-height:48px}
+  .offer-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px 12px}
+  @media (min-width:900px){ .offer-grid{grid-template-columns:1fr 1fr 1fr} }
+  .offer-card{background:var(--surface); text-decoration:none; color:var(--ink); border:1px solid var(--line); border-radius:20px; overflow:hidden;
+    box-shadow:var(--shadow); display:flex; flex-direction:column}
+  .offer-card .omedia{position:relative; display:block; background:#fff}
+  .offer-card .omedia img{width:100%; aspect-ratio:4/3; object-fit:contain}
+  .offer-card .omedia.cover img{object-fit:cover}
+  .offer-card .badge{position:absolute; left:10px; top:10px; background:#e86a10; color:#fff;
+    font-size:12.5px; font-weight:800; padding:3px 11px; border-radius:999px; box-shadow:0 3px 10px rgba(0,0,0,.25)}
+  .offer-card .obody{display:flex; flex-direction:column; gap:6px; padding:13px 14px 15px; flex:1}
+  .offer-card h3{font-size:16.5px; font-weight:800; line-height:1.45;
+    display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
+  .offer-card p{margin:0; color:var(--muted); font-size:14px; line-height:1.55; flex:1;
+    display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
+  @media (min-width:760px){ .offer-card h3{font-size:18px} .offer-card p{font-size:14.5px} }
+  .offer-card .buy{margin-top:9px; font-size:15px; display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    background:#e86a10; color:#fff; text-decoration:none; font-weight:800; font-size:15px; text-align:center;
+    border-radius:14px; padding:11px 10px; min-height:50px}
+  .offer-card .buy.yt{background:#c62828}
+  .offer-card .buy.daraz{background:#f85606}
+  .offer-card .buy.ghost{background:var(--surface2); color:var(--ink); border:1px solid var(--line)}
+  .disclosure{margin-top:12px; background:var(--surface2); border:1px solid var(--line); border-radius:16px;
+    padding:13px 16px; font-size:14.5px; color:var(--muted)}
+  .disclosure b{color:var(--ink)}
+  footer .foot-links{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:center; margin:12px 0 8px}
+  footer .foot-links a{color:var(--brand); font-weight:700; text-decoration:none}
+  footer .fine{font-size:13px; line-height:1.7}
+  /* ---------- newspapers ---------- */
+  .paper-tools{display:flex; flex-direction:column; gap:4px; margin-bottom:12px}
+  .paper-search{position:relative}
+  .paper-search input{width:100%; border:1.5px solid var(--line); border-radius:14px; padding:11px 16px 11px 44px;
+    background:var(--surface); color:var(--ink); box-shadow:0 4px 14px rgba(11,60,45,.06)}
+  .paper-search svg{position:absolute; left:15px; top:50%; transform:translateY(-50%); width:20px; height:20px; color:var(--muted)}
+  .paper-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  @media (min-width:760px){ .paper-grid{grid-template-columns:1fr 1fr 1fr 1fr} }
+  .paper-card{display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--ink);
+    background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:13px 14px; box-shadow:0 4px 14px rgba(11,60,45,.06)}
+  .paper-card:active{transform:scale(.98)}
+  .paper-card .pm{width:42px; height:42px; border-radius:12px; flex:none; display:grid; place-items:center;
+    color:#fff; font-family:"Baloo Da 2",sans-serif; font-weight:800; font-size:19px}
+  .paper-card b{display:block; font-size:15.5px; line-height:1.35}
+  .paper-card small{display:block; color:var(--muted); font-size:12px; line-height:1.4; overflow-wrap:anywhere}
+  .paper-card .arr{margin-left:auto; color:var(--brand); font-weight:800; flex:none}
+  .more-btn{display:block; margin:14px auto 0}
+  /* story card images */
+  .story-card{padding:0; overflow:hidden}
+  .story-card .simg{width:100%; aspect-ratio:16/10; object-fit:cover}
+  .story-card .sbody{display:block; padding:15px 18px 17px}
+  .story-card .newtag{background:#ffb020; color:#4a2c00; font-size:11.5px; font-weight:800;
+    padding:1px 9px; border-radius:999px; margin-left:6px; vertical-align:2px}
+  /* offer price */
+  .offer-card .price-row{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin-top:2px}
+  .offer-card .price{font-family:"Baloo Da 2",sans-serif; font-size:23px; font-weight:800; color:#c2410c}
+  @media (prefers-color-scheme: dark){ .offer-card .price{color:#ffb020} }
+  .offer-card .price-note{font-size:12px; color:var(--muted)}
+  /* news as link */
+  a.news-item{text-decoration:none; color:var(--ink)}
+  .news-item .read{display:block; margin-top:7px; color:var(--brand); font-weight:700; font-size:13.5px}
+  /* prayer next badge */
+  .prayer{position:relative}
+  .prayer .next-tag{display:none; position:absolute; top:-9px; left:50%; transform:translateX(-50%);
+    background:var(--brand); color:#fff; font-size:11px; font-weight:800; padding:1px 10px; border-radius:999px; white-space:nowrap}
+  .prayer.now .next-tag{display:block}
+  .prayers{margin-top:10px}
+  /* dua pronunciation */
+  .dua-pron{margin-top:6px; font-size:16px}
+  .dua-pron b{color:var(--brand)}
+  /* tasbih done */
+  .tasbih-done{min-height:26px; margin-top:10px; font-weight:800; color:var(--brand); font-size:16.5px}
+  /* form error */
+  input.err{outline:2px solid var(--bad); outline-offset:1px}
+  .list-note{font-size:12.5px; color:var(--muted); margin-top:8px}
+  /* stale snapshot note */
+  .stale-note{display:none; margin-top:10px; background:#fff7e6; color:#7a4d00; border:1px solid #f2d492;
+    border-radius:14px; padding:10px 14px; font-size:14px; font-weight:600}
+  @media (prefers-color-scheme: dark){ .stale-note{background:#33270a; color:#ffd98a; border-color:#6b5518} }
+  .stale-note.show{display:block}
+  .offer-banner img{width:118px; height:118px; object-fit:cover; border-radius:18px; box-shadow:0 8px 22px rgba(0,0,0,.28)}
+  @media (max-width:560px){ .offer-banner img{width:96px; height:96px} }
+  .reader-end{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+  .reader-end .btn{flex:1; min-width:150px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ================= হোম ================= -->
+<section class="view active" id="view-home">
+  <div class="hero">
+    <img src="assets/mosque.webp" alt="ভোরের আলোয় পুকুরপাড়ে মসজিদের ছবি" fetchpriority="high" />
+    <div class="hero-shade"></div>
+    <div class="hero-text">
+      <div class="salam">আসসালামু আলাইকুম</div>
+      <h1>বাংলা অ্যাপঘর</h1>
+      <p>এক সাইটেই সব — দোয়া, খবর, সোনার দাম, গল্প, অফার আর কুইজ।</p>
+      <div class="hero-pills">
+        <button class="pill amber" data-go="dua">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span id="heroNext">পরের নামাজ…</span>
+        </button>
+        <span class="pill date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="heroDate"></span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="quicklinks" aria-label="দ্রুত লিংক">
+    <button class="hot" id="quickOffer" data-go="ponno" data-scroll="offerBox">আজকের অফার ও কেনার লিংক</button>
+    <button data-go="home" data-scroll="paperBox">সব পত্রিকা</button>
+    <button data-go="hisab" data-scroll="goldBox">সোনার দাম</button>
+    <button data-go="dua">নামাজের সময়</button>
+    <button data-go="story">ভৌতিক গল্প</button>
+    <button data-go="quiz">কুইজ খেলুন</button>
+  </div>
+
+  <div class="today">
+    <div class="today-card tc-weather">
+      <div class="lbl" id="weatherLbl">আজকের আবহাওয়া · ঢাকা (২৫ ডিসেম্বর)</div>
+      <div class="big" id="weatherBig">২৭° / ১৬°</div>
+      <p id="weatherDesc">সকালে কুয়াশা, তাপমাত্রা প্রায় ১৭°, আর্দ্রতা প্রায় ৯০%। দিনে আংশিক মেঘলা, বৃষ্টির সম্ভাবনা প্রায় শূন্য। সূর্যোদয় সকাল ৬:৩৭, সূর্যাস্ত বিকাল ৫:১৮।</p>
+      <p id="weatherAqi">বাতাসের মান খুব অস্বাস্থ্যকর (AQI ২৬৫) — বাইরে গেলে মাস্ক পরা ভালো।</p>
+      <a class="more" href="https://weather.com/bd/%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE/city/%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE/today" target="_blank" rel="noopener">বিস্তারিত আবহাওয়া →</a>
+    </div>
+    <div class="today-card tc-gold">
+      <div class="lbl" id="goldLbl">আজকের সোনার দাম · প্রতি ভরি</div>
+      <div class="big" id="goldBig">২,০২,০৭৯ টাকা</div>
+      <p id="goldDesc">২২ ক্যারেট সোনা (ভ্যাটসহ)। ভরিতে ১,৫৭৫ টাকা বেড়ে এই দর ২৪ ডিসেম্বর থেকে কার্যকর, পরবর্তী ঘোষণা পর্যন্ত।</p>
+      <p id="goldSub">২১ ক্যারেট ১,৯২,৯৮১ টাকা · ১৮ ক্যারেট ১,৬৫,৮০৪ টাকা · ২২ ক্যারেট রুপা ৩,২০৮ টাকা/ভরি।</p>
+      <button class="more" data-go="hisab" data-scroll="goldBox">সব ক্যারেটের দাম →</button>
+    </div>
+  </div>
+  <div class="stale-note" id="staleNote"></div>
+  <p class="asof" id="asofLine">সর্বশেষ হালনাগাদ: শুক্রবার, ২৫ ডিসেম্বর ২০২৬ · আবহাওয়া যাচাই: ২৫ ডিসেম্বর ২০২৬ সকালে (weather.com) · সোনার দাম: বাংলাদেশ জুয়েলার্স অ্যাসোসিয়েশন (বাজুস)-এর সর্বশেষ ঘোষণা, ২৪ ডিসেম্বর থেকে কার্যকর (২৫ ডিসেম্বর পুনর্যাচাই করা)</p>
+
+  <div class="sec-head"><h2>সব অ্যাপ</h2><span>যেটা লাগবে, সেটায় চাপ দিন</span></div>
+  <div class="apps">
+    <button class="app-tile t-dua" data-go="dua">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></span>
+      <b>দোয়া ও নামাজ</b><small>নামাজের সময়, প্রতিদিনের দোয়া</small>
+    </button>
+    <button class="app-tile t-tasbih" data-go="dua" data-scroll="tasbihBox">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="5" r="2.2"/><circle cx="18.5" cy="9" r="2.2"/><circle cx="18.5" cy="15.5" r="2.2"/><circle cx="12" cy="19.5" r="2.2"/><circle cx="5.5" cy="15.5" r="2.2"/><circle cx="5.5" cy="9" r="2.2"/></svg></span>
+      <b>তাসবিহ</b><small>জিকির গোনার কাউন্টার</small>
+    </button>
+    <button class="app-tile t-horror" data-go="story">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
+      <b>ভৌতিক গল্প</b><small>রাত জেগে পড়ার মতো গল্প</small>
+    </button>
+    <button class="app-tile t-ponno" data-go="ponno">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg></span>
+      <b>সেরা পণ্য</b><small>অফার ও ছাড়ের হিসাব, কেনার গাইড</small>
+    </button>
+    <button class="app-tile t-hisab" data-go="hisab">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg></span>
+      <b>সোজা হিসাব</b><small>বাজার, বাজেট আর কিস্তির হিসাব</small>
+    </button>
+    <button class="app-tile" data-go="home" data-scroll="paperBox" style="background:linear-gradient(140deg,#37474f,#102027)">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5Z"/><path d="M17 8h2a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg></span>
+      <b>সব পত্রিকা</b><small>জনপ্রিয় জাতীয় দৈনিক ও অনলাইন পোর্টাল এক জায়গায়</small>
+    </button>
+    <button class="app-tile" data-go="home" data-scroll="videoBox" style="background:linear-gradient(140deg,#c62828,#6d0f0f)">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span>
+      <b>চ্যানেলের ভিডিও</b><small>ছয় চ্যানেলের নতুন আপলোড</small>
+    </button>
+    <button class="app-tile t-quiz" data-go="quiz">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.6V14"/><path d="M12 17.5h.01"/></svg></span>
+      <b>কুইজ গেম</b><small>২০ প্রশ্নের ভান্ডার, প্রতিবার ১০টি প্রশ্ন</small>
+    </button>
+  </div>
+
+  <div class="offer-banner">
+    <div>
+      <h3>সেরা পণ্যের অফার ও কেনার লিংক</h3>
+      <p>চ্যানেলের বাছাই করা আনকমন পণ্য, ঘরের কাজের জিনিস আর Daraz-এ সরাসরি কেনাকাটার লিংক — সব এক জায়গায় সাজানো।</p>
+    </div>
+    <img src="assets/product-chopper.jpg" alt="সবজি কাটার গ্যাজেট" loading="lazy" />
+    <button class="cta" data-go="ponno" data-scroll="offerBox">অফার দেখুন →</button>
+  </div>
+
+  <div class="card daily-dua">
+    <span class="tag">আজকের দোয়া</span>
+    <div class="arabic" id="dailyArabic"></div>
+    <div class="dua-pron" id="dailyPron"></div>
+    <div class="dua-meaning" id="dailyMeaning"></div>
+    <div class="dua-src" id="dailySrc"></div>
+  </div>
+
+  <div class="sec-head"><h2 id="newsHead">২৫ ডিসেম্বরের খবর</h2><span id="newsDate">শুক্রবার, ২৫ ডিসেম্বর ২০২৬</span></div>
+  <div class="news-list" id="newsList"></div>
+  <a class="news-more" id="newsMore" href="https://www.bdnewseveryday.com/" target="_blank" rel="noopener">সব পত্রিকার সর্বশেষ শিরোনাম এক পাতায় পড়ুন →</a>
+  <p class="asof" id="newsNote">খবরগুলো ২৫ ডিসেম্বর ২০২৬ সকালে যাচাই করা — প্রতিটির পাশে উৎস ও ঘটনার তারিখ দেওয়া আছে, ছবিগুলো প্রতীকী। কার্ডে চাপ দিলে মূল খবরটি খুলবে।</p>
+
+  <div class="sec-head" id="paperBox"><h2>সব পত্রিকা</h2><span>চাপ দিলে পত্রিকার সাইট খুলবে</span></div>
+  <div class="paper-tools">
+    <div class="paper-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="text" id="paperSearch" placeholder="পত্রিকার নাম খুঁজুন (যেমন: প্রথম আলো)" aria-label="পত্রিকা খুঁজুন" />
+    </div>
+    <div class="chips" id="paperChips" style="margin:4px 0 0"></div>
+  </div>
+  <div class="paper-grid" id="paperGrid"></div>
+  <div class="empty" id="paperEmpty" style="display:none">এই নামে কোনো পত্রিকা পাওয়া যায়নি। বানানটা একটু বদলে খুঁজে দেখুন।</div>
+  <button class="btn ghost more-btn" id="paperMore">সব পত্রিকা দেখুন</button>
+  <p class="asof" id="asofLine">বাংলা ও ইংরেজি জাতীয় দৈনিক আর জনপ্রিয় অনলাইন পোর্টাল — লিংকগুলো প্রতিটি পত্রিকার নিজের ওয়েবসাইটের।</p>
+
+  <div class="sec-head"><h2>আমাদের সব চ্যানেল</h2><span>চাপ দিলে YouTube খুলবে</span></div>
+  <div class="chan-grid" id="chanGrid"></div>
+
+  <div class="sec-head" id="videoBox"><h2 id="videoHead">চ্যানেলের নতুন ভিডিও</h2><span id="videoSub">২৫ ডিসেম্বর ২০২৬ পর্যন্ত</span></div>
+  <div class="chips" id="videoChips" style="margin:0 0 12px"></div>
+  <div class="video-list" id="videoList"></div>
+  <button class="btn ghost more-btn" id="videoMore">আরো ভিডিও দেখুন</button>
+  <p class="asof" id="asofLine">ভিডিওর তালিকা হালনাগাদ: ২৫ ডিসেম্বর ২০২৬ সকাল পর্যন্ত (প্রতিটি চ্যানেলের সর্বশেষ দুটি প্রকাশিত ভিডিও, Shortsসহ)। সব ভিডিও দেখতে উপরের চ্যানেলে চাপ দিন।</p>
+
+  <button class="teaser" data-go="story">
+    <img src="assets/horror.webp" alt="পূর্ণিমার রাতে পুকুরপাড়ে পুরনো পরিত্যক্ত বাড়ি" loading="lazy" />
+    <span class="shade"></span>
+    <span class="txt"><b>ভৌতিক জগৎ</b><small>আজ রাতে কোন গল্পটা পড়বেন? ছয়টি গল্প অপেক্ষা করছে…</small></span>
+  </button>
+
+  <div class="card" style="margin-top:14px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap">
+    <div>
+      <h3 class="display" style="font-size:21px">নিজেকে যাচাই করুন</h3>
+      <p style="margin:2px 0 0; color:var(--muted)">২০টা প্রশ্নের ভান্ডার থেকে প্রতিবার ১০টা প্রশ্ন — কয়টা ঠিক হয় দেখুন তো!</p>
+    </div>
+    <button class="btn" data-go="quiz" style="background:#c2185b">কুইজ শুরু</button>
+  </div>
+</section>
+
+<!-- ================= দোয়া ================= -->
+<section class="view" id="view-dua">
+  <div class="vhead">
+    <h2>দোয়া ও নামাজ</h2>
+    <p>নামাজের সময়, প্রতিদিনের দোয়া আর তাসবিহ — সব এক জায়গায়।</p>
+  </div>
+  <div class="banner"><img src="assets/mosque.webp" alt="ভোরের আলোয় পুকুরপাড়ে মসজিদ" loading="lazy" /></div>
+
+  <div class="next-prayer">
+    <div>
+      <div class="lbl">পরের নামাজ</div>
+      <div class="name" id="nextName">—</div>
+      <div class="lbl" id="nextAt">—</div>
+    </div>
+    <div class="count"><span id="nextCount">—</span><small>বাকি আছে</small></div>
+  </div>
+
+  <div class="prayers" id="prayerGrid"></div>
+  <p class="note">সময় ঢাকার (Asia/Dhaka) হিসাব অনুযায়ী — আপনার ফোন অন্য দেশের সময়ে থাকলেও এখানে ঢাকার সময়ই দেখাবে। ২৫ ডিসেম্বর ২০২৬ (শুক্রবার): ফজর ভোর ৫:১৭, সূর্যোদয় সকাল ৬:৩৮, যোহর/জুমা দুপুর ১১:৫৮, আসর বিকাল ৩:৪৩, মাগরিব সন্ধ্যা ৫:১৯, এশা রাত ৬:৩৯ (করাচি পদ্ধতি, হানাফি আসর)। এলাকাভেদে কয়েক মিনিট এদিক-ওদিক হতে পারে — নিজের মসজিদের সময়ের সঙ্গে মিলিয়ে নিন।</p>
+
+  <div class="sec-head"><h2>প্রতিদিনের দোয়া</h2><span>চাপ দিলে খুলবে</span></div>
+  <div id="duaList"></div>
+
+  <div class="sec-head" id="tasbihBox"><h2>তাসবিহ</h2><span>বড় বৃত্তে চাপ দিন</span></div>
+  <div class="card">
+    <div class="chips" id="zikrChips"></div>
+    <div class="chips" id="targetChips"></div>
+    <div class="tasbih-wrap">
+      <button class="tasbih-btn" id="tasbihBtn" aria-label="তাসবিহ গুনুন">
+        <span class="inner">
+          <span class="zikr" id="tasbihZikr">সুবহানাল্লাহ</span>
+          <span class="cnt" id="tasbihCount">০</span>
+          <span class="of" id="tasbihOf">/ ৩৩</span>
+        </span>
+      </button>
+      <div class="tasbih-meta">
+        <span>রাউন্ড <b id="tasbihRounds">০</b></span>
+        <span>মোট জিকির <b id="tasbihTotal">০</b></span>
+      </div>
+      <div class="tasbih-done" id="tasbihDone" aria-live="polite"></div>
+      <div style="margin-top:8px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap">
+        <button class="btn ghost" id="tasbihUndo">একটা কমান</button>
+        <button class="btn ghost" id="tasbihReset">আবার শুরু</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ভৌতিক গল্প ================= -->
+<section class="view" id="view-story">
+  <div class="vhead">
+    <h2>ভৌতিক গল্প</h2>
+    <p>বাতি নিভিয়ে পড়ুন… তবে একা পড়লে দায় আপনার!</p>
+  </div>
+  <div class="banner"><img src="assets/horror.webp" alt="পূর্ণিমার রাতে পুকুরপাড়ে পুরনো পরিত্যক্ত বাড়ি" loading="lazy" /></div>
+
+  <div id="storyListWrap">
+    <div class="story-list" id="storyList"></div>
+    <p class="fiction">গল্পগুলো কাল্পনিক — বিনোদনের জন্য লেখা। বাস্তব ঘটনার সঙ্গে মিল থাকলে তা কাকতালীয়।</p>
+  </div>
+
+  <div id="readerWrap" style="display:none">
+    <div class="reader-tools">
+      <button class="btn" id="readerBack">← সব গল্প</button>
+      <button class="btn" id="fontMinus" aria-label="লেখা ছোট করুন">অ−</button>
+      <button class="btn" id="fontPlus" aria-label="লেখা বড় করুন">অ+</button>
+    </div>
+    <div class="reader">
+      <h3 id="readerTitle"></h3>
+      <div class="rmeta" id="readerMeta"></div>
+      <div class="rbody" id="readerBody"></div>
+      <p style="color:#a99fe0; font-size:14px; margin:18px 0 0">— শেষ —</p>
+    </div>
+    <div class="reader-end">
+      <button class="btn" id="readerBack2">← সব গল্প</button>
+      <button class="btn" id="readerNext">পরের গল্প →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= সেরা পণ্য ================= -->
+<section class="view" id="view-ponno">
+  <div class="vhead">
+    <h2>সেরা পণ্য</h2>
+    <p>অফার দেখলেই ঝাঁপ দেবেন না — আগে হিসাবটা মিলিয়ে নিন।</p>
+  </div>
+
+  <div class="sec-head" id="offerBox" style="margin-top:4px"><h2>অফার ও কেনার লিংক</h2><span>চাপ দিলেই খুলবে</span></div>
+  <div class="offer-grid" id="offerGrid"></div>
+  <p class="asof" id="asofLine">দাম ও লিংক যাচাই: ২৫ ডিসেম্বর ২০২৬ সকালে (Daraz-এর পণ্যের পেজ থেকে)। দাম, ছাড় ও স্টক যেকোনো সময় বদলাতে পারে — অর্ডারের আগে কেনার পেজে শেষ দাম, ডেলিভারি চার্জ, বিক্রেতার রেটিং ও রিটার্নের নিয়ম মিলিয়ে নিন।</p>
+  <div class="disclosure"><b>কেনার আগে:</b> একই পণ্য দুই-তিন জায়গায় দাম মিলিয়ে দেখুন, ছবিসহ রিভিউ পড়ুন, আর সম্ভব হলে ক্যাশ অন ডেলিভারি নিন। নিচের হিসাবের টুল দিয়ে ছাড়ের পর শেষ দামটা আগেই মিলিয়ে নিতে পারবেন।</div>
+
+  <div class="sec-head"><h2>হিসাব মিলিয়ে কিনুন</h2><span>ছাড় ও তালিকা</span></div>
+  <div class="grid2">
+    <div class="card tool">
+      <h3>ছাড়ের হিসাব</h3>
+      <p class="sub">দাম আর ছাড়ের হার বসালেই শেষ দাম বেরিয়ে আসবে।</p>
+      <label class="f" for="discPrice">আসল দাম (টাকা)</label>
+      <input type="text" id="discPrice" inputmode="decimal" placeholder="যেমন: ১২০০" />
+      <div class="row">
+        <div>
+          <label class="f" for="discPct">ছাড় (%)</label>
+          <input type="text" id="discPct" inputmode="decimal" placeholder="যেমন: ৩০" />
+        </div>
+        <div>
+          <label class="f" for="discShip">ডেলিভারি চার্জ (টাকা)</label>
+          <input type="text" id="discShip" inputmode="decimal" placeholder="যেমন: ৬০" />
+        </div>
+      </div>
+      <div class="result" id="discResult">
+        <div class="line"><span>ছাড়ে কমল</span><b id="discSaved">০ টাকা</b></div>
+        <div class="line"><span>সব মিলিয়ে দিতে হবে</span></div>
+        <div class="big" id="discFinal">০ টাকা</div>
+      </div>
+    </div>
+
+    <div class="card tool">
+      <h3>কেনার তালিকা</h3>
+      <p class="sub">যা যা কিনতে চান, দামসহ লিখে রাখুন — মোট নিজে নিজে যোগ হবে।</p>
+      <div class="addrow">
+        <input type="text" id="wishName" placeholder="পণ্যের নাম" aria-label="পণ্যের নাম" />
+        <input type="text" id="wishPrice" inputmode="decimal" placeholder="দাম" aria-label="দাম" style="max-width:110px" />
+        <button class="btn" id="wishAdd">যোগ</button>
+      </div>
+      <ul class="items" id="wishList"></ul>
+      <div class="empty" id="wishEmpty">তালিকা খালি। উপরে নাম আর দাম লিখে “যোগ” চাপুন।</div>
+      <div class="total-line"><span>মোট</span><span id="wishTotal">০ টাকা</span></div>
+      <div class="list-note">তালিকাটা এই পেজেই থাকে — পেজ বন্ধ করলে মুছে যাবে।</div>
+    </div>
+  </div>
+
+  <div class="sec-head"><h2>কোন পণ্যে কী দেখবেন</h2><span>কেনার আগে একবার পড়ুন</span></div>
+  <div id="catList"></div>
+
+  <div class="sec-head"><h2>অনলাইনে কেনার আগে</h2></div>
+  <div class="card">
+    <ul class="checklist">
+      <li>একই পণ্য অন্তত দুই-তিন জায়গায় দাম মিলিয়ে দেখুন — “ছাড়” অনেক সময় বাড়ানো দামের ওপর দেওয়া হয়।</li>
+      <li>ক্রেতাদের রিভিউ পড়ুন, বিশেষ করে ছবিসহ রিভিউ। শুধু পাঁচ তারা দেখেই বিশ্বাস করবেন না।</li>
+      <li>ডেলিভারি চার্জ যোগ করে শেষ দাম হিসাব করুন — উপরের ছাড়ের হিসাবটা সেজন্যই।</li>
+      <li>ফেরত দেওয়ার নিয়ম (রিটার্ন পলিসি) আগেই জেনে নিন।</li>
+      <li>অগ্রিম টাকা পাঠানোর আগে বিক্রেতা যাচাই করুন; সম্ভব হলে ক্যাশ অন ডেলিভারি নিন।</li>
+      <li>অতিরিক্ত সস্তা অফার দেখলে সাবধান — আসল দামের অর্ধেকেরও কম হলে প্রতারণা হতে পারে।</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= সোজা হিসাব ================= -->
+<section class="view" id="view-hisab">
+  <div class="vhead">
+    <h2>সোজা হিসাব</h2>
+    <p>বাজার, বাজেট আর কিস্তি — হিসাব এখন সোজা।</p>
+  </div>
+
+  <div class="sec-head" id="goldBox" style="margin-top:6px"><h2 id="goldHead">আজকের সোনার দাম</h2><span id="goldDate">২৫ ডিসেম্বর ২০২৬ যাচাই করা</span></div>
+  <div class="card" id="goldCard">
+    <div class="gold-row"><span>২২ ক্যারেট (প্রতি ভরি)</span><b>২,০২,০৭৯ টাকা</b></div>
+    <div class="gold-row"><span>২১ ক্যারেট (প্রতি ভরি)</span><b>১,৯২,৯৮১ টাকা</b></div>
+    <div class="gold-row"><span>১৮ ক্যারেট (প্রতি ভরি)</span><b>১,৬৫,৮০৪ টাকা</b></div>
+    <div class="gold-row"><span>সনাতন পদ্ধতি (প্রতি ভরি)</span><b>১,৩৫,১২৭ টাকা</b></div>
+    <div class="gold-row"><span>২২ ক্যারেট এক আনা (ভরির ১৬ ভাগের ১ ভাগ)</span><b>প্রায় ১২,৬৩০ টাকা</b></div>
+    <div class="gold-row"><span>২২ ক্যারেট রুপা (প্রতি ভরি)</span><b>৩,২০৮ টাকা</b></div>
+    <div class="gold-row"><span>সর্বশেষ পরিবর্তন</span><span style="color:var(--bad);font-weight:700">ভরিতে ১,৫৭৫ টাকা বেড়েছে ↑</span></div>
+    <p class="note" style="margin-top:12px">এক ভরি = ১১.৬৬৪ গ্রাম। দাম ভ্যাটসহ, বাংলাদেশ জুয়েলার্স অ্যাসোসিয়েশন (বাজুস) নির্ধারিত — ২৪ ডিসেম্বর ২০২৬ থেকে কার্যকর, পরবর্তী ঘোষণা পর্যন্ত (২৫ ডিসেম্বর সকালে পুনর্যাচাই করা; এরপর নতুন ঘোষণা পাওয়া যায়নি)। ২২ ক্যারেট সোনা প্রতি গ্রাম ১৭,৩২৫ টাকা। গহনার মজুরি আলাদা, কমপক্ষে ৮%; কেনার আগে দোকানে মোট দাম জেনে নিন।</p>
+  </div>
+
+  <div class="sec-head"><h2>হিসাবের টুল</h2></div>
+  <div class="grid2">
+    <div class="card tool">
+      <h3>বাজারের হিসাব</h3>
+      <p class="sub">পণ্য, পরিমাণ আর একক দাম বসান — মোট বেরিয়ে আসবে।</p>
+      <div class="addrow">
+        <input type="text" id="bazarName" placeholder="পণ্য (যেমন: চাল)" aria-label="পণ্যের নাম" />
+      </div>
+      <div class="addrow">
+        <input type="text" id="bazarQty" inputmode="decimal" placeholder="পরিমাণ" aria-label="পরিমাণ" />
+        <input type="text" id="bazarPrice" inputmode="decimal" placeholder="একক দাম" aria-label="একক দাম" />
+        <button class="btn" id="bazarAdd">যোগ</button>
+      </div>
+      <ul class="items" id="bazarList"></ul>
+      <div class="empty" id="bazarEmpty">এখনো কিছু যোগ হয়নি। যেমন: চাল, পরিমাণ ৫, দাম ৭০।</div>
+      <div class="total-line"><span>সর্বমোট</span><span id="bazarTotal">০ টাকা</span></div>
+      <div class="list-note">তালিকাটা এই পেজেই থাকে — পেজ বন্ধ করলে মুছে যাবে।</div>
+    </div>
+
+    <div class="card tool">
+      <h3>মাসের বাজেট</h3>
+      <p class="sub">৫০/৩০/২০ নিয়মে আয় ভাগ করুন — প্রয়োজন, শখ আর সঞ্চয়।</p>
+      <label class="f" for="income">মাসিক আয় (টাকা)</label>
+      <input type="text" id="income" inputmode="decimal" placeholder="যেমন: ৩০০০০" />
+      <div class="bar-row">
+        <div class="bl"><span>প্রয়োজন (বাজার, ভাড়া, বিল) — ৫০%</span><b id="budNeed">০ টাকা</b></div>
+        <div class="bar"><i style="width:50%; background:#1463b8"></i></div>
+      </div>
+      <div class="bar-row">
+        <div class="bl"><span>শখ ও ঘোরাঘুরি — ৩০%</span><b id="budWant">০ টাকা</b></div>
+        <div class="bar"><i style="width:30%; background:#e8930c"></i></div>
+      </div>
+      <div class="bar-row">
+        <div class="bl"><span>সঞ্চয় ও ঋণ শোধ — ২০%</span><b id="budSave">০ টাকা</b></div>
+        <div class="bar"><i style="width:20%; background:#0b7a55"></i></div>
+      </div>
+      <p class="note" style="margin-top:12px">এটা একটা সাধারণ নিয়ম — নিজের অবস্থা অনুযায়ী কমবেশি করে নিন। সঞ্চয়টা মাসের শুরুতেই আলাদা করে রাখলে সবচেয়ে ভালো কাজ করে।</p>
+    </div>
+
+    <div class="card tool">
+      <h3>কিস্তির হিসাব</h3>
+      <p class="sub">ঋণ বা কিস্তিতে কিছু কেনার আগে মাসে কত দিতে হবে জেনে নিন।</p>
+      <label class="f" for="emiAmt">মোট টাকার পরিমাণ</label>
+      <input type="text" id="emiAmt" inputmode="decimal" placeholder="যেমন: ১০০০০০" />
+      <div class="row">
+        <div>
+          <label class="f" for="emiRate">বার্ষিক সুদ (%)</label>
+          <input type="text" id="emiRate" inputmode="decimal" placeholder="যেমন: ১২" />
+        </div>
+        <div>
+          <label class="f" for="emiMonths">মেয়াদ (মাস)</label>
+          <input type="text" id="emiMonths" inputmode="numeric" placeholder="যেমন: ২৪" />
+        </div>
+      </div>
+      <div class="result">
+        <div class="line"><span>প্রতি মাসের কিস্তি</span></div>
+        <div class="big" id="emiMonthly">০ টাকা</div>
+        <div class="line"><span>মোট সুদ দিতে হবে</span><b id="emiInterest">০ টাকা</b></div>
+        <div class="line"><span>সব মিলিয়ে শোধ</span><b id="emiTotal">০ টাকা</b></div>
+      </div>
+    </div>
+
+    <div class="card tool">
+      <h3>শতকরা হিসাব</h3>
+      <p class="sub">দাম বাড়ল বা কমল কত শতাংশ — ঝটপট বের করুন।</p>
+      <div class="row">
+        <div>
+          <label class="f" for="pctOld">আগের দাম</label>
+          <input type="text" id="pctOld" inputmode="decimal" placeholder="যেমন: ৮০" />
+        </div>
+        <div>
+          <label class="f" for="pctNew">এখনকার দাম</label>
+          <input type="text" id="pctNew" inputmode="decimal" placeholder="যেমন: ১০০" />
+        </div>
+      </div>
+      <div class="result">
+        <div class="big" id="pctResult">—</div>
+        <div class="line"><span id="pctExplain">দুটি দাম বসালেই হিসাব দেখাবে।</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-head"><h2>খবরের হিসাব, সহজ ভাষায়</h2></div>
+  <div class="grid2">
+    <div class="card explain">
+      <h3>মুদ্রাস্ফীতি মানে কী?</h3>
+      <p>জিনিসপত্রের দাম সাধারণভাবে বেড়ে যাওয়াই মুদ্রাস্ফীতি। ধরুন গত বছর <b>১০০ টাকায়</b> যে বাজার হতো, এ বছর সেই বাজারে লাগছে <b>১১০ টাকা</b> — মানে মুদ্রাস্ফীতি প্রায় ১০%। আপনার আয় যদি একই থাকে, তাহলে আসলে আপনার কেনার ক্ষমতা কমে গেছে। এজন্যই সঞ্চয় শুধু ঘরে রেখে দিলে তার মূল্য ধীরে ধীরে কমে।</p>
+    </div>
+    <div class="card explain">
+      <h3>ডলারের দাম বাড়লে আমাদের কী?</h3>
+      <p>বাংলাদেশ তেল, গম, সারসহ অনেক কিছু বিদেশ থেকে ডলারে কেনে। ডলারের দাম বাড়লে আমদানি খরচ বাড়ে, আর সেই খরচ শেষ পর্যন্ত <b>বাজারের দামে</b> এসে পড়ে। আবার প্রবাসীরা টাকা পাঠালে একই ডলারে বেশি টাকা পাওয়া যায় — তাই ডলার বাড়া কারো জন্য খারাপ, কারো জন্য ভালো।</p>
+    </div>
+    <div class="card explain">
+      <h3>সোনার দাম ওঠানামা করে কেন?</h3>
+      <p>সোনার দাম ঠিক হয় বিশ্ববাজারে। যুদ্ধ, অর্থনৈতিক অনিশ্চয়তা বা ডলার দুর্বল হলে মানুষ নিরাপদ ভেবে সোনা কেনে — দাম বাড়ে। বাংলাদেশে এর সঙ্গে যোগ হয় <b>ডলারের দাম</b> আর আমদানি খরচ। তাই দেশে সোনার দাম বাড়া মানেই সবসময় বিশ্ববাজারে বেড়েছে, তা নয়।</p>
+    </div>
+    <div class="card explain">
+      <h3>সঞ্চয় কোথায় রাখবেন?</h3>
+      <p>প্রথম ধাপ: <b>জরুরি তহবিল</b> — অন্তত তিন মাসের খরচ আলাদা রাখুন। তারপর ব্যাংকের সঞ্চয়ী হিসাব বা মেয়াদি আমানতের সুদের হার মুদ্রাস্ফীতির সঙ্গে মিলিয়ে দেখুন। যে অফারে “দ্বিগুণ লাভ” শোনায়, সেখানে টাকা দেওয়ার আগে <b>দশবার ভাবুন</b> — লোভ দেখানোই প্রতারণার প্রথম ফাঁদ।</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= কুইজ ================= -->
+<section class="view" id="view-quiz">
+  <div class="vhead">
+    <h2>কুইজ গেম</h2>
+    <p>বাংলাদেশ আর ইসলাম নিয়ে ২০টি প্রশ্নের ভান্ডার — প্রতিবার খেললে এলোমেলো ১০টি প্রশ্ন আসবে। দেখি কয়টা পারেন!</p>
+  </div>
+
+  <div id="quizStart" class="quiz-hero">
+    <h3>মেধা যাচাইয়ের খেলা</h3>
+    <p>প্রতিটি প্রশ্নে ৪টি করে উত্তর। ভুল হলেও সমস্যা নেই — সঠিক উত্তর আর ব্যাখ্যা সঙ্গে সঙ্গে পেয়ে যাবেন।</p>
+    <button class="btn" id="quizBegin">খেলা শুরু করুন</button>
+  </div>
+
+  <div id="quizPlay" class="card" style="display:none">
+    <div class="qmeta"><span id="qStep">প্রশ্ন ১ / ১০</span><span>স্কোর: <b id="qScore">০</b></span></div>
+    <div class="qprog"><i id="qBar" style="width:0%"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain-box" id="qExplain"></div>
+    <div style="margin-top:16px; text-align:right">
+      <button class="btn" id="qNext" style="display:none; background:#c2185b">পরের প্রশ্ন →</button>
+    </div>
+  </div>
+
+  <div id="quizEnd" class="quiz-hero" style="display:none">
+    <h3 id="quizVerdict">খেলা শেষ!</h3>
+    <div class="score-big"><span id="quizFinal">০</span><span style="font-size:30px; opacity:.85"> / ১০</span></div>
+    <p id="quizMsg"></p>
+    <button class="btn" id="quizAgain">আবার খেলুন</button>
+  </div>
+</section>
+
+<footer>
+  <b>বাংলা অ্যাপঘর</b> — সব চ্যানেলের দর্শকদের জন্য এক ঠিকানায় সব।
+  <div class="foot-links">
+    <a href="https://www.youtube.com/@arifullah3816" target="_blank" rel="noopener">Arif Ullah</a>
+    <a href="https://www.youtube.com/@BhoutikJogotBD" target="_blank" rel="noopener">ভৌতিক জগৎ</a>
+    <a href="https://www.youtube.com/@SeraPonnoBD1" target="_blank" rel="noopener">সেরা পণ্য বিডি</a>
+    <a href="https://www.youtube.com/@SojaHisabBD" target="_blank" rel="noopener">সোজা হিসাব</a>
+    <a href="https://www.youtube.com/@BanglaSurStudioBD" target="_blank" rel="noopener">Bangla Sur Studio BD</a>
+    <a href="https://www.youtube.com/@AIGHAZALStudio" target="_blank" rel="noopener">AI GHAZAL Studio</a>
+  </div>
+  <div class="fine">খবর, আবহাওয়া ও সোনার দামের সর্বশেষ হালনাগাদের তারিখ ও সূত্র পেজে দেওয়া আছে। নামাজের সময় ঢাকার হিসাব অনুযায়ী; নিজের এলাকার মসজিদের সময়ের সঙ্গে মিলিয়ে নিন।<br />© <span id="footYear">২০২৬</span> বাংলা অ্যাপঘর</div>
+</footer>
+</div>
+
+<nav class="bottom" aria-label="প্রধান মেনু">
+  <div class="in">
+    <button data-go="home" class="on">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+      হোম
+    </button>
+    <button data-go="dua">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      দোয়া
+    </button>
+    <button data-go="story">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+      গল্প
+    </button>
+    <button data-go="ponno">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>
+      পণ্য
+    </button>
+    <button data-go="hisab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg>
+      হিসাব
+    </button>
+    <button data-go="quiz">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.6V14"/><path d="M12 17.5h.01"/></svg>
+      কুইজ
+    </button>
+  </div>
+</nav>
+
+<script>
+"use strict";
+var BN_DIGITS = "০১২৩৪৫৬৭৮৯";
+function bn(v){ return String(v).replace(/[0-9]/g, function(d){ return BN_DIGITS[+d]; }); }
+function money(n){
+  if(!isFinite(n)) n = 0;
+  var r = Math.round(n);
+  return bn(r.toLocaleString("en-IN")) + " টাকা";
+}
+function markErr(id, bad){
+  var el = $(id);
+  el.classList.toggle("err", !!bad);
+  if(bad) el.focus();
+  return !bad;
+}
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function $(id){ return document.getElementById(id); }
+function num(id){
+  var raw = String($(id).value).replace(/[০-৯]/g, function(d){ return "০১২৩৪৫৬৭৮৯".indexOf(d); })
+    .replace(/[,\s]/g, "");
+  var v = parseFloat(raw);
+  return isFinite(v) && v > 0 ? v : 0;
+}
+
+/* ---------- navigation (hash so back button & shared links work) ---------- */
+var VIEWS = ["home","dua","story","ponno","hisab","quiz"];
+var currentView = "home";
+function showView(name, scrollId, fromHash){
+  if(VIEWS.indexOf(name) === -1) name = "home";
+  currentView = name;
+  document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active"); });
+  $("view-" + name).classList.add("active");
+  document.querySelectorAll("nav.bottom button").forEach(function(b){
+    var on = b.getAttribute("data-go") === name;
+    b.classList.toggle("on", on);
+    if(on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  });
+  if(!fromHash){
+    var target = "#" + name;
+    if(location.hash !== target){
+      try{ history.pushState(null, "", target); }catch(e){ location.hash = target; }
+    }
+  }
+  window.scrollTo({top:0, behavior:"instant"});
+  if(scrollId){
+    setTimeout(function(){
+      var el = $(scrollId);
+      if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+    }, 60);
+  }
+}
+document.querySelectorAll("[data-go]").forEach(function(el){
+  el.addEventListener("click", function(){
+    showView(el.getAttribute("data-go"), el.getAttribute("data-scroll"));
+  });
+});
+window.addEventListener("hashchange", function(){
+  var name = location.hash.replace("#", "");
+  if(VIEWS.indexOf(name) !== -1 && name !== currentView) showView(name, null, true);
+});
+(function(){
+  var name = location.hash.replace("#", "");
+  if(VIEWS.indexOf(name) !== -1 && name !== "home") showView(name, null, true);
+})();
+
+/* ---------- Dhaka time (Asia/Dhaka, whatever the device timezone) ---------- */
+function dhakaNow(){
+  try{
+    var parts = new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Dhaka", year:"numeric", month:"2-digit",
+      day:"2-digit", hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23"}).formatToParts(new Date());
+    var v = {};
+    parts.forEach(function(x){ v[x.type] = +x.value; });
+    return new Date(v.year, v.month - 1, v.day, v.hour % 24, v.minute, v.second);
+  }catch(e){ return new Date(); }
+}
+/* ---------- date ---------- */
+(function(){
+  var days = ["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
+  var months = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+  var d = dhakaNow();
+  $("heroDate").textContent = days[d.getDay()] + ", " + bn(d.getDate()) + " " + months[d.getMonth()] + " " + bn(d.getFullYear());
+})();
+
+/* ---------- prayer times (Dhaka, astronomical calc) ---------- */
+var PRAYERS = [
+  {key:"fajr", name:"ফজর"}, {key:"sunrise", name:"সূর্যোদয়"}, {key:"dhuhr", name:"যোহর"},
+  {key:"asr", name:"আসর"}, {key:"maghrib", name:"মাগরিব"}, {key:"isha", name:"এশা"}
+];
+function prayerTimes(date){
+  var lat = 23.8103, lon = 90.4125, tz = 6;
+  var rad = Math.PI / 180;
+  var y = date.getFullYear(), m = date.getMonth() + 1, d = date.getDate();
+  var jd = Date.UTC(y, m - 1, d) / 86400000 + 2440587.5;
+  var D = jd - 2451545.0;
+  var g = (357.529 + 0.98560028 * D) % 360;
+  var q = (280.459 + 0.98564736 * D) % 360;
+  var L = (q + 1.915 * Math.sin(g * rad) + 0.020 * Math.sin(2 * g * rad)) % 360;
+  var e = 23.439 - 0.00000036 * D;
+  var RA = Math.atan2(Math.cos(e * rad) * Math.sin(L * rad), Math.cos(L * rad)) / rad / 15;
+  RA = ((RA % 24) + 24) % 24;
+  var decl = Math.asin(Math.sin(e * rad) * Math.sin(L * rad)) / rad;
+  var eqT = q / 15 - RA;
+  if(eqT > 12) eqT -= 24; if(eqT < -12) eqT += 24;
+  var noon = 12 - eqT - lon / 15 + tz;
+  function hourAngle(altDeg){
+    var cosH = (Math.sin(altDeg * rad) - Math.sin(decl * rad) * Math.sin(lat * rad)) /
+               (Math.cos(decl * rad) * Math.cos(lat * rad));
+    cosH = Math.max(-1, Math.min(1, cosH));
+    return Math.acos(cosH) / rad / 15;
+  }
+  var asrAlt = Math.atan(1 / (2 + Math.tan(Math.abs(lat - decl) * rad))) / rad; /* Hanafi */
+  return {
+    fajr: noon - hourAngle(-18),
+    sunrise: noon - hourAngle(-0.833),
+    dhuhr: noon,
+    asr: noon + hourAngle(asrAlt),
+    maghrib: noon + hourAngle(-0.833),
+    isha: noon + hourAngle(-18) + 1/60
+  };
+}
+var PRAYER_SUFFIX = {fajr:"ভোর", sunrise:"সকাল", dhuhr:"দুপুর", asr:"বিকাল", maghrib:"সন্ধ্যা", isha:"রাত"};
+function fmtTime(hours, key){
+  var h = Math.floor(hours), min = Math.round((hours - h) * 60);
+  if(min === 60){ min = 0; h += 1; }
+  var suffix = PRAYER_SUFFIX[key] || (h < 5 ? "রাত" : (h < 11 ? "সকাল" : (h < 15 ? "দুপুর" : (h < 18 ? "বিকাল" : "রাত"))));
+  var h12 = h % 12; if(h12 === 0) h12 = 12;
+  return suffix + " " + bn(h12) + ":" + bn(String(min).padStart(2, "0"));
+}
+var timesDateKey = "";
+var todayTimes = null;
+function refreshTimes(){
+  var now = dhakaNow();
+  var key = now.getFullYear() + "-" + now.getMonth() + "-" + now.getDate();
+  if(key === timesDateKey && todayTimes) return;
+  timesDateKey = key;
+  todayTimes = prayerTimes(now);
+  $("prayerGrid").innerHTML = PRAYERS.map(function(p){
+    return '<div class="prayer" id="pr-' + p.key + '"><span class="next-tag">পরের নামাজ</span><div class="pn">' + p.name +
+           '</div><div class="pt">' + fmtTime(todayTimes[p.key], p.key).replace(/^(ভোর|সকাল|দুপুর|বিকাল|সন্ধ্যা|রাত) /, "") + "</div></div>";
+  }).join("");
+}
+function tickPrayer(){
+  refreshTimes();
+  var now = dhakaNow();
+  var nowH = now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600;
+  var order = ["fajr","dhuhr","asr","maghrib","isha"];
+  var next = null, nextH = null, nextClock = null;
+  for(var i = 0; i < order.length; i++){
+    if(todayTimes[order[i]] > nowH){ next = order[i]; nextH = todayTimes[order[i]]; nextClock = nextH; break; }
+  }
+  if(!next){
+    next = "fajr";
+    var tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    nextClock = prayerTimes(tomorrow).fajr;
+    nextH = nextClock + 24;
+  }
+  var nameOf = {};
+  PRAYERS.forEach(function(p){ nameOf[p.key] = p.name; });
+  var remainSec = Math.max(0, Math.round((nextH - nowH) * 3600));
+  var rh = Math.floor(remainSec / 3600), rm = Math.floor(remainSec % 3600 / 60), rs = remainSec % 60;
+  var remainTxt = (rh > 0 ? bn(rh) + " ঘণ্টা " : "") + bn(rm) + " মিনিট " + bn(rs) + " সেকেন্ড";
+  var remainShort = rh > 0 ? bn(rh) + " ঘণ্টা " + bn(rm) + " মিনিট" : bn(rm) + " মিনিট " + bn(rs) + " সেকেন্ড";
+  $("nextName").textContent = nameOf[next];
+  $("nextAt").textContent = "সময়: " + fmtTime(nextClock, next) + (nextH >= 24 ? " (আগামীকাল)" : "");
+  $("nextCount").textContent = remainTxt;
+  $("heroNext").textContent = nameOf[next] + " " + fmtTime(nextClock, next) + " · বাকি " + remainShort;
+  PRAYERS.forEach(function(p){
+    var el = $("pr-" + p.key);
+    if(el) el.classList.toggle("now", p.key === next);
+  });
+}
+tickPrayer();
+setInterval(tickPrayer, 1000);
+
+/* ---------- duas ---------- */
+var DUAS = [
+  {title:"ঘুম থেকে ওঠার দোয়া", pron:"আলহামদু লিল্লাহিল্লাজি আহইয়ানা বা'দা মা আমাতানা ওয়া ইলাইহিন নুশুর।", arabic:"الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+   meaning:"সমস্ত প্রশংসা আল্লাহর, যিনি আমাদের মৃত্যুর (ঘুমের) পর আবার জীবন দিলেন; আর তাঁর দিকেই আমাদের ফিরে যেতে হবে।",
+   src:"সহিহ বুখারি: ৬৩১২"},
+  {title:"খাবার শুরুর দোয়া", pron:"বিসমিল্লাহি ওয়া আলা বারাকাতিল্লাহ।", arabic:"بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ",
+   meaning:"আল্লাহর নামে শুরু করছি এবং আল্লাহর বরকতের ওপর ভরসা করছি।",
+   src:"মুসতাদরাক হাকিম"},
+  {title:"ঘর থেকে বের হওয়ার দোয়া", pron:"বিসমিল্লাহি তাওয়াক্কালতু আলাল্লাহি ওয়া লা হাওলা ওয়া লা কুওয়াতা ইল্লা বিল্লাহ।", arabic:"بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+   meaning:"আল্লাহর নামে বের হচ্ছি, আল্লাহর ওপর ভরসা করলাম। আল্লাহ ছাড়া কোনো শক্তি ও সামর্থ্য নেই।",
+   src:"আবু দাউদ: ৫০৯৫, তিরমিজি: ৩৪২৬"},
+  {title:"বাবা-মায়ের জন্য দোয়া", pron:"রাব্বির হামহুমা কামা রাব্বায়ানি সাগিরা।", arabic:"رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
+   meaning:"হে আমার রব! তাঁদের (বাবা-মায়ের) প্রতি দয়া করুন, যেমন তাঁরা শৈশবে আমাকে লালন-পালন করেছেন।",
+   src:"সূরা আল-ইসরা: ২৪"},
+  {title:"ক্ষমা চাওয়ার দোয়া", pron:"আস্তাগফিরুল্লাহাল্লাজি লা ইলাহা ইল্লা হুয়াল হাইয়্যুল কাইয়্যুমু ওয়া আতুবু ইলাইহি।", arabic:"أَسْتَغْفِرُ اللَّهَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ",
+   meaning:"আমি আল্লাহর কাছে ক্ষমা চাই — তিনি ছাড়া কোনো উপাস্য নেই, তিনি চিরঞ্জীব, সবকিছুর ধারক; আমি তাঁর দিকেই ফিরে আসি।",
+   src:"আবু দাউদ: ১৫১৭, তিরমিজি: ৩৫৭৭"},
+  {title:"রিজিক ও কল্যাণের দোয়া", pron:"আল্লাহুম্মা ইন্নি আসআলুকা ইলমান নাফিআঁ ওয়া রিজকান তাইয়্যিবাঁ ওয়া আমালাম মুতাকাব্বালা।", arabic:"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا",
+   meaning:"হে আল্লাহ! আমি আপনার কাছে উপকারী জ্ঞান, পবিত্র রিজিক এবং কবুল হওয়ার মতো আমল চাই।",
+   src:"ইবনে মাজাহ: ৯২৫"},
+  {title:"দুনিয়া ও আখিরাতের কল্যাণ", pron:"রাব্বানা আতিনা ফিদ্দুনিয়া হাসানাতাঁ ওয়া ফিল আখিরাতি হাসানাতাঁ ওয়া কিনা আজাবান্নার।", arabic:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+   meaning:"হে আমাদের রব! আমাদের দুনিয়াতে কল্যাণ দিন, আখিরাতেও কল্যাণ দিন এবং জাহান্নামের আজাব থেকে রক্ষা করুন।",
+   src:"সূরা আল-বাকারা: ২০১"},
+  {title:"দরুদ শরিফ (জুমার দিনে বেশি পড়ুন)", pron:"আল্লাহুম্মা সাল্লি আলা মুহাম্মাদিঁও ওয়া আলা আলি মুহাম্মাদ, কামা সাল্লাইতা আলা ইবরাহিমা ওয়া আলা আলি ইবরাহিম; ইন্নাকা হামিদুম মাজিদ।", arabic:"اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
+   meaning:"হে আল্লাহ! মুহাম্মাদ (সা.) ও তাঁর পরিবারের ওপর রহমত বর্ষণ করুন, যেমন ইবরাহিম (আ.) ও তাঁর পরিবারের ওপর করেছেন। নিশ্চয়ই আপনি প্রশংসিত, মহিমান্বিত।",
+   src:"সহিহ বুখারি: ৩৩৭০"}
+];
+$("duaList").innerHTML = DUAS.map(function(d){
+  return '<details class="dua"><summary>' + d.title + '<span class="chev">▾</span></summary>' +
+    '<div class="body"><div class="arabic">' + d.arabic + '</div>' +
+    '<div class="dua-pron"><b>উচ্চারণ:</b> ' + d.pron + '</div>' +
+    '<div class="dua-meaning"><b>অর্থ:</b> ' + d.meaning + '</div>' +
+    '<div class="dua-src">উৎস: ' + d.src + "</div></div></details>";
+}).join("");
+(function(){
+  var nowD = dhakaNow();
+  var dayOrd = Math.floor(Date.UTC(nowD.getFullYear(), nowD.getMonth(), nowD.getDate()) / 86400000);
+  var idx = ((dayOrd % DUAS.length) + DUAS.length) % DUAS.length;
+  var d = DUAS[idx];
+  $("dailyArabic").textContent = d.arabic;
+  $("dailyPron").innerHTML = "<b>উচ্চারণ:</b> " + d.pron;
+  $("dailyMeaning").textContent = d.title + " — " + d.meaning;
+  $("dailySrc").textContent = "উৎস: " + d.src;
+})();
+
+/* ---------- tasbih ---------- */
+var ZIKRS = ["সুবহানাল্লাহ", "আলহামদুলিল্লাহ", "আল্লাহু আকবার", "আস্তাগফিরুল্লাহ", "লা ইলাহা ইল্লাল্লাহ"];
+var tasbih = {zikr: ZIKRS[0], target: 33, count: 0, rounds: 0, total: 0};
+function renderChips(){
+  $("zikrChips").innerHTML = ZIKRS.map(function(z){
+    return '<button class="chip' + (z === tasbih.zikr ? " on" : "") + '" aria-pressed="' + (z === tasbih.zikr) + '" data-zikr="' + z + '">' + z + "</button>";
+  }).join("");
+  $("targetChips").innerHTML = [33, 99, 100, 500].map(function(t){
+    return '<button class="chip' + (t === tasbih.target ? " on" : "") + '" aria-pressed="' + (t === tasbih.target) + '" data-target="' + t + '">' + bn(t) + " বার</button>";
+  }).join("");
+  document.querySelectorAll("[data-zikr]").forEach(function(b){
+    b.addEventListener("click", function(){
+      tasbih.zikr = b.getAttribute("data-zikr"); tasbih.count = 0; tasbih.rounds = 0;
+      $("tasbihDone").textContent = ""; renderChips(); renderTasbih();
+    });
+  });
+  document.querySelectorAll("[data-target]").forEach(function(b){
+    b.addEventListener("click", function(){
+      tasbih.target = +b.getAttribute("data-target"); tasbih.count = 0;
+      $("tasbihDone").textContent = ""; renderChips(); renderTasbih();
+    });
+  });
+}
+function renderTasbih(){
+  $("tasbihZikr").textContent = tasbih.zikr;
+  $("tasbihCount").textContent = bn(tasbih.count);
+  $("tasbihOf").textContent = "/ " + bn(tasbih.target);
+  $("tasbihRounds").textContent = bn(tasbih.rounds);
+  $("tasbihTotal").textContent = bn(tasbih.total);
+  $("tasbihBtn").style.setProperty("--p", (tasbih.count / tasbih.target * 100) + "%");
+}
+$("tasbihBtn").addEventListener("click", function(){
+  tasbih.count++; tasbih.total++;
+  $("tasbihDone").textContent = "";
+  if(navigator.vibrate) navigator.vibrate(12);
+  if(tasbih.count >= tasbih.target){
+    tasbih.count = 0; tasbih.rounds++;
+    $("tasbihDone").textContent = "আলহামদুলিল্লাহ! " + bn(tasbih.target) + " বার পূর্ণ — " + bn(tasbih.rounds) + " নম্বর রাউন্ড শেষ।";
+    if(navigator.vibrate) navigator.vibrate([60, 40, 60]);
+  }
+  renderTasbih();
+});
+$("tasbihUndo").addEventListener("click", function(){
+  if(tasbih.count > 0){ tasbih.count--; if(tasbih.total > 0) tasbih.total--; }
+  $("tasbihDone").textContent = "";
+  renderTasbih();
+});
+$("tasbihReset").addEventListener("click", function(){
+  tasbih.count = 0; tasbih.rounds = 0; tasbih.total = 0;
+  $("tasbihDone").textContent = ""; renderTasbih();
+});
+renderChips(); renderTasbih();
+</script>
+
+<script>
+"use strict";
+/* ---------- stories ---------- */
+var STORIES = [
+  {
+    title: "মাঝরাতের রিকশা", img: "assets/safe-night-c.webp", alt: "চাঁদের আলোয় গ্রামের বাড়ি ও পুকুরের ছবি",
+    teaser: "রাত দুটোয় ফাঁকা রাস্তায় একটা রিকশা… চালকের পা দুটো মাটি ছুঁয়ে ছিল না।",
+    mins: 4,
+    body: [
+      "ঢাকায় সেদিন অফিস থেকে বের হতে হতে রাত প্রায় দুটো বেজে গিয়েছিল। রফিক সাহেবের বাসা মিরপুরে, আর এই গভীর রাতে রাস্তায় কোনো বাস নেই, সিএনজিও নেই। মোড়ের চায়ের দোকানটা বন্ধ, শুধু একটা কুকুর ঘুমিয়ে আছে ফুটপাতে। তিনি হাঁটতে শুরু করলেন।",
+      "মিনিট দশেক হাঁটার পর পেছন থেকে রিকশার ঘণ্টির শব্দ এল — টিং টিং। ঘুরে দেখলেন, একটা রিকশা এসে থামল ঠিক তাঁর পাশে। চালক মুখ ঢেকে রেখেছে গামছায়, শুধু চোখ দুটো দেখা যায়। গলা ভারী, যেন অনেক দূর থেকে আসছে — “কই যাইবেন স্যার? উঠেন, পৌঁছাইয়া দেই।”",
+      "রফিক সাহেব উঠে বসলেন। রিকশা চলতে শুরু করল, কিন্তু অদ্ভুত ব্যাপার — রিকশা চলছে, অথচ কোনো শব্দ নেই। চেইনের শব্দ নেই, চাকার শব্দ নেই। শুধু ঘণ্টিটা মাঝে মাঝে নিজে নিজেই বেজে উঠছে, চালক হাত না দিলেও।",
+      "তিনি নিচের দিকে তাকালেন। রাস্তার আলোয় চালকের পা দুটো দেখা যাচ্ছে প্যাডেলের ওপর — কিন্তু পা দুটো প্যাডেল ছুঁয়ে নেই! প্যাডেল ঘুরছে নিজে নিজে, আর পা দুটো ভেসে আছে তার ঠিক উপরে। রফিক সাহেবের বুকের ভেতরটা ধক করে উঠল। তিনি চোখ সরিয়ে সামনে তাকালেন — রাস্তাটা চেনা লাগছে না। মিরপুরের রাস্তায় এত বড় বড় গাছ তো নেই! দুই পাশে শুধু অন্ধকার বাঁশঝাড়, আর দূরে কোথাও শেয়াল ডাকছে।",
+      "“ভাই, রিকশা থামান!” — তিনি চিৎকার করে উঠলেন। চালক ঘুরে তাকাল। গামছার আড়াল থেকে দুটো চোখ জ্বলজ্বল করছে, আর মুখের জায়গাটা… মুখই নেই। শুধু একটা কালো গহ্বর, সেখান থেকে বেরিয়ে এল সেই ভারী গলা — “এত তাড়াতাড়ি নামবেন স্যার? আপনার বাসা তো এখনো অনেক দূর…”",
+      "রফিক সাহেব লাফ দিয়ে নেমে দৌড় দিলেন। পেছনে ঘণ্টির শব্দটা অনেকক্ষণ ধরে শোনা গেল — টিং… টিং… টিং… তারপর হঠাৎ থেমে গেল। যখন তিনি হাঁপাতে হাঁপাতে পরিচিত মোড়ে পৌঁছালেন, ঘড়িতে তখন ভোর পাঁচটা। মাত্র দশ মিনিটের রাস্তা, অথচ কেটে গেছে তিন ঘণ্টা।",
+      "সেই রাতের পর থেকে রফিক সাহেব আর কখনো গভীর রাতে একা রিকশায় ওঠেন না। আর মোড়ের চায়ের দোকানদার বলেন, ওই রাস্তায় বহু বছর আগে এক রিকশাচালক ট্রাকের ধাক্কায় মারা গিয়েছিল — ঠিক রাত দুটোয়। এখনো মাঝে মাঝে গভীর রাতে ঘণ্টির শব্দ শোনা যায়, কিন্তু রিকশা দেখা যায় না।"
+    ]
+  },
+  {
+    title: "পুকুরপাড়ের ডাক", img: "assets/safe-night-b.webp", alt: "পূর্ণিমার রাতে পুকুরপাড়ের ছবি",
+    teaser: "দাদির নিষেধ ছিল — সন্ধ্যার পর পুকুরপাড়ে কেউ নাম ধরে ডাকলে সাড়া দিবি না।",
+    mins: 5,
+    body: [
+      "গ্রামের বাড়িতে গেলেই দাদি একটা কথা বারবার বলতেন — “সন্ধ্যার পর পুকুরপাড়ে যাবি না। আর কেউ নাম ধরে ডাকলে কখনো সাড়া দিবি না।” ছোটবেলায় সুমন এসব শুনে হাসত। বড় হয়ে শহরে চলে যাওয়ার পর তো এসব কথা মনেই ছিল না।",
+      "সেবার ঈদে বাড়ি গিয়ে এক সন্ধ্যায় বন্ধুদের সঙ্গে আড্ডা দিয়ে ফিরতে ফিরতে রাত হয়ে গেল। বাড়ির পেছনের পুকুরপাড়ের রাস্তাটা শর্টকাট — ওটা দিয়ে গেলে পাঁচ মিনিট বাঁচে। চাঁদের আলোয় পুকুরের পানি ঝিকমিক করছে, চারদিক নিস্তব্ধ। সুমন হাঁটতে লাগল।",
+      "মাঝপথে হঠাৎ পেছন থেকে ডাক এল — “সুমন… এই সুমন…” মায়ের গলা! সুমন থমকে দাঁড়াল। মা তো বাড়িতে, এই রাতে পুকুরপাড়ে আসবেন কেন? সে সাড়া দিতে যাচ্ছিল, ঠিক তখনই দাদির কথাটা মনে পড়ল। সে চুপ করে দাঁড়িয়ে রইল।",
+      "ডাকটা আবার এল, এবার আরও কাছে — “সুমন, দাঁড়া বাবা, আমি আসছি…” গলাটা মায়ের মতোই, কিন্তু কেমন যেন টেনে টেনে বলা, যেন কেউ মায়ের গলা নকল করার চেষ্টা করছে। সুমন পেছনে না তাকিয়ে হাঁটতে শুরু করল, দ্রুত। পেছনে পায়ের শব্দ — ছপ… ছপ… ছপ… যেন কেউ ভেজা পায়ে হেঁটে আসছে পুকুর থেকে উঠে।",
+      "সে দৌড় দিল। বাড়ির উঠানে ঢুকে পেছনে তাকিয়ে দেখল — কেউ নেই। কিন্তু পুকুরপাড়ের কাদায় ভেজা পায়ের ছাপ, উঠানের মুখ পর্যন্ত এসে থেমে গেছে। পায়ের ছাপগুলো উল্টো — গোড়ালি সামনে, আঙুল পেছনে।",
+      "ঘরে ঢুকে দেখে মা ঘুমিয়ে আছেন, দাদি জায়নামাজে। সুমন কাঁপা গলায় সব বলল। দাদি শুধু বললেন, “সাড়া দিসনি তো? ভালো করেছিস। সাড়া দিলে ও তোকে পানির নিচে নিয়ে যেত। ওই পুকুরে পঞ্চাশ বছর আগে এক বউ ডুবে মরেছিল — তারপর থেকে ও মানুষের আপনজনের গলায় ডাকে।”",
+      "সেই রাত থেকে সুমন আর কখনো সন্ধ্যার পর পুকুরপাড়ের রাস্তা নেয় না। আর গ্রামে গেলে দাদির কথাটা এখন সে নিজেই ছোটদের বলে — “কেউ নাম ধরে ডাকলে সাড়া দিবি না। কখনো না।”"
+    ]
+  },
+  {
+    title: "বন্ধ ঘরের ফোন", img: "assets/safe-horror-b.webp", alt: "রাতে পুরনো পরিত্যক্ত বাড়ির ছবি",
+    teaser: "দাদার পুরনো ঘরটা বিশ বছর ধরে বন্ধ। অথচ রাত তিনটায় ভেতর থেকে ফোন বাজে।",
+    mins: 4,
+    body: [
+      "নানাবাড়ির দোতলার কোণের ঘরটা নানা মারা যাওয়ার পর থেকে বন্ধ। বিশ বছর ধরে কেউ ঢোকেনি। দরজায় বড় তালা, জানালায় পর্দা টানা। তানিয়া ছোটবেলা থেকে শুনে এসেছে — ওই ঘরে ঢুকতে নেই।",
+      "সেবার নানাবাড়ি বেড়াতে গিয়ে প্রথম রাতেই ঘটনাটা ঘটল। রাত তখন প্রায় তিনটা। তানিয়া পানি খেতে উঠেছে, হঠাৎ শুনল — বন্ধ ঘরটার ভেতর থেকে ফোন বাজার শব্দ! পুরনো দিনের ল্যান্ডফোনের মতো ক্রিং… ক্রিং… ক্রিং…",
+      "সে দরজার সামনে গিয়ে দাঁড়াল। শব্দটা স্পষ্ট ভেতর থেকে আসছে। তারপর হঠাৎ থেমে গেল। আর তারপর — ভেতর থেকে কারো হাঁটার শব্দ। ধীরে, ভারী পায়ে, দরজার দিকে এগিয়ে আসছে। তানিয়ার হাত-পা ঠান্ডা হয়ে গেল। পায়ের শব্দটা দরজার ঠিক ওপাশে এসে থামল।",
+      "তারপর দরজার নিচের ফাঁক দিয়ে বেরিয়ে এল একটা কাগজ। কাঁপা হাতে তানিয়া কাগজটা তুলল। তাতে কাঁপা কাঁপা হাতের লেখায় মাত্র তিনটি শব্দ — “ফোনটা ধরো না।”",
+      "সে চিৎকার করে সবাইকে ডাকল। মামা এসে তালা খুললেন। ঘরটা ধুলোয় ভরা, আসবাব ঢাকা সাদা কাপড়ে। কোণে পুরনো টেবিলে ল্যান্ডফোনটা রাখা — তারটা কাটা, বহু বছর আগেই। ধুলোর ওপর কারো পায়ের ছাপ নেই। শুধু ফোনের রিসিভারটা টেবিলের ওপর নামানো — যেন কেউ একটু আগেই কথা শেষ করে রেখেছে।",
+      "মামা পরে বলেছিলেন, নানা মারা যাওয়ার আগের রাতে ওই ফোনে একটা কল এসেছিল। নানা ফোন ধরে অনেকক্ষণ চুপ করে ছিলেন, তারপর বলেছিলেন — “আমি আসছি।” পরদিন ভোরে তাঁকে মৃত পাওয়া যায়, রিসিভারটা হাতে ধরা অবস্থায়।",
+      "তানিয়া এখনো মাঝে মাঝে ভাবে — সেই রাতে ফোনটা ধরলে ওপাশ থেকে কে কথা বলত? আর কাগজটা কে লিখেছিল — সতর্ক করতে, নাকি ফাঁদ পাততে? উত্তরটা সে জানে না। জানতেও চায় না।"
+    ]
+  },
+  {
+    title: "শেষ বাসের যাত্রী", img: "assets/safe-night-d.webp", alt: "কুয়াশাচ্ছন্ন রাতে গ্রামের পথের ছবি",
+    teaser: "রাত বারোটার শেষ বাসে মাত্র দুজন যাত্রী ছিল। কন্ডাক্টর ভাড়া নিল তিনজনের।",
+    mins: 5,
+    isNew: true,
+    body: [
+      "কমলাপুর থেকে মিরপুরের শেষ বাসটা ছাড়ে রাত বারোটায়। সেদিন বৃষ্টি পড়ছিল ঝমঝম করে, বাসে যাত্রী বলতে শুধু হাসান আর পেছনের সিটে বসা এক বৃদ্ধা। কন্ডাক্টর ভাড়া নিতে এসে হাসানের কাছ থেকে টাকা নিল, তারপর বৃদ্ধার দিকে তাকিয়ে থমকে গেল। মুখটা ফ্যাকাশে হয়ে গেল তার। সে কিছু না বলে সামনে চলে গেল।",
+      "কারওয়ান বাজার পার হওয়ার পর বাসটা হঠাৎ থেমে গেল ফাঁকা রাস্তায়। ড্রাইভার বলল, ইঞ্জিন গরম হয়ে গেছে, পাঁচ মিনিট লাগবে। বৃষ্টির শব্দের মধ্যে হাসান শুনল, পেছন থেকে কেউ ফিসফিস করে তার নাম ধরে ডাকছে — “হাসান… হাসান…” সে ঘুরে তাকাল। বৃদ্ধা জানালা দিয়ে বাইরে তাকিয়ে আছেন, ঠোঁট নড়ছে না। অথচ ডাকটা আসছে ঠিক তাঁর দিক থেকেই।",
+      "হাসান সিট ছেড়ে সামনে গিয়ে কন্ডাক্টরের পাশে দাঁড়াল। কন্ডাক্টর নিচু গলায় বলল, “ভাই, পেছনে তাকাইয়েন না। এই বাসে প্রতি বৃহস্পতিবার রাতে উনি ওঠেন। দশ বছর আগে এই রুটেই এক বৃদ্ধা বাসের নিচে পড়ে মারা গিয়েছিলেন, ঠিক এই জায়গাটায়।” হাসানের গলা শুকিয়ে গেল। “তাহলে ভাড়া নিলেন না কেন?” কন্ডাক্টর বলল, “ভাড়া নিছি ভাই। আপনার কাছ থেকে। উনার ভাড়াটাও আপনিই দিছেন — টাকাটা গুনে দেখেন।”",
+      "হাসান পকেটে হাত দিল। সে দিয়েছিল একটা একশ টাকার নোট, ভাড়া ত্রিশ টাকা, ফেরত পাওয়ার কথা সত্তর টাকা। কন্ডাক্টর তাকে ফেরত দিয়েছিল মাত্র চল্লিশ টাকা। তখন খেয়াল করেনি। এখন বুঝল — বাকি ত্রিশ টাকা গেছে পেছনের যাত্রীর ভাড়ায়।",
+      "বাস আবার চলতে শুরু করল। হাসান আর পেছনে তাকায়নি। মিরপুর দশ নম্বরে নামার সময় সাহস করে একবার তাকাল — পেছনের সিট খালি। শুধু সিটের ওপর ভেজা পায়ের ছাপ, আর জানালার কাচে আঙুল দিয়ে লেখা দুটি শব্দ — “ধন্যবাদ বাবা।”",
+      "সেই রাতের পর থেকে হাসান আর কখনো শেষ বাসে ওঠে না। আর কন্ডাক্টরদের কাছে শোনা যায়, বৃহস্পতিবার রাতে এখনো কেউ কেউ পেছনের সিটে সাদা শাড়ি পরা বৃদ্ধাকে বসে থাকতে দেখে। ভাড়া চাইলে তিনি শুধু হাসেন — আর পাশের যাত্রীর পকেট থেকে টাকাটা এমনিতেই কমে যায়।"
+    ]
+  },
+  {
+    title: "আয়নার ওপাশে", img: "assets/horror.webp", alt: "পূর্ণিমার রাতে পুকুরপাড়ে পুরনো বাড়ির ছবি",
+    teaser: "নতুন বাসার বাথরুমের আয়নায় নিজের প্রতিবিম্বটা এক সেকেন্ড দেরিতে নড়ে।",
+    mins: 4,
+    isNew: true,
+    body: [
+      "উত্তরার নতুন ফ্ল্যাটে ওঠার প্রথম সপ্তাহেই নুসরাত ব্যাপারটা খেয়াল করল। বাথরুমের বড় আয়নাটার সামনে দাঁড়ালে তার প্রতিবিম্বটা যেন এক মুহূর্ত দেরিতে নড়ে। মাথা ঘোরালে প্রতিবিম্ব ঘোরে তার এক সেকেন্ড পরে। প্রথমে ভাবল চোখের ভুল, ঘুম কম হচ্ছে বলে এমন লাগছে।",
+      "এক রাতে দাঁত ব্রাশ করতে করতে সে হঠাৎ থেমে গেল। আয়নার ভেতরের নুসরাত থামল না — সে ব্রাশ করতেই থাকল, তারপর ধীরে ধীরে মুখ তুলে সরাসরি তাকাল আসল নুসরাতের চোখের দিকে। আর হাসল। সেই হাসি নুসরাতের মুখে ছিল না।",
+      "সে চিৎকার করে বেরিয়ে এল। স্বামী রিয়াদ এসে আয়নার সামনে দাঁড়াল — সব স্বাভাবিক। রিয়াদ হেসে বলল, “ভূতের সিনেমা বেশি দেখো তুমি।” কিন্তু সেই রাতে ঘুমানোর আগে নুসরাত বাথরুমের দরজাটা বাইরে থেকে ছিটকিনি দিয়ে রাখল।",
+      "রাত তিনটার দিকে ঘুম ভাঙল টোকা দেওয়ার শব্দে। ঠক… ঠক… ঠক… শব্দটা আসছে বাথরুমের দরজার ওপাশ থেকে। তারপর দরজার নিচের ফাঁক দিয়ে একটা ছায়া সরে গেল — যেন কেউ দরজার ওপাশে দাঁড়িয়ে আছে। তারপর শোনা গেল নুসরাতের নিজের গলা, দরজার ওপাশ থেকে — “দরজাটা খোলো। আমি বাইরে আটকে গেছি।”",
+      "নুসরাত বিছানায় জমে গেল। পাশে রিয়াদ ঘুমাচ্ছে। দরজার ওপাশের গলাটা এবার কাঁদো কাঁদো — “আমিই আসল নুসরাত। বিছানায় যে শুয়ে আছে, সে আমি না। দরজা খোলো, প্রমাণ করে দিচ্ছি।” ঠিক তখনই রিয়াদ ঘুমের মধ্যে পাশ ফিরল, আর নুসরাত দেখল — রিয়াদের পাশে শুয়ে থাকা নিজের হাতটা… তার নিজের হাত তো কম্বলের নিচে। তাহলে রিয়াদের গায়ে হাত রেখে শুয়ে আছে কে?",
+      "সে আর কিছু মনে করতে পারে না। জ্ঞান ফিরলে দেখে সকাল, রিয়াদ পানি ছিটাচ্ছে মুখে। বাথরুমের দরজা খোলা, আয়নাটা ফাটল ধরা — মাঝখান থেকে চিড় গেছে পুরোটা। সেই দিনই তারা ফ্ল্যাট ছেড়ে দেয়। বাড়িওয়ালা পরে স্বীকার করেছিলেন, আগের ভাড়াটিয়া মেয়েটি ওই বাথরুমেই মারা গিয়েছিল — আয়নার সামনে দাঁড়িয়ে থাকা অবস্থায়।",
+      "নুসরাত এখন আয়নায় বেশিক্ষণ তাকায় না। আর মাঝে মাঝে, খুব ক্লান্ত থাকলে, তার মনে হয় প্রতিবিম্বটা যেন আজও এক সেকেন্ড দেরিতে নড়ে — যেন ওপাশের কেউ এখনো তার জায়গাটা নেওয়ার অপেক্ষায় আছে।"
+    ]
+  },
+  {
+    title: "বাঁশঝাড়ের বাঁশি", img: "assets/safe-night.webp", alt: "চাঁদের আলোয় বাঁশঝাড় ও গ্রামের বাড়ির ছবি",
+    teaser: "মধ্যরাতে বাঁশঝাড় থেকে বাঁশির সুর ভেসে আসে। সুরটা অনুসরণ করলেই বিপদ।",
+    mins: 5,
+    isNew: true,
+    body: [
+      "চর এলাকার গ্রামে রফিকুলের বাড়ির পেছনেই বিশাল বাঁশঝাড়। গ্রামের বুড়োরা বলেন, অমাবস্যার রাতে ওই বাঁশঝাড় থেকে বাঁশির সুর ভেসে আসে। যে সেই সুর শুনে বাইরে বের হয়, সে আর ফেরে না — কিংবা ফিরলেও সে আর আগের মানুষ থাকে না। রফিকুল এসব কথা শুনে হাসত। শহরে পড়াশোনা করা ছেলে, ভূতে বিশ্বাস নেই।",
+      "সেবার অমাবস্যার রাতে সত্যিই সুরটা এল। রাত তখন প্রায় একটা। করুণ, টানা একটা সুর — যেন কেউ অনেক দূর থেকে ডাকছে। রফিকুল বিছানায় উঠে বসল। সুরটা অদ্ভুতভাবে টানছে তাকে। সে টর্চ নিয়ে বেরিয়ে পড়ল, দেখবে কে বাজায় এই রাতে।",
+      "বাঁশঝাড়ের কাছে যেতেই সুরটা আরও স্পষ্ট হলো, কিন্তু বাজনদারকে দেখা যাচ্ছে না। টর্চের আলোয় শুধু বাঁশের গোড়া আর কুয়াশা। সুরটা যেন সরে সরে যাচ্ছে — যত এগোয়, তত দূরে সরে। রফিকুল বাঁশঝাড়ের ভেতরে ঢুকে পড়ল।",
+      "হঠাৎ সুর থেমে গেল। চারদিক একদম নিস্তব্ধ — ঝিঁঝিঁ পোকার ডাকও নেই। টর্চের আলোয় রফিকুল দেখল, সামনের বাঁশগুলোর ফাঁকে কেউ দাঁড়িয়ে আছে। লম্বা, অস্বাভাবিক লম্বা একটা ছায়া — বাঁশের সমান উঁচু। ছায়াটার হাতে বাঁশি, কিন্তু মুখের জায়গায় শুধু দুটো জ্বলজ্বলে চোখ, অনেক উঁচুতে।",
+      "রফিকুল দৌড় দিল। পেছনে বাঁশ ভাঙার শব্দ — মট… মট… মট… যেন বিশাল কিছু বাঁশঝাড় ভেঙে তার পেছনে আসছে। বাড়ির উঠানে ঢুকে সে দরজা বন্ধ করে মাকে ডাকল। মা দরজা খুলে তাকে দেখেই আঁতকে উঠলেন — রফিকুলের সারা গায়ে বাঁশের কাঁটার আঁচড়, আর চুলে আটকে আছে বাঁশের শুকনো পাতা। অথচ সে বাঁশঝাড়ে ঢুকেছিল মাত্র পাঁচ মিনিটের জন্য। ঘড়িতে তখন ভোর চারটা।",
+      "পরদিন গ্রামের মুরব্বি বললেন, ওটা বাঁশঝাড়ের “বাঁশিওয়ালা” — বহু বছর আগে এক বাঁশিওয়ালা ওই ঝাড়ে মারা গিয়েছিল, তারপর থেকে অমাবস্যায় সে সুর বাজিয়ে মানুষ ডাকে। রফিকুল বেঁচে গেছে কারণ সে পেছনে তাকায়নি। “তাকালে ওর চোখে চোখ পড়ত, আর তখন তুই নিজেই ওর পেছনে হাঁটতে শুরু করতি।”",
+      "রফিকুল এখন শহরেই থাকে। গ্রামে গেলে অমাবস্যার রাতে সে কানে তুলো দিয়ে ঘুমায়। কারণ সুরটা সে আজও শোনে — শহরের বাসাতেও, গভীর রাতে, জানালার বাইরে থেকে। যেন বাঁশিওয়ালা তার ঠিকানা জেনে গেছে।"
+    ]
+  }
+];
+var readerFont = 18.5;
+$("storyList").innerHTML = STORIES.map(function(s, i){
+  return '<button class="story-card" data-story="' + i + '">' +
+    '<img class="simg" src="' + s.img + '" alt="' + s.alt + '" loading="lazy" />' +
+    '<span class="sbody"><span class="moon">☾ ভৌতিক জগৎ' + (s.isNew ? '<span class="newtag">নতুন গল্প</span>' : "") +
+    '</span><b>' + s.title + "</b><p>" + s.teaser + "</p>" +
+    '<span class="meta"><span>পড়তে লাগবে ~' + bn(s.mins) + ' মিনিট</span><span>পড়ুন →</span></span></span></button>';
+}).join("");
+var currentStory = 0;
+function openStory(i){
+  currentStory = ((i % STORIES.length) + STORIES.length) % STORIES.length;
+  var s = STORIES[currentStory];
+  $("readerTitle").textContent = s.title;
+  $("readerMeta").textContent = "ভৌতিক জগৎ · গল্প " + bn(currentStory + 1) + " / " + bn(STORIES.length) +
+    " · পড়তে লাগবে প্রায় " + bn(s.mins) + " মিনিট · কাল্পনিক গল্প";
+  $("readerBody").innerHTML = s.body.map(function(p){ return "<p>" + p + "</p>"; }).join("");
+  $("readerNext").textContent = currentStory === STORIES.length - 1 ? "প্রথম গল্পটা আবার পড়ুন →" : "পরের গল্প: " + STORIES[currentStory + 1].title + " →";
+  $("storyListWrap").style.display = "none";
+  $("readerWrap").style.display = "block";
+  window.scrollTo({top:0, behavior:"instant"});
+}
+document.querySelectorAll("[data-story]").forEach(function(b){
+  b.addEventListener("click", function(){ openStory(+b.getAttribute("data-story")); });
+});
+function closeReader(){
+  $("readerWrap").style.display = "none";
+  $("storyListWrap").style.display = "block";
+  window.scrollTo({top:0, behavior:"instant"});
+}
+$("readerBack").addEventListener("click", closeReader);
+$("readerBack2").addEventListener("click", closeReader);
+$("readerNext").addEventListener("click", function(){ openStory(currentStory + 1); });
+$("fontPlus").addEventListener("click", function(){
+  readerFont = Math.min(23, readerFont + 1.5);
+  $("readerBody").style.fontSize = readerFont + "px";
+});
+$("fontMinus").addEventListener("click", function(){
+  readerFont = Math.max(15.5, readerFont - 1.5);
+  $("readerBody").style.fontSize = readerFont + "px";
+});
+
+/* ---------- product categories ---------- */
+var CATS = [
+  {name:"রান্নাঘরের গ্যাজেট", color:"#e86a10", tip:"ভেজিটেবল কাটার, মিনি ব্লেন্ডার, ইলেকট্রিক কেটলি — এসব কেনার আগে দেখুন: ব্লেড স্টেইনলেস স্টিল কিনা, ওয়াট কত, আর খুচরা যন্ত্রাংশ পাওয়া যায় কিনা। সস্তা প্লাস্টিকের গ্যাজেট দুই মাসেই ভেঙে যায়; একটু বেশি দামে টেকসইটা নেওয়াই লাভ।"},
+  {name:"মোবাইল অ্যাক্সেসরিজ", color:"#1463b8", tip:"পাওয়ার ব্যাংক কিনলে আসল ক্যাপাসিটি (mAh) যাচাই করুন — গায়ে লেখা সংখ্যার চেয়ে আসল ক্ষমতা সাধারণত কম থাকে। চার্জার-ক্যাবলে ফাস্ট চার্জিং সাপোর্ট আর ওয়ারেন্টি আছে কিনা দেখে নিন।"},
+  {name:"বাসার কাজের জিনিস", color:"#0b7a55", tip:"মপ, অর্গানাইজার, স্টোরেজ বক্স — মাপটা আগে মেপে নিন, ছবিতে বড় দেখালেও হাতে পেয়ে ছোট হতে পারে। রিভিউতে ক্রেতাদের তোলা ছবি দেখলে আসল আকার বোঝা যায়।"},
+  {name:"স্বাস্থ্য ও যত্ন", color:"#c2185b", tip:"ট্রিমার, ওজন মাপার মেশিন, ম্যাসাজার — ব্যাটারি ব্যাকআপ আর চার্জিং টাইপ (টাইপ-সি হলে সুবিধা) দেখুন। ত্বকে লাগানোর পণ্যে মেয়াদ আর উপাদান অবশ্যই যাচাই করুন।"},
+  {name:"পোশাক ও ফ্যাশন", color:"#7b1fa2", tip:"অনলাইনে পোশাক কিনলে সাইজ চার্ট মিলিয়ে নিন — ব্র্যান্ডভেদে মাপ বদলায়। কাপড়ের উপাদান (কটন নাকি পলিয়েস্টার) আর রঙ ফেরতের নিয়ম আগেই পড়ে নিন।"},
+  {name:"বাচ্চাদের জিনিস", color:"#00838f", tip:"খেলনা কিনলে বয়স অনুযায়ী নিরাপদ কিনা, ছোট যন্ত্রাংশ আছে কিনা দেখুন। ব্যাটারিচালিত খেলনায় ব্যাটারি আলাদা কিনতে হবে কিনা জেনে নিন।"}
+];
+var bagSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>';
+$("catList").innerHTML = CATS.map(function(c){
+  return '<details class="cat"><summary><span class="ci" style="background:' + c.color + '">' + bagSvg +
+    "</span>" + c.name + '</summary><div class="body">' + c.tip + "</div></details>";
+}).join("");
+</script>
+
+<script>
+"use strict";
+document.querySelectorAll("input").forEach(function(el){
+  el.addEventListener("input", function(){ el.classList.remove("err"); });
+});
+/* ---------- discount ---------- */
+function calcDiscount(){
+  var price = num("discPrice"), pct = Math.min(100, num("discPct")), ship = num("discShip");
+  if(!price){
+    $("discSaved").textContent = money(0);
+    $("discFinal").textContent = money(0);
+    return;
+  }
+  var saved = price * pct / 100;
+  $("discSaved").textContent = money(saved);
+  $("discFinal").textContent = money(price - saved + ship);
+}
+["discPrice","discPct","discShip"].forEach(function(id){ $(id).addEventListener("input", calcDiscount); });
+
+/* ---------- wishlist ---------- */
+var wish = [];
+function renderWish(){
+  $("wishList").innerHTML = wish.map(function(w, i){
+    return '<li><span class="nm">' + esc(w.name) + '</span><span class="pr">' + money(w.price) +
+      '</span><button class="del" data-wish-del="' + i + '" aria-label="মুছে ফেলুন">✕</button></li>';
+  }).join("");
+  $("wishEmpty").style.display = wish.length ? "none" : "block";
+  $("wishTotal").textContent = money(wish.reduce(function(a, w){ return a + w.price; }, 0));
+  document.querySelectorAll("[data-wish-del]").forEach(function(b){
+    b.addEventListener("click", function(){ wish.splice(+b.getAttribute("data-wish-del"), 1); renderWish(); });
+  });
+}
+$("wishAdd").addEventListener("click", function(){
+  var name = $("wishName").value.trim(), price = num("wishPrice");
+  if(!markErr("wishName", !name)) return;
+  if(!markErr("wishPrice", !price)) return;
+  wish.push({name:name, price:price});
+  $("wishName").value = ""; $("wishPrice").value = "";
+  renderWish(); $("wishName").focus();
+});
+renderWish();
+["wishName","wishPrice"].forEach(function(id){ $(id).addEventListener("keydown", function(e){ if(e.key === "Enter") $("wishAdd").click(); }); });
+
+/* ---------- bazar ---------- */
+var bazar = [];
+function renderBazar(){
+  $("bazarList").innerHTML = bazar.map(function(b, i){
+    return '<li><span class="nm">' + esc(b.name) + " <small style=\"color:var(--muted)\">(" +
+      bn(b.qty) + " × " + money(b.price) + ')</small></span><span class="pr">' + money(b.qty * b.price) +
+      '</span><button class="del" data-bazar-del="' + i + '" aria-label="মুছে ফেলুন">✕</button></li>';
+  }).join("");
+  $("bazarEmpty").style.display = bazar.length ? "none" : "block";
+  $("bazarTotal").textContent = money(bazar.reduce(function(a, b){ return a + b.qty * b.price; }, 0));
+  document.querySelectorAll("[data-bazar-del]").forEach(function(btn){
+    btn.addEventListener("click", function(){ bazar.splice(+btn.getAttribute("data-bazar-del"), 1); renderBazar(); });
+  });
+}
+$("bazarAdd").addEventListener("click", function(){
+  var name = $("bazarName").value.trim(), qty = num("bazarQty"), price = num("bazarPrice");
+  if(!markErr("bazarName", !name)) return;
+  if(!markErr("bazarQty", !qty)) return;
+  if(!markErr("bazarPrice", !price)) return;
+  bazar.push({name:name, qty:qty, price:price});
+  $("bazarName").value = ""; $("bazarQty").value = ""; $("bazarPrice").value = "";
+  renderBazar(); $("bazarName").focus();
+});
+renderBazar();
+["bazarName","bazarQty","bazarPrice"].forEach(function(id){ $(id).addEventListener("keydown", function(e){ if(e.key === "Enter") $("bazarAdd").click(); }); });
+
+/* ---------- budget ---------- */
+$("income").addEventListener("input", function(){
+  var inc = num("income");
+  $("budNeed").textContent = money(inc * 0.5);
+  $("budWant").textContent = money(inc * 0.3);
+  $("budSave").textContent = money(inc * 0.2);
+});
+
+/* ---------- EMI ---------- */
+function calcEmi(){
+  var amt = num("emiAmt"), rate = num("emiRate"), months = Math.round(num("emiMonths"));
+  if(!amt || !months){
+    $("emiMonthly").textContent = money(0);
+    $("emiInterest").textContent = money(0);
+    $("emiTotal").textContent = money(0);
+    return;
+  }
+  var r = rate / 100 / 12;
+  var monthly = r > 0 ? amt * r * Math.pow(1 + r, months) / (Math.pow(1 + r, months) - 1) : amt / months;
+  $("emiMonthly").textContent = money(monthly);
+  $("emiInterest").textContent = money(monthly * months - amt);
+  $("emiTotal").textContent = money(monthly * months);
+}
+["emiAmt","emiRate","emiMonths"].forEach(function(id){ $(id).addEventListener("input", calcEmi); });
+
+/* ---------- percent change ---------- */
+function calcPct(){
+  var oldP = num("pctOld"), newP = num("pctNew");
+  if(!oldP || !newP){
+    $("pctResult").textContent = "—";
+    $("pctExplain").textContent = "দুটি দাম বসালেই হিসাব দেখাবে।";
+    return;
+  }
+  var diff = (newP - oldP) / oldP * 100;
+  var abs = Math.abs(diff).toFixed(1).replace(/\.0$/, "");
+  if(diff > 0){
+    $("pctResult").textContent = bn(abs) + "% বেড়েছে";
+    $("pctExplain").textContent = money(oldP) + " থেকে " + money(newP) + " — বাড়তি " + money(newP - oldP) + "।";
+  } else if(diff < 0){
+    $("pctResult").textContent = bn(abs) + "% কমেছে";
+    $("pctExplain").textContent = money(oldP) + " থেকে " + money(newP) + " — সাশ্রয় " + money(oldP - newP) + "।";
+  } else {
+    $("pctResult").textContent = "দাম একই আছে";
+    $("pctExplain").textContent = "কোনো পরিবর্তন হয়নি।";
+  }
+}
+["pctOld","pctNew"].forEach(function(id){ $(id).addEventListener("input", calcPct); });
+
+/* ---------- quiz ---------- */
+var QUIZ = [
+  {q:"বাংলাদেশের জাতীয় ফল কোনটি?", opts:["আম","কাঁঠাল","লিচু","কলা"], ans:1,
+   why:"কাঁঠাল বাংলাদেশের জাতীয় ফল। জাতীয় ফুল শাপলা, আর জাতীয় পশু রয়েল বেঙ্গল টাইগার।"},
+  {q:"বাংলাদেশ স্বাধীন হয় কোন সালে?", opts:["১৯৪৭","১৯৫২","১৯৭১","১৯৭২"], ans:2,
+   why:"১৯৭১ সালের ১৬ ডিসেম্বর বিজয়ের মাধ্যমে বাংলাদেশ স্বাধীন হয়।"},
+  {q:"পবিত্র কুরআনের প্রথম সূরা কোনটি?", opts:["সূরা বাকারা","সূরা ফাতিহা","সূরা ইখলাস","সূরা ইয়াসিন"], ans:1,
+   why:"সূরা আল-ফাতিহা কুরআনের প্রথম সূরা — নামাজের প্রতিটি রাকাতে এটি পড়া হয়।"},
+  {q:"বিশ্বের সবচেয়ে বড় ম্যানগ্রোভ বন কোনটি?", opts:["আমাজন","সুন্দরবন","কঙ্গো বন","তাইগা"], ans:1,
+   why:"সুন্দরবন বিশ্বের সবচেয়ে বড় ম্যানগ্রোভ বন, রয়েল বেঙ্গল টাইগারের আবাস।"},
+  {q:"রমজান হিজরি বছরের কততম মাস?", opts:["সপ্তম","অষ্টম","নবম","দশম"], ans:2,
+   why:"রমজান হিজরি সনের নবম মাস — এই মাসেই পবিত্র কুরআন নাজিল হয়।"},
+  {q:"কক্সবাজার সমুদ্রসৈকত কেন বিখ্যাত?", opts:["সবচেয়ে গভীর","বিশ্বের দীর্ঘতম প্রাকৃতিক বালুকাময় সৈকত","সবচেয়ে ঠান্ডা পানি","প্রবাল দ্বীপের জন্য"], ans:1,
+   why:"কক্সবাজার বিশ্বের দীর্ঘতম প্রাকৃতিক বালুকাময় সমুদ্রসৈকত হিসেবে পরিচিত।"},
+  {q:"ভাষা আন্দোলন কোন সালে হয়েছিল?", opts:["১৯৪৮","১৯৫২","১৯৬৯","১৯৭১"], ans:1,
+   why:"১৯৫২ সালের ২১ ফেব্রুয়ারি বাংলাকে রাষ্ট্রভাষা করার দাবিতে ছাত্ররা শহিদ হন — দিনটি এখন আন্তর্জাতিক মাতৃভাষা দিবস।"},
+  {q:"ইসলামের পাঁচটি স্তম্ভের প্রথমটি কী?", opts:["নামাজ","রোজা","কালিমা (ঈমান)","হজ"], ans:2,
+   why:"প্রথম স্তম্ভ কালিমা — আল্লাহ ছাড়া কোনো উপাস্য নেই এবং মুহাম্মদ (সা.) আল্লাহর রাসূল, এই সাক্ষ্য দেওয়া।"},
+  {q:"বাংলাদেশের প্রথম প্রধানমন্ত্রী কে ছিলেন?", opts:["শেখ মুজিবুর রহমান","তাজউদ্দীন আহমদ","জিয়াউর রহমান","খন্দকার মোশতাক"], ans:1,
+   why:"তাজউদ্দীন আহমদ বাংলাদেশের প্রথম প্রধানমন্ত্রী — মুক্তিযুদ্ধের সময় মুজিবনগর সরকারের নেতৃত্ব দেন।"},
+  {q:"এক বছরে কয়টি ঋতু বাংলাদেশে?", opts:["চারটি","পাঁচটি","ছয়টি","বারোটি"], ans:2,
+   why:"বাংলাদেশ ষড়ঋতুর দেশ — গ্রীষ্ম, বর্ষা, শরৎ, হেমন্ত, শীত ও বসন্ত।"},
+  {q:"বাংলাদেশের জাতীয় পাখি কোনটি?", opts:["কাক","দোয়েল","শালিক","ময়না"], ans:1,
+   why:"দোয়েল বাংলাদেশের জাতীয় পাখি — ভোরে এর শিস শোনা যায় গ্রামবাংলায়।"},
+  {q:"পবিত্র কুরআনের সবচেয়ে বড় সূরা কোনটি?", opts:["সূরা ইয়াসিন","সূরা কাহফ","সূরা বাকারা","সূরা মুলক"], ans:2,
+   why:"সূরা আল-বাকারা কুরআনের সবচেয়ে বড় সূরা — এতে ২৮৬টি আয়াত আছে।"},
+  {q:"পদ্মা সেতুর দৈর্ঘ্য প্রায় কত?", opts:["৩ কিলোমিটার","৬.১৫ কিলোমিটার","১০ কিলোমিটার","১৫ কিলোমিটার"], ans:1,
+   why:"পদ্মা সেতু প্রায় ৬.১৫ কিলোমিটার লম্বা — দেশের সবচেয়ে বড় সেতু।"},
+  {q:"মানবজাতির প্রথম নবী কে?", opts:["নূহ (আ.)","ইবরাহিম (আ.)","আদম (আ.)","মুসা (আ.)"], ans:2,
+   why:"আদম (আ.) মানবজাতির প্রথম মানুষ ও প্রথম নবী।"},
+  {q:"“আমার সোনার বাংলা” গানটির রচয়িতা কে?", opts:["কাজী নজরুল ইসলাম","রবীন্দ্রনাথ ঠাকুর","জসীমউদ্দীন","লালন শাহ"], ans:1,
+   why:"জাতীয় সংগীত “আমার সোনার বাংলা” রবীন্দ্রনাথ ঠাকুরের লেখা।"},
+  {q:"হজ পালন করা হয় হিজরি কোন মাসে?", opts:["রমজান","শাওয়াল","জিলকদ","জিলহজ"], ans:3,
+   why:"জিলহজ মাসের ৮ থেকে ১৩ তারিখে হজের আনুষ্ঠানিকতা পালন করা হয়।"},
+  {q:"মুক্তিযুদ্ধে বীরশ্রেষ্ঠ উপাধি পেয়েছেন কয়জন?", opts:["৫ জন","৭ জন","৯ জন","১১ জন"], ans:1,
+   why:"সাতজন বীরশ্রেষ্ঠ — তাঁরা সবাই মুক্তিযুদ্ধে শহিদ হয়েছেন।"},
+  {q:"পবিত্র কাবা শরিফ কোন শহরে অবস্থিত?", opts:["মদিনা","জেরুজালেম","মক্কা","তায়েফ"], ans:2,
+   why:"কাবা শরিফ মক্কা নগরীতে — সারা বিশ্বের মুসলমানরা এর দিকে মুখ করে নামাজ পড়েন।"},
+  {q:"আয়তনে বাংলাদেশের সবচেয়ে বড় জেলা কোনটি?", opts:["ঢাকা","চট্টগ্রাম","রাঙ্গামাটি","খুলনা"], ans:2,
+   why:"রাঙ্গামাটি আয়তনে দেশের সবচেয়ে বড় জেলা — পাহাড় আর কাপ্তাই হ্রদের জেলা।"},
+  {q:"সূরা ইখলাসে কয়টি আয়াত আছে?", opts:["৩টি","৪টি","৫টি","৭টি"], ans:1,
+   why:"সূরা ইখলাসে ৪টি আয়াত — এর ফজিলত কুরআনের এক-তৃতীয়াংশের সমান বলা হয়েছে।"}
+];
+var quiz = {i:0, score:0, answered:false, items:[]};
+function startQuiz(){
+  var pool = QUIZ.slice();
+  for(var k = pool.length - 1; k > 0; k--){
+    var j = Math.floor(Math.random() * (k + 1));
+    var tmp = pool[k]; pool[k] = pool[j]; pool[j] = tmp;
+  }
+  var items = pool.slice(0, 10).map(function(item){
+    var order = item.opts.map(function(o, idx){ return idx; });
+    for(var k = order.length - 1; k > 0; k--){
+      var j = Math.floor(Math.random() * (k + 1));
+      var t = order[k]; order[k] = order[j]; order[j] = t;
+    }
+    return {q:item.q, why:item.why,
+      opts:order.map(function(idx){ return item.opts[idx]; }),
+      ans:order.indexOf(item.ans)};
+  });
+  quiz = {i:0, score:0, answered:false, items:items};
+  $("quizStart").style.display = "none";
+  $("quizEnd").style.display = "none";
+  $("quizPlay").style.display = "block";
+  renderQuestion();
+}
+function renderQuestion(){
+  var item = quiz.items[quiz.i];
+  quiz.answered = false;
+  $("qStep").textContent = "প্রশ্ন " + bn(quiz.i + 1) + " / " + bn(quiz.items.length);
+  $("qScore").textContent = bn(quiz.score);
+  $("qBar").style.width = (quiz.i / quiz.items.length * 100) + "%";
+  $("qText").textContent = item.q;
+  $("qExplain").className = "explain-box";
+  $("qExplain").textContent = "";
+  $("qNext").style.display = "none";
+  $("qNext").textContent = quiz.i === quiz.items.length - 1 ? "ফলাফল দেখুন →" : "পরের প্রশ্ন →";
+  var letters = ["ক","খ","গ","ঘ"];
+  $("qOpts").innerHTML = item.opts.map(function(o, idx){
+    return '<button class="opt" data-opt="' + idx + '">' + letters[idx] + ". " + o + "</button>";
+  }).join("");
+  document.querySelectorAll("[data-opt]").forEach(function(b){
+    b.addEventListener("click", function(){ answer(+b.getAttribute("data-opt")); });
+  });
+}
+function answer(idx){
+  if(quiz.answered) return;
+  quiz.answered = true;
+  var item = quiz.items[quiz.i];
+  var correct = idx === item.ans;
+  if(correct) quiz.score++;
+  document.querySelectorAll("[data-opt]").forEach(function(b){
+    var bi = +b.getAttribute("data-opt");
+    b.disabled = true;
+    if(bi === item.ans) b.classList.add("right");
+    else if(bi === idx) b.classList.add("wrong");
+  });
+  $("qScore").textContent = bn(quiz.score);
+  $("qBar").style.width = ((quiz.i + 1) / quiz.items.length * 100) + "%";
+  var ex = $("qExplain");
+  ex.innerHTML = "<b>" + (correct ? "সঠিক উত্তর!" : "ভুল হয়েছে।") + "</b> " + item.why;
+  ex.className = "explain-box show";
+  $("qNext").style.display = "inline-flex";
+}
+$("qNext").addEventListener("click", function(){
+  quiz.i++;
+  if(quiz.i >= quiz.items.length){
+    $("quizPlay").style.display = "none";
+    $("quizEnd").style.display = "block";
+    $("quizFinal").textContent = bn(quiz.score);
+    var verdict, msg;
+    if(quiz.score === 10){ verdict = "অসাধারণ! সব ঠিক!"; msg = "আপনি তো পুরোপুরি মেধাবী — বন্ধুদের চ্যালেঞ্জ করে দেখুন তারা পারে কিনা।"; }
+    else if(quiz.score >= 8){ verdict = "খুব ভালো!"; msg = "প্রায় সবই পেরেছেন। আরেকবার খেললে হয়তো পুরো ১০-ই পেয়ে যাবেন।"; }
+    else if(quiz.score >= 5){ verdict = "ভালো চেষ্টা!"; msg = "অর্ধেকের বেশি ঠিক। ব্যাখ্যাগুলো পড়ে আবার খেলুন, স্কোর বাড়বেই।"; }
+    else { verdict = "চেষ্টা চালিয়ে যান!"; msg = "ভুল থেকেই শেখা হয়। ব্যাখ্যাগুলো মনে রেখে আবার খেলুন।"; }
+    $("quizVerdict").textContent = verdict;
+    $("quizMsg").textContent = msg;
+    window.scrollTo({top:0, behavior:"instant"});
+  } else {
+    renderQuestion();
+  }
+});
+$("quizBegin").addEventListener("click", startQuiz);
+$("quizAgain").addEventListener("click", startQuiz);
+</script>
+
+<script>
+"use strict";
+/* ---------- daily news (snapshot: 25 Dec 2026) ---------- */
+var NEWS = [
+  {h:"২৫ ডিসেম্বর শুভ বড়দিন: দেশজুড়ে গির্জায় বিশেষ প্রার্থনা, সম্প্রীতির আহ্বান রাষ্ট্রপতি ও প্রধানমন্ত্রীর; ঢাকায় ২৬ ডিসেম্বর সকাল ৬টা পর্যন্ত আতশবাজি, পটকা ও ফানুস নিষিদ্ধ", src:"বাংলা টেলিগ্রাফ · ডিএমপি ঘোষণা", date:"২৫ ডিসেম্বর ২০২৬ সকাল (নিষেধাজ্ঞা ২৪ ডিসেম্বর সন্ধ্যা ৬টা থেকে)", url:"https://www.banglatelegraph.com/article/246986", img:"assets/news-christmas.webp", alt:"সন্ধ্যায় ঢাকার আকাশরেখা ও আলোকিত গির্জার প্রতীকী ছবি"},
+  {h:"প্রায় ২৪ ঘণ্টা পর উত্তরবঙ্গের রেল যোগাযোগ স্বাভাবিক — নাটোরের নলডাঙ্গায় লাইনচ্যুতির পর মেরামত শেষে ২৫ ডিসেম্বর রাত ২টা ৫৮ মিনিটে ট্রেন চলাচল শুরু, আপাতত ধীরগতিতে", src:"ঢাকা পোস্ট · এশিয়া পোস্ট", date:"২৫ ডিসেম্বর ২০২৬ ভোররাত", url:"https://deshjureaj.com/news/uttaranchal-rail-jogajog-chalu-24-ghonta-natore", img:"assets/safe-city-b.webp", alt:"নদীতে নৌকা ও ঢাকার প্রতীকী ছবি"},
+  {h:"নেত্রকোনার পূর্বধলায় ৫.১ মাত্রার ভূমিকম্পে ২৪ ডিসেম্বর বেলা ১১টা ২৩ মিনিটে কেঁপে ওঠে ঢাকাসহ দেশের বিভিন্ন এলাকা; তাৎক্ষণিক ক্ষয়ক্ষতির খবর পাওয়া যায়নি", src:"আবহাওয়া অধিদপ্তর · The Business Standard", date:"২৪ ডিসেম্বর ২০২৬", url:"https://www.tbsnews.net/bangla/bangladesh/news-details-582411", img:"assets/safe-city-d.webp", alt:"সন্ধ্যায় ঢাকার প্রতীকী ছবি"},
+  {h:"এস আলম-সংশ্লিষ্ট ৬৬৩টি ব্যাংক হিসাবের অবরুদ্ধাদেশ প্রত্যাহারের নির্দেশ আদালতের — ১,৪৪৫ কোটি টাকার বেশি অর্থ জনতা ব্যাংকের চারটি নির্দিষ্ট হিসাবে যাবে, নগদ তোলা যাবে না", src:"ঢাকার মহানগর জ্যেষ্ঠ বিশেষ জজ আদালত · The Business Standard", date:"আদেশ ৯ ডিসেম্বর ২০২৬, প্রকাশ্যে ২৩ ডিসেম্বর", url:"https://www.tbsnews.net/bangladesh/court/court-orders-unfreezing-663-s-alam-linked-bank-accounts-1640901", img:"assets/safe-city-c.webp", alt:"নদীপাড়ে ঢাকার প্রতীকী ছবি"},
+  {h:"১৫টি বাণিজ্যিক ব্যাংকে পর্যবেক্ষক নিয়োগ বাংলাদেশ ব্যাংকের — বোর্ড ও কমিটির সভায় উপস্থিত থেকে নজরদারি করবেন, নিয়োগ কার্যকর ২৭ ডিসেম্বর থেকে", src:"বাংলাদেশ ব্যাংক · The Business Standard", date:"চিঠি ২৩ ডিসেম্বর ২০২৬, প্রতিবেদন ২৪ ডিসেম্বর", url:"https://www.tbsnews.net/bangla/bangladesh/news-details-582661", img:"assets/safe-city.webp", alt:"ঢাকার আকাশরেখার প্রতীকী ছবি"},
+  {h:"দর্শনা-গেদে রুটে ভারত থেকে পণ্যবাহী ট্রেন ৩১ ডিসেম্বর পর্যন্ত স্থগিত রাখতে ভারতীয় রেলওয়ে বোর্ডকে চিঠি বাংলাদেশ রেলওয়ের; খালি ওয়াগন ও ভারতীয় ইঞ্জিন প্রবেশেও নির্দেশনা", src:"বাংলাদেশ রেলওয়ে · সংবাদ", date:"চিঠি ২২ ডিসেম্বর ২০২৬, প্রতিবেদন ২৩ ডিসেম্বর", url:"https://sangbad.net/news/26381/", img:"assets/safe-city-b.webp", alt:"ঢাকার প্রতীকী ছবি"}
+];
+function renderNews(){ $("newsList").innerHTML = NEWS.map(function(n, i){
+  return '<a class="news-item' + (i === 0 ? " featured" : "") + '" href="' + n.url + '" target="_blank" rel="noopener">' +
+    '<span class="nmedia"><img class="nimg" src="' + n.img + '" alt="' + n.alt + '" loading="lazy" />' +
+    '<span class="sym">প্রতীকী ছবি</span></span>' +
+    '<span class="nbody"><span class="src">' + n.src + "</span><b>" + n.h + "</b>" +
+    "<span>" + n.date + "</span>" +
+    '<span class="read">মূল খবর পড়ুন →</span></span></a>';
+}).join(""); }
+renderNews();
+
+/* ---------- all newspapers (official sites, checked 21 Dec 2026) ---------- */
+var PAPERS = [
+  {name:"প্রথম আলো", url:"https://www.prothomalo.com/", cat:"bangla", color:"#c62828"},
+  {name:"যুগান্তর", url:"https://www.jugantor.com/", cat:"bangla", color:"#1565c0"},
+  {name:"ইত্তেফাক", url:"https://www.ittefaq.com.bd/", cat:"bangla", color:"#2e7d32"},
+  {name:"সমকাল", url:"https://samakal.com/", cat:"bangla", color:"#6a1b9a"},
+  {name:"কালের কণ্ঠ", url:"https://www.kalerkantho.com/", cat:"bangla", color:"#ad1457"},
+  {name:"বাংলাদেশ প্রতিদিন", url:"https://www.bd-pratidin.com/", cat:"bangla", color:"#00838f"},
+  {name:"আমার দেশ", url:"https://www.dailyamardesh.com/", cat:"bangla", color:"#283593"},
+  {name:"জনকণ্ঠ", url:"https://www.dailyjanakantha.com/", cat:"bangla", color:"#4e342e"},
+  {name:"ইনকিলাব", url:"https://www.dailyinqilab.com/", cat:"bangla", color:"#00695c"},
+  {name:"নয়াদিগন্ত", url:"https://www.dailynayadiganta.com/", cat:"bangla", color:"#4527a0"},
+  {name:"আজকের পত্রিকা", url:"https://www.ajkerpatrika.com/", cat:"bangla", color:"#d84315"},
+  {name:"কালবেলা", url:"https://www.kalbela.com/", cat:"bangla", color:"#37474f"},
+  {name:"প্রতিদিনের বাংলাদেশ", url:"https://www.protidinerbangladesh.com/", cat:"bangla", color:"#0277bd"},
+  {name:"আমাদের সময়", url:"https://www.dainikamadershomoy.com/", cat:"bangla", color:"#558b2f"},
+  {name:"দৈনিক বাংলা", url:"https://dainikbangla.com.bd/", cat:"bangla", color:"#5d4037"},
+  {name:"বণিক বার্তা", url:"https://www.bonikbarta.com/", cat:"bangla", color:"#795548"},
+  {name:"সময়ের আলো", url:"https://www.shomoyeralo.com/", cat:"bangla", color:"#00897b"},
+  {name:"বাংলাদেশের খবর", url:"https://www.bangladesherkhabor.net/", cat:"bangla", color:"#3949ab"},
+  {name:"The Daily Star", url:"https://www.thedailystar.net/", cat:"english", color:"#212121"},
+  {name:"Dhaka Tribune", url:"https://www.dhakatribune.com/", cat:"english", color:"#b71c1c"},
+  {name:"The Business Standard", url:"https://www.tbsnews.net/", cat:"english", color:"#0d47a1"},
+  {name:"Financial Express", url:"https://thefinancialexpress.com.bd/", cat:"english", color:"#33691e"},
+  {name:"New Age", url:"https://www.newagebd.net/", cat:"english", color:"#4a148c"},
+  {name:"bdnews24 বাংলা", url:"https://bangla.bdnews24.com/", cat:"online", color:"#e65100"},
+  {name:"বাংলা ট্রিবিউন", url:"https://www.banglatribune.com/", cat:"online", color:"#880e4f"},
+  {name:"জাগো নিউজ", url:"https://www.jagonews24.com/", cat:"online", color:"#1b5e20"},
+  {name:"বাংলানিউজ২৪", url:"https://www.banglanews24.com/", cat:"online", color:"#01579b"},
+  {name:"ঢাকা পোস্ট", url:"https://www.dhakapost.com/", cat:"online", color:"#bf360c"},
+  {name:"রাইজিংবিডি", url:"https://www.risingbd.com/", cat:"online", color:"#006064"},
+  {name:"BBC বাংলা", url:"https://www.bbc.com/bangla", cat:"online", color:"#b80000"}
+];
+var PAPER_CATS = [
+  {key:"all", label:"সব পত্রিকা"}, {key:"bangla", label:"বাংলা দৈনিক"},
+  {key:"english", label:"ইংরেজি দৈনিক"}, {key:"online", label:"অনলাইন পোর্টাল"}
+];
+var paperCat = "all", paperShowAll = false;
+function paperDomain(url){ return url.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, ""); }
+function renderPapers(){
+  var q = $("paperSearch").value.trim().toLowerCase();
+  var list = PAPERS.filter(function(p){
+    return (paperCat === "all" || p.cat === paperCat) &&
+      (!q || p.name.toLowerCase().indexOf(q) !== -1 || paperDomain(p.url).indexOf(q) !== -1);
+  });
+  var filtering = q || paperCat !== "all";
+  var shown = (filtering || paperShowAll) ? list : list.slice(0, 12);
+  $("paperGrid").innerHTML = shown.map(function(p){
+    return '<a class="paper-card" href="' + p.url + '" target="_blank" rel="noopener">' +
+      '<span class="pm" style="background:' + p.color + '">' + p.name.charAt(0) + "</span>" +
+      "<span><b>" + p.name + "</b><small>" + paperDomain(p.url) + "</small></span>" +
+      '<span class="arr">↗</span></a>';
+  }).join("");
+  $("paperEmpty").style.display = list.length ? "none" : "block";
+  var more = $("paperMore");
+  if(filtering || list.length <= 12){ more.style.display = "none"; }
+  else{
+    more.style.display = "block";
+    more.textContent = paperShowAll ? "কম দেখুন" : "সব " + bn(PAPERS.length) + "টি পত্রিকা দেখুন";
+  }
+  $("paperChips").innerHTML = PAPER_CATS.map(function(c){
+    var n = c.key === "all" ? PAPERS.length : PAPERS.filter(function(p){ return p.cat === c.key; }).length;
+    return '<button class="chip' + (paperCat === c.key ? " on" : "") + '" aria-pressed="' + (paperCat === c.key) +
+      '" data-paper-cat="' + c.key + '">' + c.label + " (" + bn(n) + ")</button>";
+  }).join("");
+  document.querySelectorAll("[data-paper-cat]").forEach(function(b){
+    b.addEventListener("click", function(){ paperCat = b.getAttribute("data-paper-cat"); renderPapers(); });
+  });
+}
+$("paperSearch").addEventListener("input", renderPapers);
+$("paperMore").addEventListener("click", function(){ paperShowAll = !paperShowAll; renderPapers(); });
+renderPapers();
+
+/* ---------- all channels ---------- */
+var CHANNELS = [
+  {name:"Arif Ullah", handle:"@arifullah3816", desc:"দোয়া, আমল ও ইসলামি আলোচনা", ava:"আ", color:"linear-gradient(140deg,#0b7a55,#06503a)", img:"assets/safe-mosque.webp", ov:"rgba(4,64,46,.88),rgba(4,64,46,.55)"},
+  {name:"ভৌতিক জগৎ", handle:"@BhoutikJogotBD", desc:"ভৌতিক গল্প ও জ্বিন তথ্য", ava:"ভ", color:"linear-gradient(140deg,#2b2350,#120e2b)", img:"assets/safe-night.webp", ov:"rgba(16,12,44,.9),rgba(16,12,44,.55)"},
+  {name:"সেরা পণ্য বিডি", handle:"@SeraPonnoBD1", desc:"সেরা পণ্য, অফার ও রিভিউ", ava:"সে", color:"linear-gradient(140deg,#e86a10,#b23c06)", img:"assets/safe-gadgets.webp", ov:"rgba(150,52,4,.88),rgba(150,52,4,.5)"},
+  {name:"সোজা হিসাব", handle:"@SojaHisabBD", desc:"খবরের সহজ বিশ্লেষণ", ava:"সো", color:"linear-gradient(140deg,#1463b8,#0a3d7a)", img:"assets/safe-city.webp", ov:"rgba(8,52,110,.88),rgba(8,52,110,.5)"},
+  {name:"Bangla Sur Studio BD", handle:"@BanglaSurStudioBD", desc:"বাংলা গান", ava:"BS", color:"linear-gradient(140deg,#0e8a7a,#075e63)", img:"assets/safe-city-b.webp", ov:"rgba(5,84,80,.88),rgba(5,84,80,.5)"},
+  {name:"AI GHAZAL Studio", handle:"@AIGHAZALStudio", desc:"গজল ও ইসলামি সংগীত", ava:"AG", color:"linear-gradient(140deg,#9a6b00,#5f4000)", img:"assets/safe-mosque-b.webp", ov:"rgba(96,64,0,.88),rgba(96,64,0,.5)"}
+];
+var ytSvg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2ZM9.8 15.5v-7l6 3.5-6 3.5Z"/></svg>';
+$("chanGrid").innerHTML = CHANNELS.map(function(c){
+  return '<a class="chan" style="background-image:linear-gradient(100deg,' + c.ov + '),url(' + c.img + ')" href="https://www.youtube.com/' + c.handle +
+    '" target="_blank" rel="noopener"><span class="ava">' + c.ava + '</span><span><b>' + c.name +
+    "</b><small>" + c.desc + "</small></span>" + '<span class="yt">' + ytSvg + "</span></a>";
+}).join("");
+
+/* ---------- latest videos (snapshot: 25 Dec 2026, latest 2 per channel incl. Shorts) ---------- */
+var VIDEOS = [
+  {ch:"Arif Ullah", color:"#0b7a55", id:"oRNJihGSfu8", img:"assets/safe-mosque.webp", title:"ইব্রাহিম (আ.)-এর এক প্রশ্নে নমরুদ চুপ! সূর্য পশ্চিমে ওঠাও তো"},
+  {ch:"ভৌতিক জগৎ", color:"#2b2350", id:"uKx6ZLCnCAw", img:"assets/safe-night.webp", title:"মসজিদে ঢোকার দোয়া পড়লেই শয়তান সারাদিন দূরে! | আবু দাউদ ৪৬৬ | জ্বিন তথ্য"},
+  {ch:"সেরা পণ্য বিডি", color:"#e86a10", id:"jAvrgN-PxUo", img:"assets/safe-gadgets.webp", title:"ফোন হাতে ধরে হাত ব্যথা? মেটাল স্ট্যান্ড মাত্র ৳৯৯! #shorts"},
+  {ch:"সোজা হিসাব", color:"#1463b8", id:"_eIA2BGcCxM", img:"assets/safe-city.webp", title:"রাশিয়া ইউক্রেন যুদ্ধ: বড়দিনের যুদ্ধবিরতির আগেই ক্ষেপণাস্ত্র হামলা, বাংলাদেশের বাজারে ধাক্কা?"},
+  {ch:"Bangla Sur Studio BD", color:"#0e8a7a", id:"QEDlUjBShu4", img:"assets/safe-city-b.webp", title:"বিজয় দিবসের গান ২০২৬ | এ দেশ আমার এ দেশ তোমার | ১৬ই ডিসেম্বর দেশের গান"},
+  {ch:"AI GHAZAL Studio", color:"#9a6b00", id:"tlUxlnb8E88", img:"assets/safe-mosque-b.webp", title:"বিজয় দিবসের গজল ২০২৬ | সবুজ-লালের এই পতাকা | ১৬ই ডিসেম্বর গজল"},
+  {ch:"Arif Ullah", color:"#0b7a55", id:"mEQlnlkIzHs", img:"assets/mosque.webp", title:"কুরআনে নাম আছে একমাত্র কোন সাহাবীর? জানেন কি?"},
+  {ch:"ভৌতিক জগৎ", color:"#2b2350", id:"-Rsc8aH1CgE", img:"assets/horror.webp", title:"চা বাগানের বাংলোতে রাত ২:৪৭-এ কে হাঁটত? | ভৌতিক জগৎ"},
+  {ch:"সেরা পণ্য বিডি", color:"#e86a10", id:"COiU25WGtPo", img:"assets/safe-gadgets-b.webp", title:"সেরা ৫টি গ্যাজেট মাত্র ৳৯৯ থেকে! ফোন স্ট্যান্ড ৳৯৯, K9 মাইক ৳৩৯৯ | Daraz"},
+  {ch:"সোজা হিসাব", color:"#1463b8", id:"5Mksn-JDEZQ", img:"assets/safe-city-d.webp", title:"বাংলাদেশ ভারত সীমান্ত: দর্শনায় ড্রোনে বিজিবির গুলি, রৌমারীতে বাংকার — ভয়টা কোথায়?"},
+  {ch:"Bangla Sur Studio BD", color:"#0e8a7a", id:"ASIQIrbM32E", img:"assets/safe-city-c.webp", title:"ঘুম ভেঙে আজ জাগরে মানুষ | দেশাত্মবোধক গান | Bangla Deshattobodhok Gan | Bangla Sur Studio BD"},
+  {ch:"AI GHAZAL Studio", color:"#9a6b00", id:"ysVpJjjBzY8", img:"assets/safe-mosque.webp", title:"জাগো মুসলিম জাগো হে নওজোয়ান | ঈমানি জাগরণের গজল | Bangla Islamic Ghazal"}
+];
+var playSvg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>';
+var videoFilter = "all", videoShowAll = false;
+function renderVideos(){
+  var list = VIDEOS.filter(function(v){ return videoFilter === "all" || v.ch === videoFilter; });
+  var shown = (videoFilter !== "all" || videoShowAll) ? list : list.slice(0, 6);
+  $("videoList").innerHTML = shown.map(function(v){
+    return '<a class="video-item" href="https://www.youtube.com/watch?v=' + v.id +
+      '" target="_blank" rel="noopener"><span class="thumb">' +
+      '<img src="' + v.img + '" alt="' + v.title.replace(/"/g, "") + ' — প্রতীকী ছবি" loading="lazy" />' +
+      '<span class="play">' + playSvg + "</span></span>" +
+      '<span class="vbody"><b>' + v.title + "</b>" +
+      '<small><i style="background:' + v.color + '"></i>' + v.ch + " · YouTube-এ দেখুন</small></span></a>";
+  }).join("");
+  var more = $("videoMore");
+  if(videoFilter !== "all" || list.length <= 6){ more.style.display = "none"; }
+  else{
+    more.style.display = "block";
+    more.textContent = videoShowAll ? "কম ভিডিও দেখুন" : "আরো " + bn(list.length - 6) + "টি ভিডিও দেখুন";
+  }
+  var chans = ["all"].concat(CHANNELS.map(function(c){ return c.name; }));
+  $("videoChips").innerHTML = chans.map(function(name){
+    return '<button class="chip' + (videoFilter === name ? " on" : "") + '" aria-pressed="' + (videoFilter === name) +
+      '" data-video-filter="' + name + '">' + (name === "all" ? "সব চ্যানেল" : name) + "</button>";
+  }).join("");
+  document.querySelectorAll("[data-video-filter]").forEach(function(b){
+    b.addEventListener("click", function(){ videoFilter = b.getAttribute("data-video-filter"); renderVideos(); });
+  });
+}
+$("videoMore").addEventListener("click", function(){ videoShowAll = !videoShowAll; renderVideos(); });
+renderVideos();
+</script>
+<script>
+"use strict";
+/* ---------- product offers (direct buying links, checked 25 Dec 2026) ---------- */
+var PRODUCTS = [
+  {badge:"ঘরের কাজের জিনিস", name:"দরজার নিচের সিলিং স্ট্রিপ (Door Bottom Sealing Strip)",
+   desc:"দরজার নিচের ফাঁক দিয়ে ধুলো, পোকামাকড় আর এসির ঠান্ডা বাতাস বেরিয়ে যাওয়া আটকায়। ফোমের তৈরি, লাগানো সহজ।",
+   img:"assets/product-door.jpg", price:199,
+   url:"https://www.daraz.com.bd/products/-i372333093.html"},
+  {badge:"রাতের সঙ্গী", name:"মোশন সেন্সর নাইট লাইট — USB-C রিচার্জেবল (৩ পিস)",
+   desc:"অন্ধকারে কাছে গেলেই নিজে নিজে জ্বলে ওঠে, কিছুক্ষণ পর নিভে যায়। সিঁড়ি, বারান্দা আর বাথরুমের পথে খুব কাজের।",
+   img:"assets/product-nightlight.jpg", price:3470,
+   url:"https://www.daraz.com.bd/products/sync-motion-sensor-night-light-indoor-3-pack-usb-c-rechargeable-stair-lights-for-hallway-safety-i1601130392.html"},
+  {badge:"রান্নাঘরের গ্যাজেট", name:"১৬-ইন-১ সবজি কাটার ও চপার (Vegetable Cutter & Chopper)",
+   desc:"এক যন্ত্রেই সবজি কাটা, কুচি করা আর স্লাইস — রান্নাঘরের সময় বাঁচাতে জনপ্রিয় গ্যাজেট।",
+   img:"assets/product-chopper.jpg", price:1379,
+   url:"https://www.daraz.com.bd/products/-i1615178135.html"},
+  {badge:"শীতের পণ্য", name:"Q19 রিচার্জেবল হ্যান্ড ওয়ার্মার — 5000mAh",
+   desc:"শীতে হাত গরম রাখার পকেট-সাইজ যন্ত্র, তিন ধাপে তাপ নিয়ন্ত্রণ করা যায়। দুই ভাগে খুলে দুই হাতেও ব্যবহার করা যায়।",
+   img:"assets/product-warmer.jpg", price:1990,
+   url:"https://www.daraz.com.bd/products/q19-i1617934035.html"},
+  {badge:"ভিডিওতে দেখুন", name:"বাজারে ওজনে ঠকছেন? ঝুলন্ত স্কেল মাত্র ৳২৪৯!",
+   desc:"বাজারে ওজন যাচাইয়ের পকেট-সাইজ ঝুলন্ত স্কেল — কেনার আগে সেরা পণ্য বিডি চ্যানেলের Shorts-এ দেখে নিন।",
+   img:"assets/safe-gadgets-b.webp", url:"https://www.youtube.com/watch?v=S14O-CJjP5w", video:true},
+  {badge:"ভিডিওতে দেখুন", name:"পেঁয়াজ কাটতে চোখে পানি? সবজি চপার মাত্র ৳২৪৬!",
+   desc:"চোখে পানি না এনে সবজি কুচি করার চপার — কেনার আগে চ্যানেলের Shorts-এ দেখে যাচাই করে নিন।",
+   img:"assets/safe-gadgets-c.webp", url:"https://www.youtube.com/watch?v=6TGNuSB4ZpI", video:true}
+];
+function renderProducts(){ $("offerGrid").innerHTML = PRODUCTS.map(function(pr, i){
+  return '<a class="offer-card" data-product="' + i + '" href="' + pr.url + '" target="_blank" rel="noopener">' +
+    '<span class="omedia' + (pr.video ? " cover" : "") + '">' +
+    '<img src="' + pr.img + '" alt="' + pr.name.replace(/"/g, "") + '" loading="lazy" />' +
+    '<span class="badge">' + pr.badge + "</span></span>" +
+    '<span class="obody"><h3>' + pr.name + "</h3><p>" + pr.desc + "</p>" +
+    (pr.price ? '<span class="price-row"><span class="price">' + money(pr.price) +
+      '</span><span class="price-note">যাচাই করা দাম</span></span>' : "") +
+    '<span class="buy ' + (pr.video ? "yt" : "daraz") + '">' +
+    (pr.video ? "ভিডিও দেখুন" : "Daraz-এ কিনুন") + " →</span></span></a>";
+}).join(""); }
+renderProducts();
+</script>
+
+<script src="images.js"></script>
+<script>
+"use strict";
+/* GitHub Pages build: daily data lives in data.json (Muse daily job commits
+   gold/news/prices; GitHub Actions commits latest videos). Weather is live
+   from Open-Meteo; data.json weather is the dated fallback. */
+(function(){
+  function fixImgs(){
+    if(!window.IMG) return;
+    document.querySelectorAll('img[src^="assets/"]').forEach(function(im){
+      var u=window.IMG[im.getAttribute('src')]; if(u) im.src=u;
+    });
+    document.querySelectorAll('[style*="assets/"]').forEach(function(el){
+      var s=el.getAttribute('style');
+      Object.keys(window.IMG).forEach(function(k){ if(s.indexOf(k)>-1) s=s.split(k).join(window.IMG[k]); });
+      el.setAttribute('style',s);
+    });
+  }
+  fixImgs();
+  var t=null;
+  new MutationObserver(function(){ clearTimeout(t); t=setTimeout(fixImgs,60); })
+    .observe(document.body,{childList:true,subtree:true});
+
+  var BN_MONTHS=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+  var BN_DAYS=["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
+  function bnDate(iso){ var p=iso.split("-"); return bn(+p[2])+" "+BN_MONTHS[+p[1]-1]+" "+bn(+p[0]); }
+  function dhakaTodayISO(){
+    var d=dhakaNow();
+    return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  }
+  $("footYear").textContent = bn(dhakaNow().getFullYear());
+
+  function applyGold(g, updatedISO, isToday){
+    if(!g) return;
+    $("goldLbl").textContent = (isToday?"আজকের সোনার দাম":"সোনার দাম")+" · প্রতি ভরি ("+bnDate(updatedISO)+" যাচাই)";
+    $("goldBig").textContent = money(g.k22)+" টাকা";
+    $("goldDesc").textContent = "২২ ক্যারেট সোনা (ভ্যাটসহ)। "+(g.change_note||"")+" এই দর "+bnDate(g.effective)+" থেকে কার্যকর, পরবর্তী ঘোষণা পর্যন্ত।";
+    $("goldSub").textContent = "২১ ক্যারেট "+money(g.k21)+" টাকা · ১৮ ক্যারেট "+money(g.k18)+" টাকা · ২২ ক্যারেট রুপা "+money(g.silver)+" টাকা/ভরি।";
+    $("goldHead").textContent = (isToday?"আজকের সোনার দাম":"সোনার দাম")+" ("+bnDate(updatedISO)+" যাচাই করা)";
+    $("goldDate").textContent = bnDate(g.effective)+" থেকে কার্যকর দর";
+    var rows=[["২২ ক্যারেট (প্রতি ভরি)",g.k22],["২১ ক্যারেট (প্রতি ভরি)",g.k21],["১৮ ক্যারেট (প্রতি ভরি)",g.k18],
+      ["সনাতন পদ্ধতি (প্রতি ভরি)",g.traditional],["২২ ক্যারেট এক আনা (ভরির ১৬ ভাগের ১ ভাগ)",Math.round(g.k22/16)],
+      ["২২ ক্যারেট রুপা (প্রতি ভরি)",g.silver]];
+    $("goldCard").innerHTML = rows.map(function(r){
+      return '<div class="gold-row"><span>'+r[0]+'</span><b>'+money(r[1])+' টাকা</b></div>';
+    }).join("") +
+      (g.change_note?'<div class="gold-row"><span>সর্বশেষ পরিবর্তন</span><span style="font-weight:700">'+g.change_note+'</span></div>':"") +
+      '<p class="note" style="margin-top:12px">এক ভরি = ১১.৬৬৪ গ্রাম। দাম ভ্যাটসহ, বাংলাদেশ জুয়েলার্স অ্যাসোসিয়েশন (বাজুস) নির্ধারিত — '+bnDate(g.effective)+' থেকে কার্যকর, পরবর্তী ঘোষণা পর্যন্ত ('+bnDate(updatedISO)+' যাচাই করা)। গহনার মজুরি আলাদা, কমপক্ষে ৮%; কেনার আগে দোকানে মোট দাম জেনে নিন।</p>';
+  }
+
+  function applyWeatherFallback(w, updatedISO, isToday){
+    if(!w) return;
+    $("weatherLbl").textContent = (isToday?"আজকের আবহাওয়া":"আবহাওয়া")+" · ঢাকা ("+bnDate(updatedISO)+")";
+    $("weatherBig").textContent = bn(w.max)+"° / "+bn(w.min)+"°";
+    $("weatherDesc").textContent = w.desc||"";
+    $("weatherAqi").textContent = w.aqi_note||"";
+  }
+
+  var WCODE={0:"আকাশ পরিষ্কার",1:"প্রায় পরিষ্কার আকাশ",2:"আংশিক মেঘলা",3:"মেঘলা আকাশ",45:"কুয়াশা",48:"ঘন কুয়াশা",
+    51:"হালকা গুঁড়ি বৃষ্টি",53:"গুঁড়ি বৃষ্টি",55:"ঘন গুঁড়ি বৃষ্টি",61:"হালকা বৃষ্টি",63:"বৃষ্টি",65:"ভারী বৃষ্টি",
+    80:"হালকা বৃষ্টির ঝাপটা",81:"বৃষ্টির ঝাপটা",82:"ভারী বৃষ্টির ঝাপটা",95:"বজ্রসহ বৃষ্টি",96:"শিলাবৃষ্টিসহ বজ্রঝড়",99:"শিলাবৃষ্টিসহ বজ্রঝড়"};
+  function fmtTime(iso){ var p=iso.split("T")[1].split(":"); var hh=+p[0];
+    var suf=hh<12?"সকাল":(hh<16?"দুপুর":(hh<19?"বিকাল":"রাত")); var h12=hh%12||12;
+    return suf+" "+bn(h12)+":"+bn(p[1]); }
+  function liveWeather(){
+    var base="latitude=23.8103&longitude=90.4125&timezone=Asia%2FDhaka";
+    fetch("https://api.open-meteo.com/v1/forecast?"+base+"&current=temperature_2m,relative_humidity_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max&forecast_days=1")
+    .then(function(r){return r.json();}).then(function(d){
+      if(!d.current||!d.daily) return;
+      $("weatherLbl").textContent="আজকের আবহাওয়া · ঢাকা (সরাসরি হালনাগাদ)";
+      $("weatherBig").textContent=bn(Math.round(d.daily.temperature_2m_max[0]))+"° / "+bn(Math.round(d.daily.temperature_2m_min[0]))+"°";
+      $("weatherDesc").textContent=(WCODE[d.current.weather_code]||"আবহাওয়া")+"। এখন তাপমাত্রা প্রায় "+bn(Math.round(d.current.temperature_2m))+"°, আর্দ্রতা প্রায় "+bn(d.current.relative_humidity_2m)+"%। বৃষ্টির সম্ভাবনা প্রায় "+bn(d.daily.precipitation_probability_max[0]||0)+"%। সূর্যোদয় "+fmtTime(d.daily.sunrise[0])+", সূর্যাস্ত "+fmtTime(d.daily.sunset[0])+"।";
+    }).catch(function(){});
+    fetch("https://air-quality-api.open-meteo.com/v1/air-quality?"+base+"&current=us_aqi")
+    .then(function(r){return r.json();}).then(function(d){
+      if(!d.current||d.current.us_aqi==null) return;
+      var a=Math.round(d.current.us_aqi);
+      var lvl=a<=50?"ভালো":a<=100?"মাঝারি":a<=150?"সংবেদনশীলদের জন্য অস্বাস্থ্যকর":a<=200?"অস্বাস্থ্যকর":a<=300?"খুব অস্বাস্থ্যকর":"বিপজ্জনক";
+      $("weatherAqi").textContent="বাতাসের মান "+lvl+" (AQI "+bn(a)+")"+(a>150?" — বাইরে গেলে মাস্ক পরা ভালো।":"।");
+    }).catch(function(){});
+  }
+
+  fetch("data.json?v="+Date.now()).then(function(r){return r.json();}).then(function(data){
+    var updated=data.updated||dhakaTodayISO();
+    var isToday=updated===dhakaTodayISO();
+    if(data.news&&data.news.length){ NEWS=data.news; renderNews(); }
+    if(data.videos&&data.videos.length){ VIDEOS=data.videos; renderVideos(); }
+    if(data.products&&data.products.length){ PRODUCTS=data.products; renderProducts(); }
+    applyGold(data.gold,updated,isToday);
+    applyWeatherFallback(data.weather,updated,isToday);
+    var dparts=updated.split("-"); var dow=BN_DAYS[new Date(+dparts[0],+dparts[1]-1,+dparts[2]).getDay()];
+    $("newsHead").textContent=isToday?"আজকের খবর":bnDate(updated)+"র খবর";
+    $("newsDate").textContent=dow+", "+bnDate(updated);
+    $("newsNote").textContent="খবরগুলো "+bnDate(updated)+" যাচাই করা — প্রতিটির পাশে উৎস ও ঘটনার তারিখ দেওয়া আছে, ছবিগুলো প্রতীকী। সর্বশেষ খবরের জন্য উপরের পত্রিকার লিংক ব্যবহার করুন।";
+    $("videoHead").textContent=isToday?"চ্যানেলের নতুন ভিডিও":"চ্যানেলের ভিডিও";
+    $("videoSub").textContent=bnDate(data.videos_updated||updated)+" পর্যন্ত";
+    $("quickOffer").textContent=isToday?"আজকের অফার ও কেনার লিংক":"অফার ও কেনার লিংক";
+    $("asofLine").textContent="সর্বশেষ হালনাগাদ: "+dow+", "+bnDate(updated)+" · আবহাওয়া সরাসরি (Open-Meteo), না পেলে "+bnDate(updated)+"র তথ্য · সোনার দাম: বাংলাদেশ জুয়েলার্স অ্যাসোসিয়েশন (বাজুস)-এর সর্বশেষ ঘোষণা"+(data.gold?" ("+bnDate(data.gold.effective)+" থেকে কার্যকর)":"");
+    if(!isToday){
+      var note=$("staleNote");
+      note.textContent="খবর ও সোনার দামের সর্বশেষ হালনাগাদ: "+bnDate(updated)+"। আবহাওয়া সরাসরি হালনাগাদ হয়। নতুন হালনাগাদ এলে এখানেই বদলে যাবে — ততক্ষণ পত্রিকার লিংক থেকে সরাসরি সর্বশেষ খবর পড়ুন।";
+      note.classList.add("show");
+    }
+    fixImgs();
+  }).catch(function(){});
+  liveWeather();
+})();
+</script>
+</body>
+</html>

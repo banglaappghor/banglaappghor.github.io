@@ -1,0 +1,205 @@
+{
+ "updated": "2026-12-25",
+ "videos_updated": "2026-12-26",
+ "weather": {
+  "max": 27,
+  "min": 16,
+  "desc": "সকালে কুয়াশা, তাপমাত্রা প্রায় ১৭°, আর্দ্রতা প্রায় ৯০%। দিনে আংশিক মেঘলা, বৃষ্টির সম্ভাবনা প্রায় শূন্য। সূর্যোদয় সকাল ৬:৩৭, সূর্যাস্ত বিকাল ৫:১৮।",
+  "aqi_note": "বাতাসের মান খুব অস্বাস্থ্যকর (AQI ২৬৫) — বাইরে গেলে মাস্ক পরা ভালো।"
+ },
+ "gold": {
+  "k22": 202079,
+  "k21": 192981,
+  "k18": 165804,
+  "traditional": 135127,
+  "silver": 3208,
+  "effective": "2026-12-24",
+  "change_note": "ভরিতে ১,৫৭৫ টাকা বেড়ে"
+ },
+ "news": [
+  {
+   "h": "২৫ ডিসেম্বর শুভ বড়দিন: দেশজুড়ে গির্জায় বিশেষ প্রার্থনা, সম্প্রীতির আহ্বান রাষ্ট্রপতি ও প্রধানমন্ত্রীর; ঢাকায় ২৬ ডিসেম্বর সকাল ৬টা পর্যন্ত আতশবাজি, পটকা ও ফানুস নিষিদ্ধ",
+   "src": "বাংলা টেলিগ্রাফ · ডিএমপি ঘোষণা",
+   "date": "২৫ ডিসেম্বর ২০২৬ সকাল (নিষেধাজ্ঞা ২৪ ডিসেম্বর সন্ধ্যা ৬টা থেকে)",
+   "url": "https://www.banglatelegraph.com/article/246986",
+   "img": "assets/news-christmas.webp",
+   "alt": "সন্ধ্যায় ঢাকার আকাশরেখা ও আলোকিত গির্জার প্রতীকী ছবি"
+  },
+  {
+   "h": "প্রায় ২৪ ঘণ্টা পর উত্তরবঙ্গের রেল যোগাযোগ স্বাভাবিক — নাটোরের নলডাঙ্গায় লাইনচ্যুতির পর মেরামত শেষে ২৫ ডিসেম্বর রাত ২টা ৫৮ মিনিটে ট্রেন চলাচল শুরু, আপাতত ধীরগতিতে",
+   "src": "ঢাকা পোস্ট · এশিয়া পোস্ট",
+   "date": "২৫ ডিসেম্বর ২০২৬ ভোররাত",
+   "url": "https://deshjureaj.com/news/uttaranchal-rail-jogajog-chalu-24-ghonta-natore",
+   "img": "assets/safe-city-b.webp",
+   "alt": "নদীতে নৌকা ও ঢাকার প্রতীকী ছবি"
+  },
+  {
+   "h": "নেত্রকোনার পূর্বধলায় ৫.১ মাত্রার ভূমিকম্পে ২৪ ডিসেম্বর বেলা ১১টা ২৩ মিনিটে কেঁপে ওঠে ঢাকাসহ দেশের বিভিন্ন এলাকা; তাৎক্ষণিক ক্ষয়ক্ষতির খবর পাওয়া যায়নি",
+   "src": "আবহাওয়া অধিদপ্তর · The Business Standard",
+   "date": "২৪ ডিসেম্বর ২০২৬",
+   "url": "https://www.tbsnews.net/bangla/bangladesh/news-details-582411",
+   "img": "assets/safe-city-d.webp",
+   "alt": "সন্ধ্যায় ঢাকার প্রতীকী ছবি"
+  },
+  {
+   "h": "এস আলম-সংশ্লিষ্ট ৬৬৩টি ব্যাংক হিসাবের অবরুদ্ধাদেশ প্রত্যাহারের নির্দেশ আদালতের — ১,৪৪৫ কোটি টাকার বেশি অর্থ জনতা ব্যাংকের চারটি নির্দিষ্ট হিসাবে যাবে, নগদ তোলা যাবে না",
+   "src": "ঢাকার মহানগর জ্যেষ্ঠ বিশেষ জজ আদালত · The Business Standard",
+   "date": "আদেশ ৯ ডিসেম্বর ২০২৬, প্রকাশ্যে ২৩ ডিসেম্বর",
+   "url": "https://www.tbsnews.net/bangladesh/court/court-orders-unfreezing-663-s-alam-linked-bank-accounts-1640901",
+   "img": "assets/safe-city-c.webp",
+   "alt": "নদীপাড়ে ঢাকার প্রতীকী ছবি"
+  },
+  {
+   "h": "১৫টি বাণিজ্যিক ব্যাংকে পর্যবেক্ষক নিয়োগ বাংলাদেশ ব্যাংকের — বোর্ড ও কমিটির সভায় উপস্থিত থেকে নজরদারি করবেন, নিয়োগ কার্যকর ২৭ ডিসেম্বর থেকে",
+   "src": "বাংলাদেশ ব্যাংক · The Business Standard",
+   "date": "চিঠি ২৩ ডিসেম্বর ২০২৬, প্রতিবেদন ২৪ ডিসেম্বর",
+   "url": "https://www.tbsnews.net/bangla/bangladesh/news-details-582661",
+   "img": "assets/safe-city.webp",
+   "alt": "ঢাকার আকাশরেখার প্রতীকী ছবি"
+  },
+  {
+   "h": "দর্শনা-গেদে রুটে ভারত থেকে পণ্যবাহী ট্রেন ৩১ ডিসেম্বর পর্যন্ত স্থগিত রাখতে ভারতীয় রেলওয়ে বোর্ডকে চিঠি বাংলাদেশ রেলওয়ের; খালি ওয়াগন ও ভারতীয় ইঞ্জিন প্রবেশেও নির্দেশনা",
+   "src": "বাংলাদেশ রেলওয়ে · সংবাদ",
+   "date": "চিঠি ২২ ডিসেম্বর ২০২৬, প্রতিবেদন ২৩ ডিসেম্বর",
+   "url": "https://sangbad.net/news/26381/",
+   "img": "assets/safe-city-b.webp",
+   "alt": "ঢাকার প্রতীকী ছবি"
+  }
+ ],
+ "videos": [
+  {
+   "ch": "Arif Ullah",
+   "color": "#0b7a55",
+   "id": "uBQ82giM7YE",
+   "img": "https://i2.ytimg.com/vi/uBQ82giM7YE/hqdefault.jpg",
+   "title": "কারুনের ধনসম্পদ মাটিতে ধসে গেল কেন? অহংকারের পরিণতি"
+  },
+  {
+   "ch": "ভৌতিক জগৎ",
+   "color": "#2b2350",
+   "id": "HuAxsaebIRY",
+   "img": "https://i1.ytimg.com/vi/HuAxsaebIRY/hqdefault.jpg",
+   "title": "খালি অ্যাম্বুল্যান্সে কে ছিল? শুক্রবার স্পেশাল — পাঁচটি ভয়ংকর ভূতের গল্প | ভৌতিক জগৎ"
+  },
+  {
+   "ch": "সেরা পণ্য বিডি",
+   "color": "#e86a10",
+   "id": "fTVBTMAqGyk",
+   "img": "https://i3.ytimg.com/vi/fTVBTMAqGyk/hqdefault.jpg",
+   "title": "তারের ঝামেলা শেষ! ওয়্যারলেস ইয়ারবাডস ৳৩১২ #shorts"
+  },
+  {
+   "ch": "সোজা হিসাব",
+   "color": "#1463b8",
+   "id": "_4b-v1j8QiA",
+   "img": "https://i4.ytimg.com/vi/_4b-v1j8QiA/hqdefault.jpg",
+   "title": "যুদ্ধবিরতি আরও ৬ মাস! যুক্তরাষ্ট্র–চীন বাণিজ্য সমঝোতায় বাংলাদেশের বাজেটে কী হিসাব?"
+  },
+  {
+   "ch": "Bangla Sur Studio BD",
+   "color": "#0e8a7a",
+   "id": "NRY_deGilPQ",
+   "img": "https://i3.ytimg.com/vi/NRY_deGilPQ/hqdefault.jpg",
+   "title": "নদী রে, ফিরে আয় 🌅 #shorts #বাংলালোকগান"
+  },
+  {
+   "ch": "AI GHAZAL Studio",
+   "color": "#9a6b00",
+   "id": "-l5A93KeY2Q",
+   "img": "https://i2.ytimg.com/vi/-l5A93KeY2Q/hqdefault.jpg",
+   "title": "মদিনা ডাকে আমায় 🕌 #shorts #গজল #মদিনা"
+  },
+  {
+   "ch": "Arif Ullah",
+   "color": "#0b7a55",
+   "id": "L3ahySSm2pE",
+   "img": "https://i1.ytimg.com/vi/L3ahySSm2pE/hqdefault.jpg",
+   "title": "বড়দিনে শুভেচ্ছা জানালে কি শিরক হবে? আলেমরা যা বলেন #shorts"
+  },
+  {
+   "ch": "ভৌতিক জগৎ",
+   "color": "#2b2350",
+   "id": "lBE29mtcyLo",
+   "img": "https://i1.ytimg.com/vi/lBE29mtcyLo/hqdefault.jpg",
+   "title": "সূরা বাকারা পড়লেই শয়তান ঘর থেকে পালায়! | সহিহ মুসলিম ৭৮০ | জ্বিন তথ্য"
+  },
+  {
+   "ch": "সেরা পণ্য বিডি",
+   "color": "#e86a10",
+   "id": "7v-EQ5FE44I",
+   "img": "https://i4.ytimg.com/vi/7v-EQ5FE44I/hqdefault.jpg",
+   "title": "Lenovo নেকব্যান্ড মাত্র ৳১৭৯! গান+কল একসাথে #shorts"
+  },
+  {
+   "ch": "সোজা হিসাব",
+   "color": "#1463b8",
+   "id": "3l16UxmwrHA",
+   "img": "https://i4.ytimg.com/vi/3l16UxmwrHA/hqdefault.jpg",
+   "title": "ফটিকছড়ি মসজিদ সংঘর্ষ: জুমায় রক্তপাত, বিএনপি নেতা নিহত, আহত অন্তত ৫০ | সোজা হিসাব"
+  },
+  {
+   "ch": "Bangla Sur Studio BD",
+   "color": "#0e8a7a",
+   "id": "tVKe11cOmnA",
+   "img": "https://i1.ytimg.com/vi/tVKe11cOmnA/hqdefault.jpg",
+   "title": "নদী রে, ফিরে আয় | Nodi Re Fire Ay | বাংলা লোকগান | Bangla Folk Song"
+  },
+  {
+   "ch": "AI GHAZAL Studio",
+   "color": "#9a6b00",
+   "id": "vpF_5DAdlIU",
+   "img": "https://i3.ytimg.com/vi/vpF_5DAdlIU/hqdefault.jpg",
+   "title": "মদিনা ডাকে আমায় | Madina Dake Amay | বাংলা গজল | Islamic Nasheed"
+  }
+ ],
+ "products": [
+  {
+   "badge": "ঘরের কাজের জিনিস",
+   "name": "দরজার নিচের সিলিং স্ট্রিপ (Door Bottom Sealing Strip)",
+   "desc": "দরজার নিচের ফাঁক দিয়ে ধুলো, পোকামাকড় আর এসির ঠান্ডা বাতাস বেরিয়ে যাওয়া আটকায়। ফোমের তৈরি, লাগানো সহজ।",
+   "img": "assets/product-door.jpg",
+   "price": 199,
+   "url": "https://www.daraz.com.bd/products/-i372333093.html"
+  },
+  {
+   "badge": "রাতের সঙ্গী",
+   "name": "মোশন সেন্সর নাইট লাইট — USB-C রিচার্জেবল (৩ পিস)",
+   "desc": "অন্ধকারে কাছে গেলেই নিজে নিজে জ্বলে ওঠে, কিছুক্ষণ পর নিভে যায়। সিঁড়ি, বারান্দা আর বাথরুমের পথে খুব কাজের।",
+   "img": "assets/product-nightlight.jpg",
+   "price": 3470,
+   "url": "https://www.daraz.com.bd/products/sync-motion-sensor-night-light-indoor-3-pack-usb-c-rechargeable-stair-lights-for-hallway-safety-i1601130392.html"
+  },
+  {
+   "badge": "রান্নাঘরের গ্যাজেট",
+   "name": "১৬-ইন-১ সবজি কাটার ও চপার (Vegetable Cutter & Chopper)",
+   "desc": "এক যন্ত্রেই সবজি কাটা, কুচি করা আর স্লাইস — রান্নাঘরের সময় বাঁচাতে জনপ্রিয় গ্যাজেট।",
+   "img": "assets/product-chopper.jpg",
+   "price": 1379,
+   "url": "https://www.daraz.com.bd/products/-i1615178135.html"
+  },
+  {
+   "badge": "শীতের পণ্য",
+   "name": "Q19 রিচার্জেবল হ্যান্ড ওয়ার্মার — 5000mAh",
+   "desc": "শীতে হাত গরম রাখার পকেট-সাইজ যন্ত্র, তিন ধাপে তাপ নিয়ন্ত্রণ করা যায়। দুই ভাগে খুলে দুই হাতেও ব্যবহার করা যায়।",
+   "img": "assets/product-warmer.jpg",
+   "price": 1990,
+   "url": "https://www.daraz.com.bd/products/q19-i1617934035.html"
+  },
+  {
+   "badge": "ভিডিওতে দেখুন",
+   "name": "বাজারে ওজনে ঠকছেন? ঝুলন্ত স্কেল মাত্র ৳২৪৯!",
+   "desc": "বাজারে ওজন যাচাইয়ের পকেট-সাইজ ঝুলন্ত স্কেল — কেনার আগে সেরা পণ্য বিডি চ্যানেলের Shorts-এ দেখে নিন।",
+   "img": "assets/safe-gadgets-b.webp",
+   "url": "https://www.youtube.com/watch?v=S14O-CJjP5w",
+   "video": true
+  },
+  {
+   "badge": "ভিডিওতে দেখুন",
+   "name": "পেঁয়াজ কাটতে চোখে পানি? সবজি চপার মাত্র ৳২৪৬!",
+   "desc": "চোখে পানি না এনে সবজি কুচি করার চপার — কেনার আগে চ্যানেলের Shorts-এ দেখে যাচাই করে নিন।",
+   "img": "assets/safe-gadgets-c.webp",
+   "url": "https://www.youtube.com/watch?v=6TGNuSB4ZpI",
+   "video": true
+  }
+ ]
+}
