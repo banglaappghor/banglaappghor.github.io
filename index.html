@@ -560,7 +560,7 @@
   <div class="paper-grid" id="paperGrid"></div>
   <div class="empty" id="paperEmpty" style="display:none">এই নামে কোনো পত্রিকা পাওয়া যায়নি। বানানটা একটু বদলে খুঁজে দেখুন।</div>
   <button class="btn ghost more-btn" id="paperMore">সব পত্রিকা দেখুন</button>
-  <p class="asof" id="asofLine">বাংলা ও ইংরেজি জাতীয় দৈনিক আর জনপ্রিয় অনলাইন পোর্টাল — লিংকগুলো প্রতিটি পত্রিকার নিজের ওয়েবসাইটের।</p>
+  <p class="asof">বাংলা ও ইংরেজি জাতীয় দৈনিক আর জনপ্রিয় অনলাইন পোর্টাল — লিংকগুলো প্রতিটি পত্রিকার নিজের ওয়েবসাইটের।</p>
 
   <div class="sec-head"><h2>আমাদের সব চ্যানেল</h2><span>চাপ দিলে YouTube খুলবে</span></div>
   <div class="chan-grid" id="chanGrid"></div>
@@ -569,7 +569,7 @@
   <div class="chips" id="videoChips" style="margin:0 0 12px"></div>
   <div class="video-list" id="videoList"></div>
   <button class="btn ghost more-btn" id="videoMore">আরো ভিডিও দেখুন</button>
-  <p class="asof" id="asofLine">ভিডিওর তালিকা হালনাগাদ: ২৫ ডিসেম্বর ২০২৬ সকাল পর্যন্ত (প্রতিটি চ্যানেলের সর্বশেষ দুটি প্রকাশিত ভিডিও, Shortsসহ)। সব ভিডিও দেখতে উপরের চ্যানেলে চাপ দিন।</p>
+  <p class="asof" id="videoNote">ভিডিওর তালিকা হালনাগাদ: ২৫ ডিসেম্বর ২০২৬ সকাল পর্যন্ত (প্রতিটি চ্যানেলের সর্বশেষ দুটি প্রকাশিত ভিডিও, Shortsসহ)। সব ভিডিও দেখতে উপরের চ্যানেলে চাপ দিন।</p>
 
   <button class="teaser" data-go="story">
     <img src="assets/horror.webp" alt="পূর্ণিমার রাতে পুকুরপাড়ে পুরনো পরিত্যক্ত বাড়ি" loading="lazy" />
@@ -675,7 +675,7 @@
 
   <div class="sec-head" id="offerBox" style="margin-top:4px"><h2>অফার ও কেনার লিংক</h2><span>চাপ দিলেই খুলবে</span></div>
   <div class="offer-grid" id="offerGrid"></div>
-  <p class="asof" id="asofLine">দাম ও লিংক যাচাই: ২৫ ডিসেম্বর ২০২৬ সকালে (Daraz-এর পণ্যের পেজ থেকে)। দাম, ছাড় ও স্টক যেকোনো সময় বদলাতে পারে — অর্ডারের আগে কেনার পেজে শেষ দাম, ডেলিভারি চার্জ, বিক্রেতার রেটিং ও রিটার্নের নিয়ম মিলিয়ে নিন।</p>
+  <p class="asof" id="priceNote">দাম ও লিংক যাচাই: ২৫ ডিসেম্বর ২০২৬ সকালে (Daraz-এর পণ্যের পেজ থেকে)। দাম, ছাড় ও স্টক যেকোনো সময় বদলাতে পারে — অর্ডারের আগে কেনার পেজে শেষ দাম, ডেলিভারি চার্জ, বিক্রেতার রেটিং ও রিটার্নের নিয়ম মিলিয়ে নিন।</p>
   <div class="disclosure"><b>কেনার আগে:</b> একই পণ্য দুই-তিন জায়গায় দাম মিলিয়ে দেখুন, ছবিসহ রিভিউ পড়ুন, আর সম্ভব হলে ক্যাশ অন ডেলিভারি নিন। নিচের হিসাবের টুল দিয়ে ছাড়ের পর শেষ দামটা আগেই মিলিয়ে নিতে পারবেন।</div>
 
   <div class="sec-head"><h2>হিসাব মিলিয়ে কিনুন</h2><span>ছাড় ও তালিকা</span></div>
@@ -1891,6 +1891,8 @@ renderProducts();
     $("newsNote").textContent="খবরগুলো "+bnDate(updated)+" যাচাই করা — প্রতিটির পাশে উৎস ও ঘটনার তারিখ দেওয়া আছে, ছবিগুলো প্রতীকী। সর্বশেষ খবরের জন্য উপরের পত্রিকার লিংক ব্যবহার করুন।";
     $("videoHead").textContent=isToday?"চ্যানেলের নতুন ভিডিও":"চ্যানেলের ভিডিও";
     $("videoSub").textContent=bnDate(data.videos_updated||updated)+" পর্যন্ত";
+    $("videoNote").textContent="ভিডিওর তালিকা হালনাগাদ: "+bnDate(data.videos_updated||updated)+" পর্যন্ত (প্রতিটি চ্যানেলের সর্বশেষ দুটি প্রকাশিত ভিডিও, Shortsসহ)। সব ভিডিও দেখতে উপরের চ্যানেলে চাপ দিন।";
+    $("priceNote").textContent="দাম ও লিংক যাচাই: "+bnDate(updated)+" (Daraz-এর পণ্যের পেজ থেকে)। দাম, ছাড় ও স্টক যেকোনো সময় বদলাতে পারে — অর্ডারের আগে কেনার পেজে শেষ দাম, ডেলিভারি চার্জ, বিক্রেতার রেটিং ও রিটার্নের নিয়ম মিলিয়ে নিন।";
     $("quickOffer").textContent=isToday?"আজকের অফার ও কেনার লিংক":"অফার ও কেনার লিংক";
     $("asofLine").textContent="সর্বশেষ হালনাগাদ: "+dow+", "+bnDate(updated)+" · আবহাওয়া সরাসরি (Open-Meteo), না পেলে "+bnDate(updated)+"র তথ্য · সোনার দাম: বাংলাদেশ জুয়েলার্স অ্যাসোসিয়েশন (বাজুস)-এর সর্বশেষ ঘোষণা"+(data.gold?" ("+bnDate(data.gold.effective)+" থেকে কার্যকর)":"");
     if(!isToday){
