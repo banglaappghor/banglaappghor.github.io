@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-26",
- "videos_updated": "2026-12-26",
+ "updated": "2026-12-27",
+ "videos_updated": "2026-12-27",
  "weather": {
   "max": 27,
-  "min": 16,
-  "desc": "সকালে কুয়াশা, তাপমাত্রা প্রায় ১৮°, আর্দ্রতা প্রায় ৮৭%। দিনে আংশিক মেঘলা, বৃষ্টির সম্ভাবনা প্রায় শূন্য। সূর্যোদয় সকাল ৬:৩৮, সূর্যাস্ত বিকাল ৫:১৯। (২৬ ডিসেম্বর ২০২৬ সকালে যাচাই, weather.com)",
-  "aqi_note": "বাতাসের মান খুব অস্বাস্থ্যকর (AQI ২৪৫) — বাইরে গেলে মাস্ক পরা ভালো।"
+  "min": 17,
+  "desc": "সকালে কুয়াশা/ধোঁয়াশা, তাপমাত্রা প্রায় ১৮°, আর্দ্রতা প্রায় ৯০%। দিনে আংশিক মেঘলা থেকে মেঘলা, বৃষ্টির সম্ভাবনা প্রায় শূন্য। সূর্যোদয় সকাল ৬:৩৮, সূর্যাস্ত বিকাল ৫:২০। (২৭ ডিসেম্বর ২০২৬ সকালে যাচাই, weather.com)",
+  "aqi_note": "বাতাসের মান খুব অস্বাস্থ্যকর (AQI ২২৭) — বাইরে গেলে মাস্ক পরা ভালো।"
  },
  "gold": {
   "k22": 202079,
@@ -18,50 +18,50 @@
  },
  "news": [
   {
-   "h": "কার্যক্রম নিষিদ্ধ আওয়ামী লীগের ডাকা ৪৮ ঘণ্টার লকডাউন শুরু আজ (২৬–২৭ ডিসেম্বর) — রাজধানী ও বেনাপোলসহ সীমান্ত এলাকায় নিরাপত্তা জোরদার, জরুরি সেবা কর্মসূচির বাইরে",
-   "src": "দ্য ডেইলি স্টার বাংলা · বিবিসি বাংলা",
-   "date": "২৬ ডিসেম্বর ২০২৬ সকাল",
-   "url": "https://telegraphbangladesh.com/26/12/2026/national/13315/",
+   "h": "লকডাউনের প্রথম দিনে ফরিদপুরের ভাঙ্গায় গুলিতে এক তরুণ নিহত, আহত তিনজন; বিজিবির গাড়িতে আগুন ও ভাঙচুরে ঢাকার সঙ্গে দক্ষিণ-পশ্চিমের ২১ জেলার সড়ক যোগাযোগ ব্যাহত",
+   "src": "The Business Standard",
+   "date": "২৬ ডিসেম্বর ২০২৬",
+   "url": "https://www.tbsnews.net/bangladesh/crime/one-killed-three-injured-gunfire-amid-al-lockdown-faridpur-1643356",
    "img": "assets/safe-city.webp",
    "alt": "ঢাকার আকাশরেখার প্রতীকী ছবি"
   },
   {
-   "h": "আ স ম আবদুর রবের দ্বিতীয় জানাজা আজ দুপুর ২টায় সংসদ ভবনের দক্ষিণ প্লাজায়; তার আগে কেন্দ্রীয় শহীদ মিনারে শ্রদ্ধা নিবেদন, বাদ আসর মিরপুর শহীদ বুদ্ধিজীবী কবরস্থানে দাফন",
-   "src": "জেএসডির বিজ্ঞপ্তি · দৈনিক পূর্বকোণ",
+   "h": "মৃত্যুদণ্ডের পরোয়ানা তাঁকে থামাতে পারবে না বলে বিবৃতি শেখ হাসিনার, ২৮ ডিসেম্বর বেনাপোল দিয়ে ফেরার ঘোষণা; সরকার বলছে বৈধ নথি ও আইনি প্রক্রিয়া ছাড়া তা কার্যকর হওয়ার সুযোগ নেই",
+   "src": "Reuters",
    "date": "২৬ ডিসেম্বর ২০২৬",
-   "url": "https://www.edainikpurbokone.net/news/2026-12-26/1695",
+   "url": "https://cpanel.mwcradio.com/news/articles/2026/dec/26/ousted-bangladeshi-pm-hasina-reaffirms-return-plan-government-dismisses-it/1564470/",
    "img": "assets/safe-city-b.webp",
    "alt": "ঢাকার প্রতীকী ছবি"
   },
   {
-   "h": "ঢাকায় ২৪ ঘণ্টায় ৫৩৩ জন গ্রেপ্তার ডিএমপির অভিযানে; কেরানীগঞ্জের ফ্ল্যাট থেকে ১২টি আইইডি, ১৪টি ককটেল ও ৮ কেজি বিস্ফোরক উদ্ধার করে নিষ্ক্রিয় করা হয়েছে",
-   "src": "ডিএমপির সংবাদ বিজ্ঞপ্তি · প্রথম আলো",
-   "date": "২৫ ডিসেম্বর ২০২৬ (প্রতিবেদন ২৬ ডিসেম্বর)",
-   "url": "https://sntvchannel.com/2026/12/26/%e0%a6%b0%e0%a6%be%e0%a6%9c%e0%a6%a7%e0%a6%be%e0%a6%a8%e0%a7%80%e0%a6%a4%e0%a7%87-%e0%a7%a8%e0%a7%aa-%e0%a6%98%e0%a6%a3%e0%a7%8d%e0%a6%9f%e0%a6%be%e0%a6%af%e0%a6%bc-%e0%a6%95%e0%a6%be%e0%a6%b0/",
+   "h": "বেনাপোলে ২৭–২৮ ডিসেম্বর আমদানি-রপ্তানিসহ কাস্টমসের কাজ বন্ধ রাখার ঘোষণা সিঅ্যান্ডএফ এজেন্ট অ্যাসোসিয়েশনের; ব্যবসায়ীদের আগাম প্রস্তুতি নিতে বলা হয়েছে",
+   "src": "The Business Standard বাংলা",
+   "date": "২৬ ডিসেম্বর ২০২৬",
+   "url": "https://www.tbsnews.net/bangla/bangladesh/news-details-583376",
    "img": "assets/safe-city-c.webp",
    "alt": "নদীপাড়ে ঢাকার প্রতীকী ছবি"
   },
   {
-   "h": "সাইবার হামলায় চার ব্যাংক ও নগদ থেকে প্রায় ৫৪ কোটি টাকা চুরি, উদ্ধার প্রায় ২০ কোটি — নিরাপত্তা ছাড়পত্র ছাড়া ডিজিটাল ব্যাংকিং পুরোপুরি চালু হবে না, জানিয়েছে বাংলাদেশ ব্যাংক",
-   "src": "বাংলাদেশ ব্যাংক · The Business Standard",
-   "date": "২৫ ডিসেম্বর ২০২৬",
-   "url": "https://www.tbsnews.net/economy/banking/cyberattacks-steal-tk54cr-four-banks-nagad-tk20cr-recovered-1642561",
+   "h": "আ স ম আবদুর রবের দ্বিতীয় জানাজা সংসদ ভবনের দক্ষিণ প্লাজায় অনুষ্ঠিত, রাষ্ট্রপতি ও প্রধানমন্ত্রীসহ বিভিন্ন দলের নেতারা অংশ নেন; মিরপুর শহীদ বুদ্ধিজীবী কবরস্থানে দাফন সম্পন্ন",
+   "src": "আজকের পত্রিকা",
+   "date": "২৬ ডিসেম্বর ২০২৬",
+   "url": "https://www.ajkerpatrika.com/national/ajp5h8q4gsmgb",
    "img": "assets/safe-city-d.webp",
    "alt": "সন্ধ্যায় ঢাকার প্রতীকী ছবি"
   },
   {
-   "h": "হামের উপসর্গে আরও ২ শিশুর মৃত্যু, মোট প্রাণহানি ১,৪৯৫; ২৪ ঘণ্টায় নতুন রোগী ৮৮১ জন — টিকার ডোজ বাদ পড়লে নিকটস্থ টিকাকেন্দ্রে যোগাযোগের পরামর্শ",
-   "src": "স্বাস্থ্য অধিদপ্তর",
+   "h": "সাইবার হামলায় চার ব্যাংক ও নগদ থেকে প্রায় ৫৪ কোটি টাকা চুরি, উদ্ধার প্রায় ২০ কোটি — পূর্ণ নিরাপত্তা ছাড়পত্র ছাড়া ডিজিটাল ব্যাংকিং স্বাভাবিক চালু হবে না, জানিয়েছে বাংলাদেশ ব্যাংক",
+   "src": "The Business Standard",
    "date": "২৫ ডিসেম্বর ২০২৬",
-   "url": "https://www.priyonews24.com/news/ham-uposorge-aro-2-shishur-mrittu-mot-1495-notun-rogi-881",
+   "url": "https://www.tbsnews.net/economy/banking/cyberattacks-steal-tk54cr-four-banks-nagad-tk20cr-recovered-1642561",
    "img": "assets/safe-city-b.webp",
    "alt": "ঢাকার প্রতীকী ছবি"
   },
   {
-   "h": "রূপপুরের প্রথম ইউনিট থেকে তৃতীয় দফায় পরীক্ষামূলকভাবে জাতীয় গ্রিডে বিদ্যুৎ সরবরাহ শুরু; ট্রায়াল অপারেশনের অনুমতি চেয়ে আবেদন, ৩০ ডিসেম্বর ডি-স্টেজ লাইসেন্সের সম্ভাবনা",
-   "src": "এনপিসিবিএল · বায়েরা",
-   "date": "২৪ ডিসেম্বর ২০২৬",
-   "url": "https://sangbad.net/news/26465",
+   "h": "খেলাপি ঋণের হারে টানা তিন বছর এশিয়ায় শীর্ষে বাংলাদেশ — এডিবির প্রতিবেদনে জুন শেষে হার ৩২.৭৮%, বাংলাদেশ ব্যাংকের হিসাবে সেপ্টেম্বর শেষে ৩৩.৮০%",
+   "src": "এডিবি প্রতিবেদন · ইটেন টিভি",
+   "date": "২৬ ডিসেম্বর ২০২৬",
+   "url": "https://etentv.com/todays-news/bangladesh-tops-asia-in-default-loans",
    "img": "assets/safe-city.webp",
    "alt": "ঢাকার আকাশরেখার প্রতীকী ছবি"
   }
@@ -70,30 +70,30 @@
   {
    "ch": "Arif Ullah",
    "color": "#0b7a55",
-   "id": "uBQ82giM7YE",
-   "img": "https://i2.ytimg.com/vi/uBQ82giM7YE/hqdefault.jpg",
-   "title": "কারুনের ধনসম্পদ মাটিতে ধসে গেল কেন? অহংকারের পরিণতি"
+   "id": "dOY6lNmXDAQ",
+   "img": "https://i1.ytimg.com/vi/dOY6lNmXDAQ/hqdefault.jpg",
+   "title": "লুকমানের উপদেশ ছেলেকে — ঈমান, নামাজ আর বিনয়"
   },
   {
    "ch": "ভৌতিক জগৎ",
    "color": "#2b2350",
-   "id": "HuAxsaebIRY",
-   "img": "https://i1.ytimg.com/vi/HuAxsaebIRY/hqdefault.jpg",
-   "title": "খালি অ্যাম্বুল্যান্সে কে ছিল? শুক্রবার স্পেশাল — পাঁচটি ভয়ংকর ভূতের গল্প | ভৌতিক জগৎ"
+   "id": "Ygn9Vm4FzoI",
+   "img": "https://i2.ytimg.com/vi/Ygn9Vm4FzoI/hqdefault.jpg",
+   "title": "শয়তান আপনার নাকের ভেতরে রাত কাটায়! ঘুম থেকে উঠে তিনবার নাক ঝাড়ুন | বুখারি ৩২৯৫ | জ্বিন তথ্য"
   },
   {
    "ch": "সেরা পণ্য বিডি",
    "color": "#e86a10",
-   "id": "fTVBTMAqGyk",
-   "img": "https://i3.ytimg.com/vi/fTVBTMAqGyk/hqdefault.jpg",
-   "title": "তারের ঝামেলা শেষ! ওয়্যারলেস ইয়ারবাডস ৳৩১২ #shorts"
+   "id": "RXwRO4JovaA",
+   "img": "https://i3.ytimg.com/vi/RXwRO4JovaA/hqdefault.jpg",
+   "title": "আলমারির জায়গা অর্ধেক! ভ্যাকুয়াম ব্যাগ ৳২১৭ #shorts"
   },
   {
    "ch": "সোজা হিসাব",
    "color": "#1463b8",
-   "id": "_4b-v1j8QiA",
-   "img": "https://i4.ytimg.com/vi/_4b-v1j8QiA/hqdefault.jpg",
-   "title": "যুদ্ধবিরতি আরও ৬ মাস! যুক্তরাষ্ট্র–চীন বাণিজ্য সমঝোতায় বাংলাদেশের বাজেটে কী হিসাব?"
+   "id": "Plfj0iYzqzQ",
+   "img": "https://i1.ytimg.com/vi/Plfj0iYzqzQ/hqdefault.jpg",
+   "title": "পাঁচবার তারিখ বদল! হাসিনা আসলে আসবেন কবে? #shorts"
   },
   {
    "ch": "Bangla Sur Studio BD",
@@ -112,30 +112,30 @@
   {
    "ch": "Arif Ullah",
    "color": "#0b7a55",
-   "id": "L3ahySSm2pE",
-   "img": "https://i1.ytimg.com/vi/L3ahySSm2pE/hqdefault.jpg",
-   "title": "বড়দিনে শুভেচ্ছা জানালে কি শিরক হবে? আলেমরা যা বলেন #shorts"
+   "id": "fF6By9Qk31k",
+   "img": "https://i3.ytimg.com/vi/fF6By9Qk31k/hqdefault.jpg",
+   "title": "শীতের রাতে ফরজ গোসল বাকি, ফজর শেষ হয়ে যাচ্ছে! তায়াম্মুম হবে কি? #shorts"
   },
   {
    "ch": "ভৌতিক জগৎ",
    "color": "#2b2350",
-   "id": "lBE29mtcyLo",
-   "img": "https://i1.ytimg.com/vi/lBE29mtcyLo/hqdefault.jpg",
-   "title": "সূরা বাকারা পড়লেই শয়তান ঘর থেকে পালায়! | সহিহ মুসলিম ৭৮০ | জ্বিন তথ্য"
+   "id": "HuAxsaebIRY",
+   "img": "https://i1.ytimg.com/vi/HuAxsaebIRY/hqdefault.jpg",
+   "title": "১০ বছর আগেই পুড়ে গেছে যে দোকান | শুক্রবার স্পেশাল — ৫টি ভয়ংকর ভূতের গল্প | ভৌতিক জগৎ"
   },
   {
    "ch": "সেরা পণ্য বিডি",
    "color": "#e86a10",
-   "id": "7v-EQ5FE44I",
-   "img": "https://i4.ytimg.com/vi/7v-EQ5FE44I/hqdefault.jpg",
-   "title": "Lenovo নেকব্যান্ড মাত্র ৳১৭৯! গান+কল একসাথে #shorts"
+   "id": "8tyOnfBxQl0",
+   "img": "https://i1.ytimg.com/vi/8tyOnfBxQl0/hqdefault.jpg",
+   "title": "শীতের সেরা ৫টি জিনিস মাত্র ৳১৩২ থেকে! ওয়াটার হিটার ৳১৩২, ফ্লাস্ক সেট | Daraz"
   },
   {
    "ch": "সোজা হিসাব",
    "color": "#1463b8",
-   "id": "3l16UxmwrHA",
-   "img": "https://i4.ytimg.com/vi/3l16UxmwrHA/hqdefault.jpg",
-   "title": "ফটিকছড়ি মসজিদ সংঘর্ষ: জুমায় রক্তপাত, বিএনপি নেতা নিহত, আহত অন্তত ৫০ | সোজা হিসাব"
+   "id": "bodCk6mE0Dg",
+   "img": "https://i3.ytimg.com/vi/bodCk6mE0Dg/hqdefault.jpg",
+   "title": "লাগাম টানল ভারত! দিল্লির বাইরে যেতে পারবেন না হাসিনা? #shorts"
   },
   {
    "ch": "Bangla Sur Studio BD",
