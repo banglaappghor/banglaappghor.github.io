@@ -1830,16 +1830,16 @@ renderProducts();
   function applyGold(g, updatedISO, isToday){
     if(!g) return;
     $("goldLbl").textContent = (isToday?"আজকের সোনার দাম":"সোনার দাম")+" · প্রতি ভরি ("+bnDate(updatedISO)+" যাচাই)";
-    $("goldBig").textContent = money(g.k22)+" টাকা";
+    $("goldBig").textContent = money(g.k22);
     $("goldDesc").textContent = "২২ ক্যারেট সোনা (ভ্যাটসহ)। "+(g.change_note||"")+" এই দর "+bnDate(g.effective)+" থেকে কার্যকর, পরবর্তী ঘোষণা পর্যন্ত।";
-    $("goldSub").textContent = "২১ ক্যারেট "+money(g.k21)+" টাকা · ১৮ ক্যারেট "+money(g.k18)+" টাকা · ২২ ক্যারেট রুপা "+money(g.silver)+" টাকা/ভরি।";
+    $("goldSub").textContent = "২১ ক্যারেট "+money(g.k21)+" · ১৮ ক্যারেট "+money(g.k18)+" · ২২ ক্যারেট রুপা "+money(g.silver)+"/ভরি।";
     $("goldHead").textContent = (isToday?"আজকের সোনার দাম":"সোনার দাম")+" ("+bnDate(updatedISO)+" যাচাই করা)";
     $("goldDate").textContent = bnDate(g.effective)+" থেকে কার্যকর দর";
     var rows=[["২২ ক্যারেট (প্রতি ভরি)",g.k22],["২১ ক্যারেট (প্রতি ভরি)",g.k21],["১৮ ক্যারেট (প্রতি ভরি)",g.k18],
       ["সনাতন পদ্ধতি (প্রতি ভরি)",g.traditional],["২২ ক্যারেট এক আনা (ভরির ১৬ ভাগের ১ ভাগ)",Math.round(g.k22/16)],
       ["২২ ক্যারেট রুপা (প্রতি ভরি)",g.silver]];
     $("goldCard").innerHTML = rows.map(function(r){
-      return '<div class="gold-row"><span>'+r[0]+'</span><b>'+money(r[1])+' টাকা</b></div>';
+      return '<div class="gold-row"><span>'+r[0]+'</span><b>'+money(r[1])+'</b></div>';
     }).join("") +
       (g.change_note?'<div class="gold-row"><span>সর্বশেষ পরিবর্তন</span><span style="font-weight:700">'+g.change_note+'</span></div>':"") +
       '<p class="note" style="margin-top:12px">এক ভরি = ১১.৬৬৪ গ্রাম। দাম ভ্যাটসহ, বাংলাদেশ জুয়েলার্স অ্যাসোসিয়েশন (বাজুস) নির্ধারিত — '+bnDate(g.effective)+' থেকে কার্যকর, পরবর্তী ঘোষণা পর্যন্ত ('+bnDate(updatedISO)+' যাচাই করা)। গহনার মজুরি আলাদা, কমপক্ষে ৮%; কেনার আগে দোকানে মোট দাম জেনে নিন।</p>';
