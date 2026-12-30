@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-29",
- "videos_updated": "2026-12-29",
+ "updated": "2026-12-30",
+ "videos_updated": "2026-12-30",
  "weather": {
   "max": 28,
   "min": 17,
-  "desc": "সকালে ঘন কুয়াশা, তাপমাত্রা প্রায় ২১°, আর্দ্রতা প্রায় ৯১%। দিনে আংশিক মেঘলা থেকে রোদ, বৃষ্টির সম্ভাবনা প্রায় নেই। সূর্যোদয় সকাল ৬:৩৯, সূর্যাস্ত বিকাল ৫:২১। (২৯ ডিসেম্বর ২০২৬ সকালে যাচাই, weather.com)",
-  "aqi_note": "বাতাসের মান খুব অস্বাস্থ্যকর (AQI ২৮৭) — বাইরে গেলে মাস্ক পরা ভালো।"
+  "desc": "সকালে কুয়াশা, তাপমাত্রা প্রায় ২০°, আর্দ্রতা প্রায় ৮৮%। দিনে মেঘলা থেকে রোদ, বৃষ্টির সম্ভাবনা কম। সূর্যোদয় সকাল ৬:৩৯, সূর্যাস্ত বিকাল ৫:২১। (৩০ ডিসেম্বর ২০২৬ সকালে যাচাই, weather.com)",
+  "aqi_note": "বাতাসের মান খুব অস্বাস্থ্যকর (AQI ২২১) — বাইরে গেলে মাস্ক পরা ভালো।"
  },
  "gold": {
   "k22": 199454,
@@ -14,54 +14,54 @@
   "traditional": 133378,
   "silver": 3208,
   "effective": "2026-12-28",
-  "change_note": "ভরিতে ১,০৫০ টাকা কমে"
+  "change_note": "দাম অপরিবর্তিত"
  },
  "news": [
   {
-   "h": "বেনাপোল দিয়ে শেখ হাসিনার ফেরার চেষ্টা ব্যর্থ হওয়ার পর ৪৪টি রাজনৈতিক দল যৌথভাবে তাঁর ও আওয়ামী লীগের রাজনৈতিক প্রত্যাবর্তন ঠেকানোর অঙ্গীকার করেছে; আন্তর্জাতিক আইন মেনে ফিরিয়ে আনার দাবিও উঠেছে",
+   "h": "বেগম খালেদা জিয়ার প্রথম মৃত্যুবার্ষিকী আজ — শেরেবাংলা নগরে তাঁর সমাধিতে ফাতেহা পাঠ ও শ্রদ্ধা জানানোর কর্মসূচি, সারা দেশে স্মরণসভা ও দোয়া মাহফিল",
    "src": "The Business Standard",
-   "date": "২৮ ডিসেম্বর ২০২৬",
-   "url": "https://www.tbsnews.net/bangladesh/politics/44-parties-vow-resist-political-comeback-hasina-awami-league-1645466",
+   "date": "৩০ ডিসেম্বর ২০২৬",
+   "url": "https://www.tbsnews.net/bangladesh/bangladesh-remembers-khaleda-zias-enduring-democratic-legacy-1646671",
    "img": "assets/safe-city.webp",
-   "alt": "ঢাকার আকাশরেখার প্রতীকী ছবি"
+   "alt": "ঢাকার প্রতীকী ছবি"
   },
   {
-   "h": "শেখ হাসিনার ফেরার চেষ্টা ঘিরে ছয় জেলায় সংঘর্ষে অন্তত ১২ জন নিহত হয়েছেন — নড়াইলে পাঁচজন, চট্টগ্রাম ও রাজবাড়ীতে দুজন করে, কিশোরগঞ্জ, কক্সবাজার ও গাজীপুরে একজন করে",
+   "h": "সারা দেশে যৌথ অভিযান শুরু — সেনাবাহিনী, পুলিশ, এসআরবি, বিজিবি ও গোয়েন্দা সংস্থা একসঙ্গে; যশোর, গোপালগঞ্জ, খুলনা, বাগেরহাট ও নড়াইলে সেনা মোতায়েন",
    "src": "The Business Standard",
-   "date": "২৮ ডিসেম্বর ২০২৬",
-   "url": "https://www.tbsnews.net/bangladesh/violence-spreads-parts-bangladesh-amid-hasinas-unsuccessful-return-bid-11-killed-1645586",
+   "date": "২৯ ডিসেম্বর ২০২৬",
+   "url": "https://www.tbsnews.net/bangladesh/law-order/nationwide-joint-operation-launched-eliminate-terrorism-ensure-public-safety",
    "img": "assets/safe-city-b.webp",
    "alt": "ঢাকার প্রতীকী ছবি"
   },
   {
-   "h": "পদ্মা ও যমুনা সেতু এলাকায় মোতায়েন সেনা কর্মকর্তাদের ছয় মাসের জন্য নির্বাহী ম্যাজিস্ট্রেসি ক্ষমতা দেওয়া হয়েছে, ২৮ ডিসেম্বর থেকে আগামী ২৭ জুন পর্যন্ত",
-   "src": "The Business Standard",
-   "date": "২৮ ডিসেম্বর ২০২৬",
-   "url": "https://www.tbsnews.net/bangladesh/army-officers-get-magistracy-powers-padma-jamuna-bridges-six-months-1645436",
+   "h": "শেখ হাসিনার সীমান্তে উপস্থিতি ঘিরে ভারতীয় হাইকমিশনারকে তলব করে কড়া প্রতিবাদ জানিয়েছে ঢাকা; প্রত্যর্পণ চুক্তির মাধ্যমেই ফেরতের দাবি আবার তোলা হয়েছে",
+   "src": "The Bangladesh Today",
+   "date": "২৯ ডিসেম্বর ২০২৬",
+   "url": "https://thebangladeshtoday.com/bangladesh/2026/12/29/41040",
    "img": "assets/safe-city-c.webp",
-   "alt": "নদীপাড়ে ঢাকার প্রতীকী ছবি"
+   "alt": "ঢাকার প্রতীকী ছবি"
   },
   {
-   "h": "খোলাবাজারে নগদ ডলার বিক্রি হচ্ছে ১৩১ টাকা ৮০ পয়সায় — ব্যাংকিং চ্যানেলের দরের চেয়ে প্রায় ৬ টাকা ৪০ পয়সা বেশি; ব্যাংকে নগদ ডলারের সংকটের কথা বলা হয়েছে",
+   "h": "মাশরাফি বিন মোর্তজা ও তাঁর বাবাকে ছয় দিনের রিমান্ডে পাঠিয়েছে ঢাকার আদালত — সন্ত্রাসবিরোধী ও বিস্ফোরক আইনের মামলায়",
    "src": "The Business Standard",
    "date": "২৯ ডিসেম্বর ২০২৬",
-   "url": "https://www.tbsnews.net/economy/cash-dollar-sells-tk13180-open-market-tk640-above-bank-rate-1645756",
+   "url": "https://www.tbsnews.net/bangladesh/court/ex-mp-mashrafe-father-placed-6-day-remand-anti-terrorism-case-1646181",
    "img": "assets/safe-city-d.webp",
-   "alt": "সন্ধ্যায় ঢাকার প্রতীকী ছবি"
+   "alt": "ঢাকার প্রতীকী ছবি"
   },
   {
-   "h": "বেগম খালেদা জিয়ার প্রথম মৃত্যুবার্ষিকী উপলক্ষে আজ বাংলাদেশ-চীন মৈত্রী সম্মেলন কেন্দ্রে স্মরণসভা; কাল ৩০ ডিসেম্বর কবরে ফাতেহা ও শ্রদ্ধা, সারা দেশে শীতবস্ত্র বিতরণের কর্মসূচি",
-   "src": "BNP",
+   "h": "তুরস্ক থেকে ছয়টি T129 ATAK আক্রমণ হেলিকপ্টার কেনার সরকার-থেকে-সরকার চুক্তি সই করেছে বাংলাদেশ বিমানবাহিনী",
+   "src": "The Business Standard",
    "date": "২৯ ডিসেম্বর ২০২৬",
-   "url": "https://bnpbd.org/programs&pressReleases/6b2a4fe5e1d3b574f7345af3",
+   "url": "https://www.tbsnews.net/bangladesh/bangladesh-turkey-sign-deal-t-129-atak-helicopters-today-1645816",
    "img": "assets/safe-city.webp",
-   "alt": "ঢাকার আকাশরেখার প্রতীকী ছবি"
+   "alt": "ঢাকার প্রতীকী ছবি"
   },
   {
-   "h": "টানা দ্বিতীয় দিন সোনার দাম কমিয়েছে বাজুস — ২২ ক্যারেটের ভরি ১,০৫০ টাকা কমে ১ লাখ ৯৯ হাজার ৪৫৪ টাকা, আবার দুই লাখের নিচে; রুপার দাম অপরিবর্তিত",
-   "src": "The Bangladesh Standard",
-   "date": "২৮ ডিসেম্বর ২০২৬",
-   "url": "https://thebangladeshstandard.com/bn/news/gold-price-below-tk200000-bhori-again",
+   "h": "সোনার দাম অপরিবর্তিত — বাজুসের সর্বশেষ দরে ২২ ক্যারেটের ভরি ১ লাখ ৯৯ হাজার ৪৫৪ টাকা, রুপার দামও একই",
+   "src": "বাজুস (সংবাদমাধ্যমে প্রকাশিত দর)",
+   "date": "৩০ ডিসেম্বর ২০২৬",
+   "url": "https://janodak.com/archives/13819",
    "img": "assets/safe-city-b.webp",
    "alt": "ঢাকার প্রতীকী ছবি"
   }
@@ -70,30 +70,30 @@
   {
    "ch": "Arif Ullah",
    "color": "#0b7a55",
-   "id": "TNVD1US-aYI",
-   "img": "https://i1.ytimg.com/vi/TNVD1US-aYI/hqdefault.jpg",
-   "title": "ঘরে শান্তি নেই? দাম্পত্য জীবনে কুরআনের শেখানো সমাধান"
+   "id": "_-KZc8V2eJY",
+   "img": "https://i4.ytimg.com/vi/_-KZc8V2eJY/hqdefault.jpg",
+   "title": "নতুন বছরের পরিকল্পনা কেন ভেস্তে যায়? কুরআনের উত্তর"
   },
   {
    "ch": "ভৌতিক জগৎ",
    "color": "#2b2350",
-   "id": "IfXafjTxcYo",
-   "img": "https://i2.ytimg.com/vi/IfXafjTxcYo/hqdefault.jpg",
-   "title": "বন্ধ সিনেমা হলের শেষ শোতে ফাঁকা সিটে কারা বসেছিল? | ভূতের গল্প | ভৌতিক জগৎ"
+   "id": "F7pF11i36cE",
+   "img": "https://i3.ytimg.com/vi/F7pF11i36cE/hqdefault.jpg",
+   "title": "জ্বিনদের খাবার কী? হাড় আর গোবর! | সহিহ মুসলিম ৪৫০ | জ্বিন তথ্য"
   },
   {
    "ch": "সেরা পণ্য বিডি",
    "color": "#e86a10",
-   "id": "gZIb5MsWGZY",
-   "img": "https://i4.ytimg.com/vi/gZIb5MsWGZY/hqdefault.jpg",
-   "title": "ঠান্ডায় পা গরম রাখুন! মোজা ৳১৯৯ #shorts"
+   "id": "CqgX21e18_I",
+   "img": "https://i4.ytimg.com/vi/CqgX21e18_I/hqdefault.jpg",
+   "title": "পকেটে রাখলেই হাত গরম! হ্যান্ড ওয়ার্মার মাত্র ৳১,৭৭২ 😱 #shorts"
   },
   {
    "ch": "সোজা হিসাব",
    "color": "#1463b8",
-   "id": "7EsxlPTqv0g",
-   "img": "https://i4.ytimg.com/vi/7EsxlPTqv0g/hqdefault.jpg",
-   "title": "সীমান্ত পর্যন্ত এসে ফিরে গেলেন কেন শেখ হাসিনা? ঢাকায় এক টেবিলে সবাই | Sheikh Hasina Return"
+   "id": "2ta0VVlDFBQ",
+   "img": "https://i3.ytimg.com/vi/2ta0VVlDFBQ/hqdefault.jpg",
+   "title": "বাতিল পাসপোর্টে সীমান্ত পর্যন্ত কীভাবে এলেন হাসিনা? ভারতের হিসাব কী | Sheikh Hasina India"
   },
   {
    "ch": "Bangla Sur Studio BD",
@@ -112,30 +112,30 @@
   {
    "ch": "Arif Ullah",
    "color": "#0b7a55",
-   "id": "_6lXNjv3bq0",
-   "img": "https://i4.ytimg.com/vi/_6lXNjv3bq0/hqdefault.jpg",
-   "title": "আইয়ুব (আ.) এর ঘটনা — সব হারিয়েও ধৈর্য হারালেন না! কষ্টে যে দোয়া পড়বেন"
+   "id": "iiFxE1MjoUc",
+   "img": "https://i2.ytimg.com/vi/iiFxE1MjoUc/hqdefault.jpg",
+   "title": "অজু করে ঘুমিয়ে পড়লেন! আবার অজু করতে হবে কি? #shorts"
   },
   {
    "ch": "ভৌতিক জগৎ",
    "color": "#2b2350",
-   "id": "V8sr6agT1DQ",
-   "img": "https://i3.ytimg.com/vi/V8sr6agT1DQ/hqdefault.jpg",
-   "title": "বন্ধ দরজা শয়তান খুলতে পারে না! বিসমিল্লাহ বলে বন্ধ করুন | বুখারি ৫৬২৩ | জ্বিন তথ্য"
+   "id": "IfXafjTxcYo",
+   "img": "https://i2.ytimg.com/vi/IfXafjTxcYo/hqdefault.jpg",
+   "title": "বন্ধ সিনেমা হলের শেষ শোতে ফাঁকা সিটে কারা বসেছিল? | ভূতের গল্প | ভৌতিক জগৎ"
   },
   {
    "ch": "সেরা পণ্য বিডি",
    "color": "#e86a10",
-   "id": "iiNQY4aVkJs",
-   "img": "https://i2.ytimg.com/vi/iiNQY4aVkJs/hqdefault.jpg",
-   "title": "শীতের আনকমন Top 5 গ্যাজেট! নিজে গরম হয় হ্যান্ড ওয়ার্মার, হিটেড জ্যাকেট, গ্লাভস | Daraz"
+   "id": "G6DXX3l8pUA",
+   "img": "https://i4.ytimg.com/vi/G6DXX3l8pUA/hqdefault.jpg",
+   "title": "পানি গরম না করেই সেঁক? Electric Hot Water Bag #shorts"
   },
   {
    "ch": "সোজা হিসাব",
    "color": "#1463b8",
-   "id": "rt1qt_VjOTE",
-   "img": "https://i3.ytimg.com/vi/rt1qt_VjOTE/hqdefault.jpg",
-   "title": "গুলিস্তানে বুলডোজার! কার অফিস ভাঙা হচ্ছে, সম্পদই বা কেন টার্গেট? #shorts"
+   "id": "e89A1ERSru4",
+   "img": "https://i2.ytimg.com/vi/e89A1ERSru4/hqdefault.jpg",
+   "title": "দশ দিন চেয়ে পেল ছয়! মাশরাফির রিমান্ডে এবার কী হবে? #shorts"
   },
   {
    "ch": "Bangla Sur Studio BD",
