@@ -1,11 +1,11 @@
 {
- "updated": "2027-01-01",
- "videos_updated": "2027-01-01",
+ "updated": "2027-01-02",
+ "videos_updated": "2027-01-02",
  "weather": {
   "max": 24,
   "min": 14,
-  "desc": "সকালে কুয়াশা, তাপমাত্রা প্রায় ১৬°, আর্দ্রতা প্রায় ৮৬%। দিনে মেঘলা থেকে রোদ, বৃষ্টির সম্ভাবনা কম। সূর্যোদয় সকাল ৬:৪০, সূর্যাস্ত বিকাল ৫:২৩। (১ জানুয়ারি ২০২৭ সকালে যাচাই, weather.com)",
-  "aqi_note": "বাতাসের মান খুব অস্বাস্থ্যকর (AQI ২০১) — বাইরে গেলে মাস্ক পরা ভালো।"
+  "desc": "সকালে ঘন কুয়াশা, তাপমাত্রা প্রায় ১৬°, আর্দ্রতা প্রায় ৯৩%। সকালে মেঘলা, দুপুর থেকে রোদ, বৃষ্টির সম্ভাবনা প্রায় নেই। সূর্যোদয় সকাল ৬:৪০, সূর্যাস্ত বিকাল ৫:২৩। (২ জানুয়ারি ২০২৭ সকালে যাচাই, weather.com)",
+  "aqi_note": "বাতাসের মান খুব অস্বাস্থ্যকর (AQI ২৪৪) — বাইরে গেলে মাস্ক পরা ভালো।"
  },
  "gold": {
   "k22": 198405,
@@ -18,50 +18,50 @@
  },
  "news": [
   {
-   "h": "নতুন আশা নিয়ে ২০২৭-কে স্বাগত জানাল বাংলাদেশ — সারা দেশে কড়া নিরাপত্তার মধ্যে নতুন বছরের প্রথম প্রহর উদযাপন",
+   "h": "গোপালগঞ্জে সংঘর্ষে ছয়জন নিহতের পর পুরো জেলায় ১৪৪ ধারা জারি",
    "src": "The Business Standard",
-   "date": "১ জানুয়ারি ২০২৭",
-   "url": "https://www.tbsnews.net/bangladesh/bangladesh-welcomes-2027-new-hopes-1648571",
+   "date": "২ জানুয়ারি ২০২৭",
+   "url": "https://www.tbsnews.net/bangladesh/law-order/section-144-imposed-across-gopalganj-after-clashes-leave-six-dead-1649091",
    "img": "assets/safe-city.webp",
    "alt": "ঢাকার প্রতীকী ছবি"
   },
   {
-   "h": "সার্কের ছয় দেশের সরকারপ্রধানকে নববর্ষের শুভেচ্ছা ও উপহার পাঠালেন প্রধানমন্ত্রী তারেক রহমান",
+   "h": "ভারতের সঙ্গে সম্পর্ক 'রিসেট' করার আহ্বান প্রধানমন্ত্রী তারেক রহমানের, নববর্ষের বার্তায় মোদিকে জামদানি কুর্তা উপহার",
    "src": "The Business Standard",
-   "date": "৩১ ডিসেম্বর ২০২৬",
-   "url": "https://www.tbsnews.net/bangladesh/pm-sends-new-year-greetings-gifts-leaders-6-saarc-countries-1648541",
+   "date": "১ জানুয়ারি ২০২৭",
+   "url": "https://www.tbsnews.net/foreign-policy/pm-tarique-calls-reset-bangladesh-india-ties-new-year-message-modi-1648931",
    "img": "assets/safe-city-b.webp",
    "alt": "ঢাকার প্রতীকী ছবি"
   },
   {
-   "h": "ঢাকা ও ১৩ জেলায় বাজার তদারকিতে ৩০ প্রতিষ্ঠানকে ২ লাখ ৩৯ হাজার ৫০০ টাকা জরিমানা করেছে ভোক্তা অধিকার অধিদপ্তর",
+   "h": "নববর্ষের শুভেচ্ছার জন্য ধন্যবাদ জানিয়ে বাংলাদেশ-ভারত সম্পর্ক এগিয়ে নেওয়ার আশা মোদির",
    "src": "The Business Standard",
-   "date": "৩১ ডিসেম্বর ২০২৬",
-   "url": "https://www.tbsnews.net/bangladesh/consumer-rights-directorate-fines-30-establishments-tk239-lakh-dhaka-13-districts-1648501",
+   "date": "১ জানুয়ারি ২০২৭",
+   "url": "https://www.tbsnews.net/foreign-policy/modi-thanks-pm-tarique-new-year-greetings-looks-advance-bangladesh-india-ties-1648991",
    "img": "assets/safe-city-c.webp",
    "alt": "ঢাকার প্রতীকী ছবি"
   },
   {
-   "h": "এইচএসসি সম্পূরক পরীক্ষায় অকৃতকার্য হলে পুরোনো সিলেবাসে আর পরীক্ষা নয় — নতুন সিলেবাসেই দিতে হবে, জানালেন শিক্ষামন্ত্রী",
+   "h": "রংপুরে ৩.১ মাত্রার মৃদু ভূমিকম্প অনুভূত, ক্ষয়ক্ষতির খবর নেই",
    "src": "The Business Standard",
-   "date": "৩১ ডিসেম্বর ২০২৬",
-   "url": "https://www.tbsnews.net/bangladesh/no-old-syllabus-hsc-equivalent-students-who-fail-supplementary-exams-minister-1648486",
+   "date": "১ জানুয়ারি ২০২৭",
+   "url": "https://www.tbsnews.net/bangladesh/magnitude-31-earthquake-felt-rangpur-nearby-areas-1648791",
    "img": "assets/safe-city-d.webp",
    "alt": "ঢাকার প্রতীকী ছবি"
   },
   {
-   "h": "২০২৬ সালে রাজনৈতিক সহিংসতায় ১৪৭ জন ও গণপিটুনিতে ১১৩ জন নিহত — এইচআরএসএসের বার্ষিক প্রতিবেদন",
+   "h": "সব সামাজিক অনাচার দূর না হওয়া পর্যন্ত সংগ্রাম চলবে — শফিকুর রহমান",
    "src": "The Business Standard",
-   "date": "৩১ ডিসেম্বর ২০২৬",
-   "url": "https://www.tbsnews.net/bangladesh/147-killed-political-violence-113-mob-violence-2026-hrss-1648416",
+   "date": "২ জানুয়ারি ২০২৭",
+   "url": "https://www.tbsnews.net/bangladesh/politics/shafiqur-says-struggle-continue-until-all-social-evils-eliminated-urges-unity",
    "img": "assets/safe-city.webp",
    "alt": "ঢাকার প্রতীকী ছবি"
   },
   {
-   "h": "হামে আরও দুই শিশুর মৃত্যু, মোট মৃতের সংখ্যা ১ হাজার ৫০৭ — স্বাস্থ্য অধিদপ্তর",
+   "h": "নিউইয়র্ক থেকে ঢাকায় ফিরেছেন পররাষ্ট্রমন্ত্রী খলিলুর রহমান",
    "src": "The Business Standard",
-   "date": "৩১ ডিসেম্বর ২০২৬",
-   "url": "https://www.tbsnews.net/bangladesh/health/measles-death-toll-reaches-1507-2-more-children-die-1648246",
+   "date": "২ জানুয়ারি ২০২৭",
+   "url": "https://www.tbsnews.net/bangladesh/fm-khalilur-rahman-arrives-dhaka-1649121",
    "img": "assets/safe-city-b.webp",
    "alt": "ঢাকার প্রতীকী ছবি"
   }
@@ -70,30 +70,58 @@
   {
    "ch": "Arif Ullah",
    "color": "#0b7a55",
-   "id": "BKHDo3rn9L8",
-   "img": "https://i3.ytimg.com/vi/BKHDo3rn9L8/hqdefault.jpg",
-   "title": "নতুন বছরেও পুরনো অভ্যাস বদলায় না কেন? কুরআনের উত্তর"
+   "id": "e1wz9IJvF1E",
+   "img": "https://i2.ytimg.com/vi/e1wz9IJvF1E/hqdefault.jpg",
+   "title": "অন্যের সুখ দেখে নিজের জীবন ছোট মনে হয় কেন?"
   },
   {
    "ch": "ভৌতিক জগৎ",
    "color": "#2b2350",
-   "id": "-msKzWxS-zI",
-   "img": "https://i2.ytimg.com/vi/-msKzWxS-zI/hqdefault.jpg",
-   "title": "জ্বিন কি সবসময় আপনার সঙ্গে থাকে? প্রত্যেক মানুষের জ্বিন সঙ্গী কারিন | সহিহ মুসলিম ২৮১৪ | জ্বিন তথ্য"
+   "id": "293PdiafL6c",
+   "img": "https://i3.ytimg.com/vi/293PdiafL6c/hqdefault.jpg",
+   "title": "তালাবদ্ধ মসজিদের ভেতরে কে পড়ছিল? শুক্রবার স্পেশাল — ৬টি ভয়ংকর গল্প | ভূতের গল্প | ভৌতিক জগৎ"
   },
   {
    "ch": "সেরা পণ্য বিডি",
    "color": "#e86a10",
-   "id": "ChnQm6d-Mb0",
-   "img": "https://i4.ytimg.com/vi/ChnQm6d-Mb0/hqdefault.jpg",
-   "title": "পরলেই হাত গরম! হিটেড গ্লাভস মাত্র ৳৭,৭৮৬ 😱 #shorts"
+   "id": "S2T2pdJFrOw",
+   "img": "https://i4.ytimg.com/vi/S2T2pdJFrOw/hqdefault.jpg",
+   "title": "দরজায় জুতার স্তূপ শেষ! ৫-লেয়ার জুতার ক্যাবিনেট মাত্র ৳৩৪৮ #shorts"
   },
   {
-   "ch": "সোজা হিসাব",
-   "color": "#1463b8",
-   "id": "aPKpoe7U0xc",
-   "img": "https://i2.ytimg.com/vi/aPKpoe7U0xc/hqdefault.jpg",
-   "title": "যুদ্ধের মাঝে ১,৪০০ বন্দি ফিরছে কেন, শান্তি নাকি কৌশল? | Russia Ukraine Prisoner Exchange"
+   "ch": "Bangla Sur Studio BD",
+   "color": "#0e8a7a",
+   "id": "Lfc3RCOj2-o",
+   "img": "https://i1.ytimg.com/vi/Lfc3RCOj2-o/hqdefault.jpg",
+   "title": "মা গো, ফিরছি বাড়ি, দরজা খোলা রাখিস | মাকে নিয়ে হৃদয়ছোঁয়া গান"
+  },
+  {
+   "ch": "AI GHAZAL Studio",
+   "color": "#9a6b00",
+   "id": "ZaNoQNyyyVQ",
+   "img": "https://i3.ytimg.com/vi/ZaNoQNyyyVQ/hqdefault.jpg",
+   "title": "দুনিয়া ক্ষণিকের ঘর, থাকবো না চিরদিন | হৃদয় ছুঁয়ে যাওয়া গজল"
+  },
+  {
+   "ch": "Arif Ullah",
+   "color": "#0b7a55",
+   "id": "i_FJQSwdcjk",
+   "img": "https://i2.ytimg.com/vi/i_FJQSwdcjk/hqdefault.jpg",
+   "title": "নামাজে এক রাকাত কম পড়লেন! এখন কী করবেন? #shorts"
+  },
+  {
+   "ch": "ভৌতিক জগৎ",
+   "color": "#2b2350",
+   "id": "liNCnqd4hlk",
+   "img": "https://i1.ytimg.com/vi/liNCnqd4hlk/hqdefault.jpg",
+   "title": "শয়তান মানুষের রক্তনালীতে চলাচল করে! | বুখারি ৩২৮১ | জ্বিন তথ্য"
+  },
+  {
+   "ch": "সেরা পণ্য বিডি",
+   "color": "#e86a10",
+   "id": "wZgxLzlZ_mY",
+   "img": "https://i4.ytimg.com/vi/wZgxLzlZ_mY/hqdefault.jpg",
+   "title": "গলা খুসখুস, ঘুম হয় না? মিনি হিউমিডিফায়ার মাত্র ৳২৩৭! #shorts"
   },
   {
    "ch": "Bangla Sur Studio BD",
@@ -108,48 +136,6 @@
    "id": "-l5A93KeY2Q",
    "img": "https://i2.ytimg.com/vi/-l5A93KeY2Q/hqdefault.jpg",
    "title": "মদিনা ডাকে আমায় 🕌 #shorts #গজল #মদিনা"
-  },
-  {
-   "ch": "Arif Ullah",
-   "color": "#0b7a55",
-   "id": "amndwgs_kr0",
-   "img": "https://i2.ytimg.com/vi/amndwgs_kr0/hqdefault.jpg",
-   "title": "কুরআনে নামসহ কতজন নবীর কথা এসেছে? জানেন কি?"
-  },
-  {
-   "ch": "ভৌতিক জগৎ",
-   "color": "#2b2350",
-   "id": "ENNCRosEn5w",
-   "img": "https://i2.ytimg.com/vi/ENNCRosEn5w/hqdefault.jpg",
-   "title": "কবিরাজ হতে গিয়ে সে নিজেই ফাঁদে পড়ল! রাত তিনটায় বুকে কে বসত? | ভূতের গল্প | ভৌতিক জগৎ"
-  },
-  {
-   "ch": "সেরা পণ্য বিডি",
-   "color": "#e86a10",
-   "id": "T29iOD6_E44",
-   "img": "https://i1.ytimg.com/vi/T29iOD6_E44/hqdefault.jpg",
-   "title": "কফি আর ঠান্ডা হবে না! মাগ ওয়ার্মার মাত্র ৳১,৮৭৪ 😱 #shorts"
-  },
-  {
-   "ch": "সোজা হিসাব",
-   "color": "#1463b8",
-   "id": "KBaEZ2bonV4",
-   "img": "https://i4.ytimg.com/vi/KBaEZ2bonV4/hqdefault.jpg",
-   "title": "স্বরাষ্ট্রমন্ত্রীর পদত্যাগ চাইল কারা? এনসিপির সাত দফায় আর কী আছে? #shorts"
-  },
-  {
-   "ch": "Bangla Sur Studio BD",
-   "color": "#0e8a7a",
-   "id": "tVKe11cOmnA",
-   "img": "https://i1.ytimg.com/vi/tVKe11cOmnA/hqdefault.jpg",
-   "title": "নদী রে, ফিরে আয় | Nodi Re Fire Ay | বাংলা লোকগান | Bangla Folk Song"
-  },
-  {
-   "ch": "AI GHAZAL Studio",
-   "color": "#9a6b00",
-   "id": "vpF_5DAdlIU",
-   "img": "https://i3.ytimg.com/vi/vpF_5DAdlIU/hqdefault.jpg",
-   "title": "মদিনা ডাকে আমায় | Madina Dake Amay | বাংলা গজল | Islamic Nasheed"
   }
  ],
  "products": [
